@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { stateOf } from '../../engine/timeline';
 import { curveAt, curveTurns, replayValue } from './control';
+import { floating } from './motion';
 import type { SceneProps } from './types';
 
 const CHART = { width: 240, height: 56, samples: 60 };
@@ -47,7 +48,7 @@ export function ControlScene({ step, scene, local, text, reduced }: SceneProps<'
 
   return (
     <div className="cine-room">
-      <section data-alarm={alarm}>
+      <section data-alarm={alarm} style={floating(local, reduced, 1)}>
         <h2>{text('control.real')}</h2>
         <p className="cine-room-value">
           {format(real)}
@@ -78,6 +79,22 @@ export function ControlScene({ step, scene, local, text, reduced }: SceneProps<'
                   <path key={band} d={`M0 ${8 + band * 11 + (broken ? 0 : phase)}h14`} />
                 ))}
                 {broken && <path d="M3 6l8 10-6 8 7 12" />}
+                {broken &&
+                  !reduced &&
+                  [0, 1, 2, 3, 4].map((spark) => {
+                    const phase = (local * 1.4 + spark * 0.21) % 1;
+                    const angle = spark * 1.4 - 2.6;
+                    return (
+                      <circle
+                        key={spark}
+                        className="cine-ember"
+                        cx={7 + Math.cos(angle) * phase * 14}
+                        cy={18 + Math.sin(angle) * phase * 14 + phase * phase * 18}
+                        r={1}
+                        opacity={1 - phase}
+                      />
+                    );
+                  })}
               </g>
             );
           })}
@@ -85,7 +102,7 @@ export function ControlScene({ step, scene, local, text, reduced }: SceneProps<'
       </section>
 
       {replayFrom !== undefined && (
-        <section data-alarm={false}>
+        <section data-alarm={false} style={floating(local, reduced, -1)}>
           <h2>{text('control.screen')}</h2>
           <p className="cine-room-value">
             {format(shown(local))}

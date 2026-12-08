@@ -1,5 +1,6 @@
 import { actionsOf, progressOf } from '../../engine/timeline';
 import { typedText, typingProgress } from '../../engine/typewriter';
+import { floating } from './motion';
 import { ProgressBar } from './ProgressBar';
 import type { SceneProps } from './types';
 
@@ -9,7 +10,13 @@ export function TerminalScene({ step, local, text, reduced }: SceneProps<'termin
     .sort((a, b) => a.at - b.at);
 
   return (
-    <div className="cine-window w-[min(46rem,92%)]">
+    <div className="cine-window w-[min(46rem,92%)]" style={floating(local, reduced)}>
+      {!reduced && (
+        <div
+          className="cine-scan"
+          style={{ transform: `translateY(${((local * 22) % 130) - 15}cqh)` }}
+        />
+      )}
       <div className="cine-window-bar">
         <span />
         <span />
@@ -35,8 +42,10 @@ export function TerminalScene({ step, local, text, reduced }: SceneProps<'termin
                   typingProgress(local, { start: entry.at, duration: entry.duration }),
                 )
               : full;
+          const enter = reduced ? 1 : Math.min(1, (local - entry.at) / 0.35);
           return (
             <p
+              style={{ opacity: enter, transform: `translateX(${(1 - enter) * -14}px)` }}
               key={entry.key}
               data-tone={entry.tone}
               className={entry.prompt ? 'cine-prompt' : undefined}

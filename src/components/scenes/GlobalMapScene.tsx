@@ -24,6 +24,24 @@ const TONES: Record<Tone, string> = {
   danger: '#ff6a55',
 };
 
+/** Funde el globo arriba y abajo para que el escenario no se note como una caja. */
+function fadeEdges(ctx: CanvasRenderingContext2D, width: number, height: number) {
+  const band = height * 0.09;
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  for (const [from, to] of [
+    [0, band],
+    [height, height - band],
+  ] as const) {
+    const fade = ctx.createLinearGradient(0, from, 0, to);
+    fade.addColorStop(0, '#000');
+    fade.addColorStop(1, 'rgb(0 0 0 / 0)');
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, Math.min(from, to), width, band);
+  }
+  ctx.restore();
+}
+
 export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps<'map'>) {
   const { t } = useTranslation();
   const { land } = useLand();
@@ -44,7 +62,8 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
   const places = new Map(scene.places.map((p) => [p.id, p.location]));
   const locations = [...places.values()];
   const middle = centroid(locations);
-  const wide = isSpread(locations) ? directedCenter(places, step.actions, local) : middle;
+  const spread = isSpread(locations);
+  const wide = spread ? directedCenter(places, step.actions, local) : middle;
   const camera = cameraAt(
     step.camera,
     local,
@@ -61,10 +80,12 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
     lon: camera.x - (1 - arrive) * 55 + drift,
     lat: clampLat(camera.y - 6),
     cx: size.width / 2,
-    cy: size.height / 2,
+    cy: size.height * 0.52,
     radius:
-      Math.min(size.width * 0.5, size.height * 0.47) *
+      Math.min(size.width * 0.47, size.height * 0.43) *
       globeZoom(camera.zoom) *
+      // Con el planeta entero en juego se acerca algo más, para que se lean los nombres.
+      (spread && camera.zoom < 1.5 ? 1.28 : 1) *
       (0.8 + arrive * 0.2),
   };
 
@@ -88,6 +109,7 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
         };
       }),
     });
+    fadeEdges(ctx, size.width, size.height);
   });
 
   // En móvil, con muchos lugares juntos, solo se rotula el último que ha cambiado.

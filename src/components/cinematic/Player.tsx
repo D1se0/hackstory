@@ -1,24 +1,29 @@
 import { useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
 import { createPlayerStore } from '../../engine/playerStore';
 import type { Mode, PlayerStore } from '../../engine/playerStore';
 import { createSound } from '../../engine/sound';
 import type { Cue } from '../../engine/sound';
-import { actionsOf, counterValue } from '../../engine/timeline';
+import { actionsOf, counterValue, impactAt } from '../../engine/timeline';
+import { findAttack } from '../../content/attacks/catalog';
 import type { Action, Cinematic } from '../../engine/types';
-import { typedText, typingProgress } from '../../engine/typewriter';
+import { typingProgress } from '../../engine/typewriter';
 import { useClock } from '../../engine/useClock';
 import { cx } from '../../utils/cx';
 import { readStorage, writeStorage } from '../../utils/storage';
 import { SceneRenderer } from '../scenes/SceneRenderer';
 import { Button } from '../ui/Button';
+import { Headline } from '../ui/Headline';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { Logo } from '../ui/Logo';
+import { Atmosphere } from './Atmosphere';
 import { Controls } from './Controls';
 import { EndScreen } from './EndScreen';
 import { InfoPanel } from './InfoPanel';
+import { Narration } from './Narration';
 import { useContentText } from './useContentText';
 
 const SOUND_KEY = 'cac.sound';
@@ -158,35 +163,29 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
   }, [started, store, toggleInfo, toggleSound, fullscreen.toggle]);
 
   const narration = text(`steps.${step.id}.narration`);
-  const shown = reduced
-    ? narration
-    : typedText(
-        narration,
-        typingProgress(local, { start: 0.3, duration: Math.min(5, step.duration * 0.55) }),
-      );
+  const spoken = reduced
+    ? 1
+    : typingProgress(local, { start: 0.3, duration: Math.min(5, step.duration * 0.55) });
+  const accent = findAttack(cinematic.id)?.accent ?? '#b9a3ff';
   const number = new Intl.NumberFormat(i18n.language);
 
   return (
     <div
       ref={root}
       className={cx('cine flex h-full min-h-0 flex-col', started && !playing && 'is-paused')}
+      style={{ '--color-accent': accent } as CSSProperties}
       aria-label={t('player.region')}
       role="region"
     >
-      <header className="relative z-20 flex items-center gap-3 border-b border-line bg-bg/80 px-3 py-2 sm:px-5">
+      <header className="relative z-20 flex items-center gap-3 px-3 py-3 sm:px-6">
         <span className="max-sm:hidden">
           <Logo />
         </span>
-        <div className="mr-auto min-w-0">
-          <h1 className="text-xs font-bold uppercase sm:truncate sm:text-sm sm:tracking-wider">
-            {text('title')}
-          </h1>
-          <p className="truncate font-mono text-xs text-muted" data-testid="step-title">
-            {titles[index]}
-          </p>
-        </div>
+        <h1 className="mr-auto min-w-0 text-lg leading-tight sm:truncate sm:text-2xl">
+          {text('title')}
+        </h1>
         {cinematic.fictional && (
-          <p className="rounded-full border border-amber/60 px-3 py-1 font-mono text-[0.65rem] tracking-widest text-amber uppercase max-sm:hidden">
+          <p className="eyebrow rounded-full border border-amber/60 px-3 py-1 text-amber max-sm:hidden">
             {t('player.fictional')}
           </p>
         )}
@@ -198,9 +197,18 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
           className={cx('cine-stage grow', infoOpen && 'lg:mr-[27rem]')}
           data-testid="stage"
           data-step={step.id}
+          data-scene={step.scene.type}
         >
+          <Atmosphere
+            time={time}
+            local={started ? local : step.duration}
+            chapter={index + 1}
+            impact={started && !reduced ? impactAt(step.actions, local) : 0}
+            reduced={reduced}
+            lite={lite}
+          />
           {/* Antes de empezar, el primer plano ya resuelto hace de telón de fondo. */}
-          <div className={cx('absolute inset-0', !started && 'opacity-30')} aria-hidden={!started}>
+          <div className={cx('absolute inset-0', !started && 'opacity-35')} aria-hidden={!started}>
             <SceneRenderer
               key={step.id}
               step={step}
@@ -211,53 +219,71 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
               lite={lite}
             />
           </div>
-          <ul className="absolute top-3 right-3 flex flex-col items-end gap-2">
+          {started && (
+            <div className="cine-chapter">
+              <p className="eyebrow text-accent" aria-hidden="true">
+                {`${String(index + 1).padStart(2, '0')} / ${cinematic.steps.length}`}
+              </p>
+              <p className="cine-chapter-title" data-testid="step-title">
+                <Narration
+                  text={titles[index]!}
+                  progress={reduced ? 1 : typingProgress(local, { start: 0.1, duration: 0.9 })}
+                />
+              </p>
+            </div>
+          )}
+          <ul className="cine-counters">
             {actionsOf(step.actions, 'counter')
               .filter((c) => started && c.at <= local)
               .map((counter) => (
-                <li key={counter.key} className="glass rounded-sm px-3 py-1.5 text-right">
-                  <p className="font-display text-xl font-black text-amber tabular-nums">
+                <li key={counter.key} className="glass rounded-md px-4 py-2 text-right">
+                  <p className="font-display text-3xl leading-none text-accent tabular-nums sm:text-4xl">
                     {number.format(counterValue(counter, local))}
                   </p>
-                  <p className="font-mono text-[0.65rem] text-muted uppercase">
-                    {text(`counters.${counter.key}`)}
-                  </p>
+                  <p className="eyebrow mt-1 text-muted">{text(`counters.${counter.key}`)}</p>
                 </li>
               ))}
           </ul>
         </div>
 
-        {/* El texto completo va a lectores de pantalla; el tecleo es solo visual. */}
-        <div className={cx('relative z-10 px-4 pb-2 text-center', infoOpen && 'lg:mr-[27rem]')}>
+        {/* El texto completo va a lectores de pantalla; la entrada por palabras es visual. */}
+        <div className={cx('relative z-10 px-4 pb-3 text-center', infoOpen && 'lg:mr-[27rem]')}>
           {started && step.note && <p className="cine-note">{text(`steps.${step.id}.note`)}</p>}
           <p className="sr-only" aria-live="polite">
             {started && narration}
           </p>
-          <p
-            aria-hidden="true"
-            className="mx-auto min-h-[3.2em] max-w-3xl text-sm leading-relaxed sm:text-lg"
-            data-testid="narration"
-          >
-            {started && shown}
+          <p aria-hidden="true" className="cine-subtitle" data-testid="narration">
+            {started && <Narration text={narration} progress={spoken} />}
           </p>
         </div>
 
         {!started && (
-          <div className="absolute inset-0 z-10 grid place-items-center overflow-y-auto p-4">
-            <div className="glass flex max-w-lg flex-col items-center gap-4 rounded-lg p-6 text-center sm:p-8">
-              {cinematic.fictional && (
-                <p className="font-mono text-xs tracking-widest text-amber uppercase">
-                  {t('player.fictional')}
-                </p>
-              )}
-              <h2 className="text-2xl font-black">{text('title')}</h2>
-              <p className="text-muted">{text('subtitle')}</p>
-              <p className="text-sm text-muted">{text('intro')}</p>
-              <Button onClick={() => start('continuous')}>{t('player.continuous')}</Button>
-              <Button variant="ghost" onClick={() => start('narrated')}>
-                {t('player.narrated')}
-              </Button>
-              <p className="font-mono text-[0.7rem] text-muted max-sm:hidden">{t('player.keys')}</p>
+          <div className="cine-cover absolute inset-0 z-10 overflow-y-auto">
+            <div className="m-auto flex max-w-3xl flex-col items-center gap-5 p-6 text-center">
+              {cinematic.fictional && <p className="eyebrow text-amber">{t('player.fictional')}</p>}
+              <h2 className="text-[clamp(2.8rem,8vw,6.5rem)] leading-[0.95]">
+                <Headline text={text('title')} emphasis={1} />
+              </h2>
+              <p className="reveal font-display text-2xl text-muted italic [--i:6]">
+                {text('subtitle')}
+              </p>
+              <p className="reveal max-w-xl text-sm leading-relaxed text-muted [--i:8]">
+                {text('intro')}
+              </p>
+              <div className="reveal flex flex-wrap justify-center gap-3 [--i:10]">
+                <Button className="!min-h-13 !px-8" onClick={() => start('continuous')}>
+                  <span aria-hidden="true">{'▶'}</span>
+                  {t('player.continuous')}
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="!min-h-13 !px-8"
+                  onClick={() => start('narrated')}
+                >
+                  {t('player.narrated')}
+                </Button>
+              </div>
+              <p className="eyebrow text-muted max-sm:hidden">{t('player.keys')}</p>
             </div>
           </div>
         )}

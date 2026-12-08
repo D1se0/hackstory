@@ -43,7 +43,7 @@ export default function DesignPage() {
   return (
     <div className="space-y-10 py-10">
       <div>
-        <h1 className="text-3xl font-black uppercase sm:text-4xl">{t('design.title')}</h1>
+        <h1 className="text-5xl sm:text-6xl">{t('design.title')}</h1>
         <p className="mt-3 text-muted">{t('design.intro')}</p>
       </div>
 

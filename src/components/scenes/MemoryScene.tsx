@@ -1,8 +1,9 @@
 import { actionsOf, progressOf, stateOf } from '../../engine/timeline';
+import { floating, pop } from './motion';
 import type { SceneProps } from './types';
 
 /** Un mensaje más grande que su hueco desborda la memoria vecina. Solo el concepto. */
-export function MemoryScene({ step, scene, local, text }: SceneProps<'memory'>) {
+export function MemoryScene({ step, scene, local, text, reduced }: SceneProps<'memory'>) {
   const total = scene.reserved + scene.adjacent + 1;
   const incoming = actionsOf(step.actions, 'progress').find((a) => a.key === 'incoming');
   const patched = stateOf(step.actions, local, 'check').state === 'protected';
@@ -26,7 +27,7 @@ export function MemoryScene({ step, scene, local, text }: SceneProps<'memory'>) 
   ] as const;
 
   return (
-    <div className="cine-memory">
+    <div className="cine-memory" style={floating(local, reduced)}>
       {incoming && (
         <div className="cine-progress">
           <p>{text('memory.incoming')}</p>
@@ -48,9 +49,14 @@ export function MemoryScene({ step, scene, local, text }: SceneProps<'memory'>) 
             <div className="cine-memory-cells">
               {Array.from({ length: group.size }, (_, i) => {
                 const index = group.from + i;
+                const at = incoming
+                  ? incoming.at + ((index + 1) / total) * incoming.duration
+                  : Infinity;
+                const landed = index < filled ? pop(local, at, reduced) : 1;
                 return (
                   <span
                     key={index}
+                    style={{ transform: `translateY(${(1 - landed) * -40}px)` }}
                     className="cine-cell"
                     data-fill={
                       index < filled ? (index < scene.reserved ? 'ok' : 'over') : undefined

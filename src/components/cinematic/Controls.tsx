@@ -37,7 +37,7 @@ export function Controls(props: ControlsProps) {
   const playLabel = playing ? t('player.pause') : waiting ? t('player.continue') : t('player.play');
 
   return (
-    <div className="relative z-20 border-t border-line bg-bg/90 px-3 pt-1 pb-3 backdrop-blur-md sm:px-5">
+    <div className="cine-dock glass relative z-20 mx-1.5 mb-1.5 rounded-lg px-2 pt-1 pb-2 sm:mx-6 sm:mb-4 sm:px-5">
       <div className="cine-scrub">
         <div className="cine-track">
           <span style={{ transform: `scaleX(${time / timeline.total})` }} />

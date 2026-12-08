@@ -11,7 +11,7 @@ export default function AboutPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 py-8 leading-relaxed">
-      <h1 className="text-3xl font-black">{t('about.title')}</h1>
+      <h1 className="text-6xl">{t('about.title')}</h1>
       <p className="text-lg">{t('about.intro')}</p>
 
       <section className="rounded-md border border-amber/50 bg-amber/10 p-5">

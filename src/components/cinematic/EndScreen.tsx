@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Cinematic } from '../../engine/types';
@@ -20,12 +21,18 @@ export function EndScreen({ cinematic, text, exitTo, onReplay }: EndScreenProps)
 
   useEffect(() => title.current?.focus(), []);
 
-  const list = (group: 'lessons' | 'protections', heading: string, color: string) => (
-    <section className="glass rounded-md p-4">
-      <h3 className={`mb-3 text-sm font-bold tracking-widest uppercase ${color}`}>{heading}</h3>
-      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
-        {ending[group].map((id) => (
-          <li key={id}>{text(`ending.${group}.${id}`)}</li>
+  const turn = (i: number) => ({ '--i': i }) as CSSProperties;
+  const list = (group: 'lessons' | 'protections', heading: string, color: string, i: number) => (
+    <section className="glass reveal rounded-lg p-6" style={turn(i)}>
+      <h3 className={`eyebrow mb-4 !font-mono ${color}`}>{heading}</h3>
+      <ul className="text-sm leading-relaxed">
+        {ending[group].map((id, n) => (
+          <li key={id} className="flex gap-4 border-t border-line py-3">
+            <span className={`font-display text-xl leading-none ${color}`} aria-hidden="true">
+              {n + 1}
+            </span>
+            {text(`ending.${group}.${id}`)}
+          </li>
         ))}
       </ul>
     </section>
@@ -33,19 +40,27 @@ export function EndScreen({ cinematic, text, exitTo, onReplay }: EndScreenProps)
 
   return (
     <div className="cine absolute inset-0 z-10 overflow-y-auto px-4 py-6" data-testid="ending">
-      <div className="mx-auto flex max-w-4xl flex-col gap-5">
-        <h2 ref={title} tabIndex={-1} className="text-center text-2xl font-black outline-none">
+      <div className="mx-auto flex max-w-5xl flex-col gap-8 py-4">
+        <h2
+          ref={title}
+          tabIndex={-1}
+          className="reveal text-center text-5xl outline-none sm:text-7xl"
+        >
           {t('ending.title')}
         </h2>
         <section>
           <h3 className="sr-only">{t('ending.impact')}</h3>
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {ending.stats.map((stat) => (
-              <li key={stat.id} className="glass rounded-md p-4 text-center">
-                <p className="font-display text-3xl font-black text-amber">
+          <ul className="flex flex-col gap-3 sm:flex-row">
+            {ending.stats.map((stat, i) => (
+              <li
+                key={stat.id}
+                className="reveal flex-1 border-t border-line pt-4 text-center"
+                style={turn(i + 2)}
+              >
+                <p className="font-display text-5xl leading-none text-accent lg:text-6xl">
                   {text(`ending.stats.${stat.id}.value`, stat.values)}
                 </p>
-                <p className="text-sm text-muted">
+                <p className="mt-2 text-sm text-muted">
                   {text(`ending.stats.${stat.id}.label`, stat.values)}
                 </p>
               </li>
@@ -53,8 +68,8 @@ export function EndScreen({ cinematic, text, exitTo, onReplay }: EndScreenProps)
           </ul>
         </section>
         <div className="grid gap-3 md:grid-cols-2">
-          {list('lessons', t('ending.lessons'), 'text-alt')}
-          {list('protections', t('ending.protect'), 'text-green')}
+          {list('lessons', t('ending.lessons'), 'text-accent', 6)}
+          {list('protections', t('ending.protect'), 'text-green', 7)}
         </div>
         <div className="flex flex-wrap justify-center gap-3">
           <Button onClick={onReplay}>{t('ending.replay')}</Button>

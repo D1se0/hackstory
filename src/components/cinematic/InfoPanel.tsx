@@ -29,15 +29,13 @@ export function InfoPanel(props: InfoPanelProps) {
 
   return (
     <aside
-      className="cine-info attack-panel absolute inset-x-0 bottom-0 z-30 flex max-h-[75%] flex-col rounded-t-lg border border-line shadow-panel lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-[26rem] lg:rounded-lg"
+      className="cine-info attack-panel glass absolute inset-x-0 bottom-0 z-30 flex max-h-[75%] flex-col rounded-t-lg border border-line shadow-panel lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-[26rem] lg:rounded-lg"
       aria-label={t('player.info')}
     >
       <div className="flex items-start gap-3 border-b border-line p-4">
         <div className="mr-auto">
-          <p className="font-mono text-xs tracking-widest text-accent uppercase">
-            {text(`${key}.title`)}
-          </p>
-          <h2 ref={heading} tabIndex={-1} className="mt-1 text-lg font-bold outline-none">
+          <p className="eyebrow text-accent">{text(`${key}.title`)}</p>
+          <h2 ref={heading} tabIndex={-1} className="mt-2 text-3xl leading-tight outline-none">
             {text(`${key}.heading`)}
           </h2>
         </div>

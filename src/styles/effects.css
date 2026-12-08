@@ -13,24 +13,16 @@
   inset: 0;
 }
 
-/* Dos focos de luz muy difusos que derivan despacio. */
+/* Dos focos de luz muy difusos. Estáticos: animarlos obligaba a recomponer toda la pantalla. */
 .backdrop-light {
   background:
     radial-gradient(38% 46% at 72% 22%, rgb(255 244 224 / 0.09), transparent 70%),
     radial-gradient(42% 50% at 14% 84%, rgb(150 170 220 / 0.07), transparent 70%);
-  animation: drift 24s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  to {
-    transform: translate3d(-4%, 3%, 0) scale(1.12);
-  }
 }
 
 /* Grano de película. */
 .grain {
-  opacity: 0.09;
-  mix-blend-mode: overlay;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 

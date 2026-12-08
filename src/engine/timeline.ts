@@ -121,3 +121,6 @@ export function impactAt(actions: readonly Action[], local: number): number {
   }
   return level;
 }
+
+/** Rebote suave al final: para cosas que "caen en su sitio". */
+export const easeOutBack = (t: number) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;

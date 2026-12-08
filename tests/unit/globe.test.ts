@@ -76,9 +76,9 @@ describe('dirección de las escenas de globo', () => {
     expect(isSpread([...places.values()])).toBe(true);
     const china = toVec([116, 40]);
     const before = angleBetween(toVec(directedCenter(places, actions, 0)), china);
-    const after = angleBetween(toVec(directedCenter(places, actions, 8)), china);
+    const after = angleBetween(toVec(directedCenter(places, actions, 5.5)), china);
     expect(after).toBeLessThan(before);
-    expect(directedCenter(places, actions, 8)).toEqual(directedCenter(places, actions, 8));
+    expect(directedCenter(places, actions, 5.5)).toEqual(directedCenter(places, actions, 5.5));
   });
 
   it('no da la vuelta larga al cruzar el antimeridiano', () => {

@@ -33,11 +33,21 @@ export function directedCenter(
     .filter((e) => places.has(e.id))
     .sort((a, b) => a.at - b.at);
 
-  let view = toVec(centroid([...places.values()]));
-  for (const event of events) {
-    const t = clamp01((local - (event.at - TURN * 0.6)) / TURN);
+  const all = [...places.values()];
+  /** Los vecinos de un lugar: se encuadra el grupo, no solo el punto. */
+  const around = (at: LonLat) => all.filter((p) => angleBetween(toVec(at), toVec(p)) < 0.75);
+  const turns = events.map((e) => ({ at: e.at, to: centroid(around(places.get(e.id)!)) }));
+  // Al terminar vuelve a la zona con más lugares.
+  const busiest = all
+    .map(around)
+    .reduce((best, group) => (group.length > best.length ? group : best));
+  if (turns.length) turns.push({ at: turns[turns.length - 1]!.at + 1.4, to: centroid(busiest) });
+
+  let view = toVec(centroid(all));
+  for (const turn of turns) {
+    const t = clamp01((local - (turn.at - TURN * 0.6)) / TURN);
     if (t === 0) break;
-    view = slerp(view, toVec(places.get(event.id)!), easeInOut(t) * 0.72);
+    view = slerp(view, toVec(turn.to), easeInOut(t) * 0.85);
   }
   return toLonLat(view);
 }

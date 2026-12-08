@@ -74,7 +74,7 @@ export default function CinematicPage() {
           <Logo />
         </span>
         <Badge tone="amber">{t('cinematic.status')}</Badge>
-        <h1 className="text-2xl font-black">{t(`attacks.${attack.id}.name`)}</h1>
+        <h1 className="text-4xl">{t(`attacks.${attack.id}.name`)}</h1>
         <p className="text-muted">{t('cinematic.body')}</p>
         <Link to="/cinematica/demo" className={buttonStyles()}>
           {t('cinematic.demo')}

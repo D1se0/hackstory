@@ -1,5 +1,7 @@
 import { actionsOf, progressOf, stateOf } from '../../engine/timeline';
 import { FILE_ICON } from './icons';
+import { floating } from './motion';
+import { Platter } from './Platter';
 import { ProgressBar } from './ProgressBar';
 import type { SceneProps } from './types';
 
@@ -17,7 +19,8 @@ export function DiskScene({ step, scene, local, text, reduced }: SceneProps<'dis
   const tick = reduced ? 0 : Math.floor(local * 8);
 
   return (
-    <div className="cine-disk">
+    <div className="cine-disk" style={floating(local, reduced)}>
+      <Platter local={reduced ? 0 : local} boot={boot} index={index} />
       <section className="cine-disk-part" data-broken={boot}>
         <h2>{text('disk.boot')}</h2>
       </section>

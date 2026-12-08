@@ -18,7 +18,14 @@ export default defineConfig({
     { name: 'capturas', testMatch: '**/capturas*.spec.ts' },
     // Otros motores: se ejecutan con `--project=firefox` o `--project=webkit`.
     { name: 'firefox', testIgnore: '**/capturas*.spec.ts', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', testIgnore: '**/capturas*.spec.ts', use: { ...devices['Desktop Safari'] } },
+    {
+      name: 'webkit',
+      testIgnore: '**/capturas*.spec.ts',
+      use: { ...devices['Desktop Safari'] },
+      // Sin GPU dibuja a muy pocos fotogramas por segundo en Actions.
+      timeout: 90_000,
+      expect: { timeout: 20_000 },
+    },
   ],
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,

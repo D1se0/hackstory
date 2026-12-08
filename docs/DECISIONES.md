@@ -35,3 +35,18 @@
 | La cabecera y los controles se ocultan durante la intro                     | El protagonismo es del mapa encendiéndose.                               |
 | El marcador de WannaCry está en Londres                                     | Es su impacto más emblemático; no se afirma un punto de origen.          |
 | Textos del mapa en los locales globales; los de cada ficha, junto al ataque | Los primeros se necesitan al cargar; los segundos, bajo demanda.         |
+
+## Fase 2
+
+| Decisión                                                                               | Motivo                                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reloj propio y estado como función pura del tiempo, en lugar de GSAP                   | Pausar, buscar y cambiar de idioma son exactos por construcción y se prueban sin navegador. Un timeline de GSAP habría duplicado el estado que ya lleva React. |
+| Solo seis tipos de acción (`line`, `progress`, `packet`, `state`, `counter`, `impact`) | `state` sirve para nodos, archivos, hitos y medidas: añadir ataques es solo escribir datos.                                                                    |
+| La demostración es una historia inventada, marcada como ficticia                       | Prueba las siete escenas sin adelantar contenido que hay que verificar en la Fase 3.                                                                           |
+| Pantalla de arranque en vez de reproducción automática                                 | El usuario elige modo y el navegador permite el audio tras un clic.                                                                                            |
+| Sonidos sintetizados con Web Audio, apagados por defecto                               | Sin archivos que cargar. El diseño sonoro final queda para la Fase 4.                                                                                          |
+| El panel de información estrecha el escenario en escritorio                            | No tapa la acción que se está explicando.                                                                                                                      |
+| En móvil vertical la red se gira y el mapa se ajusta a sus lugares                     | Evita nodos diminutos y sitios fuera de plano.                                                                                                                 |
+| Con movimiento reducido la cámara corta entre encuadres                                | Sin travellings, sacudidas ni tecleo, con la misma información.                                                                                                |
+| La cinemática no muestra la cabecera general                                           | Pantalla completa; lleva su propio selector de idioma y salida.                                                                                                |
+| Si la pestaña se oculta, se pausa                                                      | No se pierde parte de la historia.                                                                                                                             |

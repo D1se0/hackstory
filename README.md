@@ -7,7 +7,7 @@ paso a paso, como una cinemática sobre un mapa del mundo.
 
 **Web:** https://d1se0.github.io/hackstory/
 
-**Estado:** Fase 1 (mapa interactivo). Las cinemáticas llegan en las fases siguientes.
+**Estado:** Fase 2 (motor de cinemáticas), con una [demostración ficticia](https://d1se0.github.io/hackstory/#/cinematica/demo). La cinemática de WannaCry llega en la Fase 3.
 
 ## Desarrollo
 

@@ -17,20 +17,20 @@ Especificación completa: `PROMPT_CLAUDE_CODE_CIBERATAQUES.md` (el "PROMPT_MAEST
 Vite 8 · React 18 · TypeScript 6 (strict) · Tailwind 4 · react-router (HashRouter) · i18next ·
 Framer Motion (`LazyMotion` + `m`) · Zustand · d3-geo + d3-interpolate + topojson-client + world-atlas · Vitest + Testing Library · Playwright · ESLint 9 + Prettier · npm · Node 22.
 
-Pendientes de instalar cuando se usen: GSAP + `@gsap/react`, Howler.
+Sin GSAP (ver `docs/DECISIONES.md`). Pendiente si se necesita en la Fase 4: Howler.
 
 ## Comandos
 
-| Comando             | Qué hace                                                               |
-| ------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`       | Servidor de desarrollo                                                 |
-| `npm run lint`      | ESLint (sin warnings) + comprobación de Prettier                       |
-| `npm run format`    | Aplica Prettier                                                        |
-| `npm run typecheck` | `tsc -b`                                                               |
-| `npm test`          | Tests unitarios y de componentes                                       |
-| `npm run build`     | Typecheck + build de producción                                        |
-| `npm run e2e`       | Playwright sobre el build bajo `/hackstory/`                           |
-| `npm run capturas`  | Genera capturas en `docs/capturas/<fase>/` (ajustar `FASE` en el spec) |
+| Comando             | Qué hace                                                                 |
+| ------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`       | Servidor de desarrollo                                                   |
+| `npm run lint`      | ESLint (sin warnings) + comprobación de Prettier                         |
+| `npm run format`    | Aplica Prettier                                                          |
+| `npm run typecheck` | `tsc -b`                                                                 |
+| `npm test`          | Tests unitarios y de componentes                                         |
+| `npm run build`     | Typecheck + build de producción                                          |
+| `npm run e2e`       | Playwright sobre el build bajo `/hackstory/`                             |
+| `npm run capturas`  | Genera capturas en `docs/capturas/<fase>/` (ajustar `FASE` en cada spec) |
 
 ## Convenciones
 
@@ -41,19 +41,22 @@ Pendientes de instalar cuando se usen: GSAP + `@gsap/react`, Howler.
 - Animar solo `transform`/`opacity`; respetar `prefers-reduced-motion`.
 - E2E importa `test` de `tests/e2e/fixtures.ts` (falla ante errores de consola o recursos rotos).
 
-## Mapa del código (Fase 1)
+## Mapa del código
 
 - `src/content/attacks/`: `catalog.ts` (lo mínimo para el mapa; sin `load` = "Próximamente"), `types.ts`, un directorio por ataque con detalle e i18n propios (carga diferida), `_template/`.
 - `src/engine/`: `camera.ts` (`CameraController`, vuela fuera del ciclo de React) y `typewriter.ts` (función pura del tiempo). Reutilizables en la Fase 2.
 - `src/components/map/`: `MapView` (interacción, marcadores, arcos), `WorldMap` (SVG), `views.ts` (encuadres).
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
+- Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
+- `components/scenes/` (las siete escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
+- `content/cinematics.ts` registra las cinemáticas; `content/attacks/demo/` es la demostración ficticia (`#/cinematica/demo`).
 
 ## Estado de las fases
 
 - [x] Fase 0 — Cimientos
-- [x] **Fase 1 — Mapa interactivo** (hecha; pendiente de confirmación del usuario)
-- [ ] Fase 2 — Motor de cinemáticas
+- [x] Fase 1 — Mapa interactivo
+- [x] **Fase 2 — Motor de cinemáticas** (hecha; pendiente de confirmación del usuario)
 - [ ] Fase 3 — WannaCry + EternalBlue
 - [ ] Fase 4 — Pulido y lanzamiento
 
@@ -62,9 +65,9 @@ Pendientes de instalar cuando se usen: GSAP + `@gsap/react`, Howler.
 - Repo: `D1se0/hackstory`, remoto `git@github-hackstory:D1se0/hackstory.git` (alias SSH con deploy key en `~/.ssh/hackstory_deploy`).
 - Web: https://d1se0.github.io/hackstory/ (cada push a `main` despliega).
 
-## Para la Fase 2
+## Para la Fase 3
 
-- `app/CinematicPage.tsx` es provisional: ahí va el reproductor (`#/cinematica/:id`).
-- Añadir `steps` a `AttackDetail` y a `_template/`.
-- El E2E completo de la sección 8 (reproducir → pausar → información → saltar → terminar) queda por escribir.
-- Los resúmenes de los casos "Próximamente" son de conocimiento general: verificarlos con fuentes al construir cada uno.
+- Crear `content/attacks/wannacry/` → `cinematic.ts` + textos, exportarlo y registrarlo en `cinematics.ts` (ver `_template/README.md`).
+- Verificar cada dato con fuentes (estructura sugerida en la sección 9 de la especificación).
+- Los E2E usan la demo y el botón "Ver demostración del motor" de la página "En producción" de WannaCry: ajustarlos al publicar su cinemática.
+- Los resúmenes de los casos "Próximamente" son de conocimiento general: verificarlos al construir cada uno.

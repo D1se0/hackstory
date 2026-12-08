@@ -5,7 +5,9 @@ paso a paso, como una cinemática sobre un mapa del mundo.
 
 > Contenido exclusivamente divulgativo: sin código de explotación ni instrucciones para reproducir ataques.
 
-**Estado:** Fase 0 (cimientos). El mapa y las cinemáticas llegan en las fases siguientes.
+**Web:** https://d1se0.github.io/hackstory/
+
+**Estado:** Fase 1 (mapa interactivo). Las cinemáticas llegan en las fases siguientes.
 
 ## Desarrollo
 
@@ -43,7 +45,7 @@ REPO_NAME=mi-repo npm run preview   # http://localhost:4173/mi-repo/
 3. Sube el código:
 
    ```bash
-   git remote add origin git@github.com:USUARIO/REPO.git
+   git remote add origin git@github.com:D1se0/hackstory.git
    git push -u origin main
    ```
 

@@ -18,3 +18,20 @@
 | Portada provisional con radar en SVG                               | Página publicable y vistosa sin adelantar el mapa de la Fase 1.                                                                                                          |
 | Página `#/diseno`                                                  | Muestrario vivo del sistema de diseño; se puede retirar en la Fase 4.                                                                                                    |
 | E2E fuera del workflow de deploy                                   | El flujo sigue la sección 3 de la especificación; se pueden añadir si se quiere.                                                                                         |
+
+## Fase 1
+
+| Decisión                                                                    | Motivo                                                                   |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Tierra punteada con un `<pattern>` SVG                                      | Estética de centro de mando sin miles de nodos.                          |
+| Un `path` por región en vez de uno por país                                 | Menos DOM y permite encender el mapa por zonas en la intro.              |
+| `world-atlas` 110m, sin Antártida                                           | Ligero (40 KB comprimido). A mucho zoom las costas se ven simplificadas. |
+| Cámara con `interpolateZoom` y escritura directa en el DOM                  | Vuelo cinematográfico sin re-renderizar React en cada fotograma.         |
+| Halo y retícula ocultos durante el vuelo                                    | En pruebas, el vuelo pasó de unos 49 a 58 fps.                           |
+| Marcadores como botones HTML, separados con líneas guía                     | Accesibles, tamaño constante y sin solaparse (p. ej. Morris y Mirai).    |
+| Arcos en canvas; los ambientales son decorativos                            | Rendimiento. No representan conexiones reales entre casos.               |
+| En móvil el mapa arranca acercado y se puede arrastrar                      | El mundo completo en vertical sería ilegible.                            |
+| La intro no se cierra sola y no sale en enlaces directos                    | No quita el control al usuario.                                          |
+| La cabecera y los controles se ocultan durante la intro                     | El protagonismo es del mapa encendiéndose.                               |
+| El marcador de WannaCry está en Londres                                     | Es su impacto más emblemático; no se afirma un punto de origen.          |
+| Textos del mapa en los locales globales; los de cada ficha, junto al ataque | Los primeros se necesitan al cargar; los segundos, bajo demanda.         |

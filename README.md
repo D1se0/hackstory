@@ -88,3 +88,8 @@ docs             decisiones y capturas
 
 Imágenes generadas con `node scripts/generar-imagenes.mjs` (iconos y vista previa) y
 `node scripts/generar-readme.mjs` (capturas y GIF).
+
+## Licencia
+
+[MIT](LICENSE). Los datos del mapa y las tipografías conservan sus propias licencias, y las fuentes
+enlazadas pertenecen a sus autores.

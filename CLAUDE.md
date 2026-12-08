@@ -84,4 +84,4 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
 - Las pruebas usan Mirai como caso "Próximamente"; cambiarlo cuando se publique.
-- Pendiente de decisión del usuario: licencia del repositorio.
+- Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

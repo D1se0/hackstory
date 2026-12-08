@@ -6,7 +6,10 @@ const button = (page: Page, name: string | RegExp) =>
 
 test('recorrido completo: mapa → reproducir → pausar → información → saltar → fin → mapa', async ({
   page,
+  browserName,
 }) => {
+  // Sin GPU (WebKit en Actions) el reproductor va más lento que el tiempo real.
+  test.slow();
   await page.goto('./');
   await mapReady(page);
   await marker(page, 'wannacry').click();
@@ -40,7 +43,11 @@ test('recorrido completo: mapa → reproducir → pausar → información → sa
 
   await button(page, /Ir al paso 15/).click();
   await page.getByRole('combobox', { name: 'Velocidad' }).selectOption('2');
-  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 15_000 });
+  const started = Date.now();
+  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 60_000 });
+  // En Actions aparece como aviso: sirve para vigilar el rendimiento de cada motor.
+  const seconds = ((Date.now() - started) / 1000).toFixed(1);
+  process.stdout.write(`::notice title=Último paso (${browserName})::${seconds} s a 2x\n`);
   await button(page, 'Ver fuentes').click();
   await expect(page.getByRole('link', { name: /CERT-EU/ })).toBeVisible();
   await page.getByTestId('ending').getByRole('link', { name: 'Volver al mapa' }).click();

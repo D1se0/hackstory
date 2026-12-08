@@ -61,6 +61,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './',
     './#/ataque/wannacry',
     './#/cinematica/wannacry',
+    './#/cinematica/stuxnet',
     './#/acerca',
     './#/diseno',
   ]) {

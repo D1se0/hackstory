@@ -92,3 +92,22 @@ test.describe('con movimiento reducido', () => {
     await expect(page.locator('.cine-glitch')).toHaveCount(0);
   });
 });
+
+test('Stuxnet: la pantalla del operador miente mientras sube la presión', async ({ page }) => {
+  await page.goto('./#/ataque/stuxnet');
+  await page.getByRole('link', { name: 'Ver cinemática' }).click();
+  await button(page, 'Cinemática continua').click();
+  await button(page, /Ir al paso 10/).click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'overpressure');
+  await expect(page.getByTestId('replay')).toHaveText('Grabación repetida en bucle');
+
+  // El ataque de velocidad no falsea lecturas: no hay segunda pantalla.
+  await button(page, /Ir al paso 11/).click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'speed');
+  await expect(page.getByTestId('replay')).toHaveCount(0);
+
+  await page.getByRole('slider').fill((await page.getByRole('slider').getAttribute('max')) ?? '');
+  await expect(page.getByTestId('ending')).toBeVisible();
+  await button(page, 'Ver fuentes').click();
+  await expect(page.getByRole('link', { name: /Langner/ })).toBeVisible();
+});

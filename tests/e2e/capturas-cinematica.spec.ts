@@ -1,7 +1,8 @@
-import { steps } from '../../src/content/attacks/wannacry/cinematic';
+import { steps } from '../../src/content/attacks/stuxnet/cinematic';
 import { expect, test } from './fixtures';
 
-const FASE = 'fase4';
+const FASE = 'fase5';
+const ATTACK = 'stuxnet';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },
@@ -10,7 +11,7 @@ const viewports = {
 };
 
 /** Un instante avanzado de cada paso; algunos piden otro para enseñar lo esencial. */
-const AT: Record<string, number> = { eternalblue: 0.68, impact: 0.95, ransom: 0.5 };
+const AT: Record<string, number> = { speed: 0.4, damage: 0.95 };
 let start = 0;
 const moments = steps.map((step, index) => {
   const time = start + step.duration * (AT[step.id] ?? 0.86);
@@ -32,7 +33,12 @@ for (const language of ['es', 'en']) {
           quality: 80,
         });
 
-      await page.goto('./#/cinematica/wannacry');
+      await page.goto(`./#/ataque/${ATTACK}`);
+      await page.getByRole('complementary').locator('dd').first().waitFor();
+      await page.waitForTimeout(1800);
+      await shot('00-ficha');
+
+      await page.goto(`./#/cinematica/${ATTACK}`);
       const startButton = page.getByRole('button', {
         name: es ? 'Cinemática continua' : 'Continuous',
       });

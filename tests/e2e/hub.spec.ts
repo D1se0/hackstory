@@ -105,8 +105,8 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await expect(page.locator('[data-marker]')).toHaveCount(4);
   await page.getByRole('slider', { name: 'Año inicial' }).fill('1988');
 
-  await page.getByRole('button', { name: 'Stuxnet, 2010', exact: true }).click();
-  await expect(page.getByRole('complementary')).toContainText('Natanz');
+  await page.getByRole('button', { name: 'Mirai, 2016', exact: true }).click();
+  await expect(page.getByRole('complementary')).toContainText('Manchester (Nuevo Hampshire)');
   await page.keyboard.press('Escape');
 
   await page.getByRole('button', { name: 'Lista de ataques' }).click();

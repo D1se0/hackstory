@@ -48,7 +48,7 @@ test('mapa, ficha, lista y aviso', async ({ page }) => {
   await page.goto('./#/ataque/wannacry');
   await page.getByRole('complementary').locator('dd').first().waitFor();
   await audit(page, 'ficha');
-  await page.goto('./#/ataque/stuxnet');
+  await page.goto('./#/ataque/mirai');
   await audit(page, 'ficha bloqueada');
   await page.goto('./');
   await button(page, 'Lista de ataques').click();
@@ -94,4 +94,14 @@ test('cinemática: inicio, escenas, información y final', async ({ page }) => {
   await slider.fill('187');
   await button(page, 'Ver fuentes').click();
   await audit(page, 'final');
+});
+
+test('sala de control (Stuxnet)', async ({ page }) => {
+  await page.goto('./#/cinematica/stuxnet');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [10, 11]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
 });

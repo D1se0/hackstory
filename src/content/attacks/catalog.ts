@@ -13,7 +13,13 @@ interface Entry {
 /** Datos mínimos para pintar el mapa. Textos: `attacks.<id>.*` en los locales. */
 const entries = [
   { id: 'morris', year: 1988, category: 'worm', location: [-71.09, 42.36] },
-  { id: 'stuxnet', year: 2010, category: 'sabotage', location: [51.73, 33.72] },
+  {
+    id: 'stuxnet',
+    year: 2010,
+    category: 'sabotage',
+    location: [51.73, 33.72],
+    load: () => import('./stuxnet'),
+  },
   { id: 'heartbleed', year: 2014, category: 'vulnerability', location: [25.47, 65.01] },
   { id: 'mirai', year: 2016, category: 'botnet', location: [-71.46, 42.99] },
   {

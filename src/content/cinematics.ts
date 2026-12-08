@@ -5,6 +5,7 @@ import type { CinematicModule } from '../engine/types';
  * añade aquí su entrada: el motor no necesita cambios.
  */
 export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>> = {
+  stuxnet: () => import('./attacks/stuxnet'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

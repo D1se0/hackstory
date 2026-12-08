@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
+import * as stuxnet from '../../src/content/attacks/stuxnet';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -70,6 +71,12 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
     }
     if (scene.type === 'timeline') keys.push(...scene.milestones.map((m) => `milestones.${m.id}`));
     if (scene.type === 'defense') keys.push(...scene.measures.map((m) => `measures.${m}`));
+    if (scene.type === 'control') {
+      keys.push('control.real', `control.${scene.metric}.label`, `control.${scene.metric}.unit`);
+      if (scene.replayFrom !== undefined) {
+        keys.push('control.screen', 'control.live', 'control.looping');
+      }
+    }
   }
   for (const stat of ending.stats) {
     keys.push(`ending.stats.${stat.id}.value`, `ending.stats.${stat.id}.label`);
@@ -81,6 +88,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 }
 
 const contentModules = [
+  ['stuxnet', stuxnet, stuxnet.cinematic],
   ['wannacry', wannacry, wannacry.cinematic],
   ['_template', template, templateCinematic],
 ] as const;

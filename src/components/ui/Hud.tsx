@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 
 const links = [
   { to: '/', key: 'nav.map' },
-  { to: '/diseno', key: 'nav.design' },
+  { to: '/acerca', key: 'nav.about' },
 ] as const;
 
 export function Hud() {
@@ -20,7 +20,9 @@ export function Hud() {
         className={cx(
           'flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-3 sm:gap-x-6',
           // En el mapa la cabecera ocupa todo el ancho, como el resto de la pantalla.
-          pathname.startsWith('/diseno') ? 'mx-auto max-w-7xl sm:px-8' : 'sm:px-5',
+          pathname === '/diseno' || pathname === '/acerca'
+            ? 'mx-auto max-w-7xl sm:px-8'
+            : 'sm:px-5',
         )}
       >
         <Link to="/" className="mr-auto flex min-h-11 items-center gap-2 sm:gap-3">

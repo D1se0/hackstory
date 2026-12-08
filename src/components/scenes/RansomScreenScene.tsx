@@ -14,7 +14,7 @@ export function RansomScreenScene({ scene, local, text, reduced }: SceneProps<'r
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d={LOCK_ICON} />
       </svg>
-      <h3>{text('ransom.title')}</h3>
+      <h2>{text('ransom.title')}</h2>
       <p>
         {reduced ? body : typedText(body, typingProgress(local, { start: 0.6, duration: 3.5 }))}
       </p>

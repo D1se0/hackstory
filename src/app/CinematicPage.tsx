@@ -58,7 +58,7 @@ function Loader({ id, exitTo }: { id: string; exitTo: string }) {
   );
 }
 
-export function CinematicPage() {
+export default function CinematicPage() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
   const attack = findAttack(id);

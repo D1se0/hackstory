@@ -36,7 +36,7 @@ const states: {
   { id: 'encrypted', tone: 'magenta' },
 ];
 
-export function DesignPage() {
+export default function DesignPage() {
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
 

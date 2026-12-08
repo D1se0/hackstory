@@ -6,6 +6,7 @@ export const es = {
     ogLocale: 'es_ES',
   },
   common: {
+    loading: 'Cargando…',
     brand: 'Cyber Attack Chronicles',
     close: 'Cerrar',
     comingSoon: 'Próximamente',
@@ -19,7 +20,7 @@ export const es = {
   nav: {
     label: 'Navegación principal',
     map: 'Mapa',
-    design: 'Sistema de diseño',
+    about: 'Acerca de',
   },
   categories: {
     worm: 'Gusano',
@@ -215,7 +216,31 @@ export const es = {
     conceptual:
       'Este proyecto explica los ataques a nivel conceptual: qué ocurrió, por qué funcionó y cómo se mitigó.',
     noExploits:
-      'No contiene código de explotación ni instrucciones para reproducir ningún ataque. Las terminales que aparezcan serán simulaciones ficticias.',
+      'No contiene código de explotación ni instrucciones para reproducir ningún ataque. Las consolas y pantallas que aparecen son simulaciones.',
+  },
+  about: {
+    title: 'Acerca de',
+    intro:
+      'Cyber Attack Chronicles cuenta los ciberataques que cambiaron la historia para que cualquiera entienda qué pasó y cómo protegerse.',
+    legal:
+      'Usa lo aprendido para defender. Acceder a sistemas ajenos sin permiso es delito en la mayoría de los países.',
+    methodTitle: 'Cómo se elabora',
+    method:
+      'Cada caso enlaza sus fuentes. Lo que está discutido o sin confirmar se señala como tal, y las pantallas recreadas se identifican.',
+    report: 'Si ves un error, avísalo en el repositorio.',
+    issues: 'Abrir una incidencia en GitHub',
+    privacyTitle: 'Privacidad',
+    privacy:
+      'Sin cuentas, sin cookies y sin analítica. Tu idioma y tus preferencias se guardan solo en tu navegador.',
+    hosting:
+      'La web está alojada en GitHub Pages, que puede registrar las visitas según su propia política.',
+    accessTitle: 'Accesibilidad',
+    access:
+      'Se puede usar con teclado, respeta la opción de reducir movimiento y ofrece una lista de ataques como alternativa al mapa. El sonido empieza apagado.',
+    creditsTitle: 'Créditos',
+    map: 'Mapa: datos de Natural Earth a través de world-atlas.',
+    fonts: 'Tipografías Orbitron, Space Grotesk y JetBrains Mono (SIL Open Font License).',
+    demo: 'Ver la demostración del motor (historia inventada)',
   },
   design: {
     title: 'Sistema de diseño',

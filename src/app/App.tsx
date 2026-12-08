@@ -1,13 +1,17 @@
 import { domAnimation, LazyMotion, m, MotionConfig } from 'framer-motion';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Backdrop } from '../components/ui/Backdrop';
 import { Hud } from '../components/ui/Hud';
 import { CINEMATICS } from '../content/cinematics';
 import { cx } from '../utils/cx';
-import { CinematicPage } from './CinematicPage';
-import { DesignPage } from './DesignPage';
 import { HubPage } from './HubPage';
+
+// El mapa carga de entrada; el resto de pantallas, cuando se visitan.
+const AboutPage = lazy(() => import('./AboutPage'));
+const CinematicPage = lazy(() => import('./CinematicPage'));
+const DesignPage = lazy(() => import('./DesignPage'));
 
 export function App() {
   const { t } = useTranslation();
@@ -51,13 +55,18 @@ export function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Routes>
-              <Route path="/" element={hub} />
-              <Route path="/ataque/:id" element={hub} />
-              <Route path="/cinematica/:id" element={<CinematicPage />} />
-              <Route path="/diseno" element={<DesignPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+            <Suspense
+              fallback={<p className="m-auto font-mono text-muted">{t('common.loading')}</p>}
+            >
+              <Routes>
+                <Route path="/" element={hub} />
+                <Route path="/ataque/:id" element={hub} />
+                <Route path="/cinematica/:id" element={<CinematicPage />} />
+                <Route path="/diseno" element={<DesignPage />} />
+                <Route path="/acerca" element={<AboutPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </m.main>
         </div>
       </MotionConfig>

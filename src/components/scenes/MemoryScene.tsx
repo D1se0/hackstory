@@ -44,7 +44,7 @@ export function MemoryScene({ step, scene, local, text }: SceneProps<'memory'>) 
             className="cine-memory-group"
             style={{ flexGrow: group.grow, flexBasis: 0, ['--group' as string]: group.color }}
           >
-            <h3>{text(`memory.${group.id}`)}</h3>
+            <h2>{text(`memory.${group.id}`)}</h2>
             <div className="cine-memory-cells">
               {Array.from({ length: group.size }, (_, i) => {
                 const index = group.from + i;

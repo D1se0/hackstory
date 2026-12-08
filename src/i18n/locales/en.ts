@@ -8,6 +8,7 @@ export const en: Translation = {
     ogLocale: 'en_US',
   },
   common: {
+    loading: 'Loading…',
     brand: 'Cyber Attack Chronicles',
     close: 'Close',
     comingSoon: 'Coming soon',
@@ -21,7 +22,7 @@ export const en: Translation = {
   nav: {
     label: 'Main navigation',
     map: 'Map',
-    design: 'Design system',
+    about: 'About',
   },
   categories: {
     worm: 'Worm',
@@ -213,7 +214,30 @@ export const en: Translation = {
     conceptual:
       'This project explains attacks at a conceptual level: what happened, why it worked and how it was mitigated.',
     noExploits:
-      'It contains no exploit code and no instructions for reproducing any attack. Any terminal shown on screen is a fictional simulation.',
+      'It contains no exploit code and no instructions to reproduce any attack. The consoles and screens shown are simulations.',
+  },
+  about: {
+    title: 'About',
+    intro:
+      'Cyber Attack Chronicles tells the stories of the cyberattacks that changed history, so anyone can understand what happened and how to stay safe.',
+    legal:
+      'Use what you learn to defend. Accessing systems without permission is a crime in most countries.',
+    methodTitle: 'How it is made',
+    method:
+      'Every case links its sources. Anything disputed or unconfirmed is flagged as such, and re-created screens are labelled.',
+    report: 'If you spot a mistake, report it in the repository.',
+    issues: 'Open an issue on GitHub',
+    privacyTitle: 'Privacy',
+    privacy:
+      'No accounts, no cookies and no analytics. Your language and preferences are stored only in your browser.',
+    hosting: 'The site is hosted on GitHub Pages, which may log visits under its own policy.',
+    accessTitle: 'Accessibility',
+    access:
+      'It works with a keyboard, honours the reduce-motion setting and offers a list of attacks as an alternative to the map. Sound starts off.',
+    creditsTitle: 'Credits',
+    map: 'Map: Natural Earth data via world-atlas.',
+    fonts: 'Orbitron, Space Grotesk and JetBrains Mono typefaces (SIL Open Font License).',
+    demo: 'Watch the engine demo (made-up story)',
   },
   design: {
     title: 'Design system',

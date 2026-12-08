@@ -38,7 +38,14 @@ function useSoundCues(store: PlayerStore, cinematic: Cinematic, enabled: boolean
   useEffect(() => {
     if (!enabled) return;
     const sound = createSound();
+    const mood = (time: number) =>
+      cinematic.steps[store.timeline.locate(time).index]!.scene.type === 'defense'
+        ? 'calm'
+        : 'tension';
+    const initial = store.getState();
+    if (initial.playing) sound.ambient(mood(initial.time));
     const unsubscribe = store.subscribe((state, previous) => {
+      sound.ambient(state.playing ? mood(state.time) : null);
       if (!state.playing || state.time <= previous.time || state.time - previous.time > 0.5) return;
       const now = store.timeline.locate(state.time);
       const before = store.timeline.locate(previous.time);

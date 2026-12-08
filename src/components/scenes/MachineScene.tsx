@@ -20,7 +20,7 @@ export function MachineScene({ step, scene, local, text, reduced }: SceneProps<'
     <div className="cine-window w-[min(54rem,94%)]">
       <div className="grid gap-3 p-3 sm:grid-cols-[11rem_1fr] sm:gap-5 sm:p-5">
         <section>
-          <h3 className="cine-heading">{t('scene.processes')}</h3>
+          <h2 className="cine-heading">{t('scene.processes')}</h2>
           <ul className="flex flex-wrap gap-2 sm:flex-col">
             {scene.processes.map((id) => (
               <li
@@ -34,7 +34,7 @@ export function MachineScene({ step, scene, local, text, reduced }: SceneProps<'
           </ul>
         </section>
         <section>
-          <h3 className="cine-heading">{t('scene.files')}</h3>
+          <h2 className="cine-heading">{t('scene.files')}</h2>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             {scene.files.map((file) => {
               const { state, age } = stateOf(step.actions, local, file.id);

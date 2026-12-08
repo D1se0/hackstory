@@ -46,8 +46,9 @@ test('recorrido: tarjeta, vuelo, ficha, cinemática y vuelta', async ({ page }) 
     .toBeGreaterThan(40);
 
   await panel.getByRole('link', { name: 'Ver cinemática' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('WannaCry');
-  await page.getByRole('link', { name: 'Volver al mapa' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('WannaCry y EternalBlue');
+  await page.getByRole('button', { name: 'Cinemática continua' }).click();
+  await page.getByRole('link', { name: 'Salir al mapa' }).click();
   await expect(panel).toBeVisible();
   await panel.getByRole('button', { name: 'Cerrar ficha' }).click();
   await expect(panel).toBeHidden();

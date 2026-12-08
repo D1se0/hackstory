@@ -36,10 +36,10 @@ describe('mapa', () => {
 
     expect(await within(panel()).findByText('+200.000')).toBeInTheDocument();
     expect(within(panel()).getByRole('heading', { level: 2 })).toHaveFocus();
-    expect(within(panel()).getAllByRole('link', { name: /pestaña nueva/ })).toHaveLength(7);
+    expect(within(panel()).getAllByRole('link', { name: /pestaña nueva/ })).toHaveLength(13);
 
     await user.click(within(panel()).getByRole('link', { name: es.panel.watch }));
-    expect(screen.getByText(es.cinematic.body)).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: es.player.continuous })).toBeInTheDocument();
   });
 
   it('una ficha bloqueada no ofrece cinemática y se cierra con Escape', async () => {

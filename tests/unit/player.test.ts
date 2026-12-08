@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { steps } from '../../src/content/attacks/demo/steps';
+import { steps as wannacry } from '../../src/content/attacks/wannacry/cinematic';
 import { createPlayerStore } from '../../src/engine/playerStore';
 import {
   buildTimeline,
@@ -172,8 +173,8 @@ describe('estado visual', () => {
     expect(cameraAt(keyframes, 5, resolve)).toMatchObject({ x: 1, zoom: 4 });
   });
 
-  it('las acciones de la demo caben en su paso y apuntan a elementos que existen', () => {
-    for (const step of steps) {
+  it('las acciones caben en su paso y apuntan a elementos que existen', () => {
+    for (const step of [...steps, ...wannacry]) {
       const { scene } = step;
       const ids = new Set<string>(
         scene.type === 'map'
@@ -186,7 +187,9 @@ describe('estado visual', () => {
                 ? scene.milestones.map((m) => m.id)
                 : scene.type === 'defense'
                   ? scene.measures
-                  : [],
+                  : scene.type === 'memory'
+                    ? ['check']
+                    : [],
       );
       for (const action of step.actions) {
         const end = action.at + ('duration' in action ? (action.duration ?? 0) : 0);

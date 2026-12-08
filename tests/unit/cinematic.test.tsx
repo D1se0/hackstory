@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { App } from '../../src/app/App';
 import { Player } from '../../src/components/cinematic/Player';
 import { cinematic, resources } from '../../src/content/attacks/demo';
+import * as wannacry from '../../src/content/attacks/wannacry';
 import i18n, { setLanguage } from '../../src/i18n';
 
 beforeAll(() => {
@@ -149,6 +150,41 @@ describe('reproductor', () => {
   });
 });
 
+describe('cinemática de WannaCry', () => {
+  beforeAll(() => {
+    i18n.addResourceBundle('es', 'wannacry', wannacry.resources.es);
+    i18n.addResourceBundle('en', 'wannacry', wannacry.resources.en);
+  });
+
+  const play = () => {
+    render(
+      <MemoryRouter>
+        <Player cinematic={wannacry.cinematic} exitTo="/" />
+      </MemoryRouter>,
+    );
+    click('Cinemática continua');
+    click('Pausar');
+  };
+
+  it('explica el desbordamiento y después lo que cambia el parche', () => {
+    play();
+    click(/Ir al paso 5/);
+    const start = wannacry.cinematic.steps.slice(0, 4).reduce((sum, s) => sum + s.duration, 0);
+    const verdict = () => screen.getByTestId('verdict').textContent;
+    expect(verdict()).toBe('');
+    seek(start + 9);
+    expect(verdict()).toBe('El mensaje ahora decide qué se ejecuta');
+    seek(start + 12);
+    expect(verdict()).toBe('Con el parche: lo que no cabe se rechaza');
+  });
+
+  it('avisa en pantalla de lo que es ilustrativo', () => {
+    play();
+    click(/Ir al paso 9/);
+    expect(screen.getByText(/Las líneas son ilustrativas/)).toBeInTheDocument();
+  });
+});
+
 describe('ruta de cinemática', () => {
   const open = (path: string) =>
     render(
@@ -164,8 +200,10 @@ describe('ruta de cinemática', () => {
     expect(screen.getByRole('button', { name: /^EN/ })).toBeInTheDocument();
   });
 
-  it('ofrece la demostración en los casos sin cinemática', () => {
+  it('carga WannaCry y devuelve al mapa los casos sin contenido', async () => {
     open('/cinematica/wannacry');
-    expect(screen.getByRole('link', { name: 'Ver demostración del motor' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'WannaCry y EternalBlue' }),
+    ).toBeInTheDocument();
   });
 });

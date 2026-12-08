@@ -44,7 +44,12 @@ const SAME_IN_BOTH = new Set([
 /** Claves de texto que el motor pedirá al reproducir una cinemática. */
 function cinematicKeys({ steps, ending }: Cinematic): string[] {
   const keys = ['title', 'subtitle', 'intro'];
-  for (const { id, scene, actions, info } of steps) {
+  for (const { id, scene, actions, info, note } of steps) {
+    if (note) keys.push(`steps.${id}.note`);
+    if (scene.type === 'memory') {
+      const parts = ['incoming', 'reserved', 'adjacent', 'control', 'hijacked', 'patched'];
+      keys.push(...parts.map((k) => `memory.${k}`));
+    }
     keys.push(...['title', 'narration', 'heading', 'body'].map((k) => `steps.${id}.${k}`));
     if (info?.technical) keys.push(`steps.${id}.technical`);
     if (info?.defense) keys.push(`steps.${id}.defense`);
@@ -76,7 +81,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 }
 
 const contentModules = [
-  ['wannacry', wannacry, undefined],
+  ['wannacry', wannacry, wannacry.cinematic],
   ['_template', template, templateCinematic],
 ] as const;
 
@@ -151,7 +156,8 @@ describe.each(contentModules)('contenido de %s', (_name, { detail, resources }, 
       ...detail.sources.map((s) => `sources.${s.id}`),
       ...(cinematic ? cinematicKeys(cinematic) : []),
     ];
-    expect([...spanish.keys()].sort()).toEqual(needed.sort());
+    // El mapa y la cinemática comparten claves (las fuentes).
+    expect([...spanish.keys()].sort()).toEqual([...new Set(needed)].sort());
     for (const source of detail.sources) expect(source.url).toMatch(/^https:/);
   });
 });

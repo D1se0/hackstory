@@ -11,7 +11,6 @@ test('recorrido completo: mapa → reproducir → pausar → información → sa
   await mapReady(page);
   await marker(page, 'wannacry').click();
   await page.getByRole('link', { name: 'Ver cinemática' }).click();
-  await page.getByRole('link', { name: 'Ver demostración del motor' }).click();
   await button(page, 'Cinemática continua').click();
 
   const stage = page.getByTestId('stage');
@@ -24,26 +23,26 @@ test('recorrido completo: mapa → reproducir → pausar → información → sa
   expect(await stage.innerHTML()).toBe(frozen);
 
   await button(page, 'Información de este punto').click();
-  await expect(page.getByRole('complementary')).toContainText('Qué es un gusano');
+  await expect(page.getByRole('complementary')).toContainText('Un mundo conectado y sin parchear');
   await button(page, 'Cerrar información').click();
 
   await button(page, 'Reproducir').click();
   await expect(position).toContainText('0:04');
 
-  await button(page, /Ir al paso 3/).click();
-  await expect(stage).toHaveAttribute('data-step', 'spread');
+  await button(page, /Ir al paso 5/).click();
+  await expect(stage).toHaveAttribute('data-step', 'eternalblue');
 
   // Cambio de idioma en caliente: mismo paso, textos nuevos.
   await button(page, /^EN/).click();
-  await expect(page.getByTestId('step-title')).toHaveText('Spreading across the network');
-  await expect(stage).toHaveAttribute('data-step', 'spread');
+  await expect(page.getByTestId('step-title')).toHaveText('How EternalBlue works');
+  await expect(stage).toHaveAttribute('data-step', 'eternalblue');
   await button(page, /^ES/).click();
 
-  await button(page, /Ir al paso 7/).click();
+  await button(page, /Ir al paso 15/).click();
   await page.getByRole('combobox', { name: 'Velocidad' }).selectOption('2');
-  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 15_000 });
   await button(page, 'Ver fuentes').click();
-  await expect(page.getByRole('link', { name: /CISA/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /CERT-EU/ })).toBeVisible();
   await page.getByTestId('ending').getByRole('link', { name: 'Volver al mapa' }).click();
   await mapReady(page);
 });

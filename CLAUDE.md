@@ -49,15 +49,15 @@ Sin GSAP (ver `docs/DECISIONES.md`). Pendiente si se necesita en la Fase 4: Howl
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
 - Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
-- `components/scenes/` (las siete escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
+- `components/scenes/` (ocho escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
 - `content/cinematics.ts` registra las cinemáticas; `content/attacks/demo/` es la demostración ficticia (`#/cinematica/demo`).
 
 ## Estado de las fases
 
 - [x] Fase 0 — Cimientos
 - [x] Fase 1 — Mapa interactivo
-- [x] **Fase 2 — Motor de cinemáticas** (hecha; pendiente de confirmación del usuario)
-- [ ] Fase 3 — WannaCry + EternalBlue
+- [x] Fase 2 — Motor de cinemáticas
+- [x] **Fase 3 — WannaCry + EternalBlue** (hecha; pendiente de confirmación del usuario)
 - [ ] Fase 4 — Pulido y lanzamiento
 
 ## Publicación
@@ -65,9 +65,13 @@ Sin GSAP (ver `docs/DECISIONES.md`). Pendiente si se necesita en la Fase 4: Howl
 - Repo: `D1se0/hackstory`, remoto `git@github-hackstory:D1se0/hackstory.git` (alias SSH con deploy key en `~/.ssh/hackstory_deploy`).
 - Web: https://d1se0.github.io/hackstory/ (cada push a `main` despliega).
 
-## Para la Fase 3
+## Contenido de WannaCry
 
-- Crear `content/attacks/wannacry/` → `cinematic.ts` + textos, exportarlo y registrarlo en `cinematics.ts` (ver `_template/README.md`).
-- Verificar cada dato con fuentes (estructura sugerida en la sección 9 de la especificación).
-- Los E2E usan la demo y el botón "Ver demostración del motor" de la página "En producción" de WannaCry: ajustarlos al publicar su cinemática.
+- `content/attacks/wannacry/`: `cinematic.ts` (15 pasos, 3:07), `i18n/film.{es,en}.ts`, fuentes en `index.ts`.
+- Reglas de contenido: nada de comandos reales, dominios del kill switch ni direcciones de pago; lo discutido (NSA, atribución, cifras) se señala como tal.
+
+## Para la Fase 4
+
+- Rendimiento, accesibilidad, audio, SEO/Open Graph, favicon/manifest, README con capturas y GIF, página "Acerca de / Aviso educativo", verificación final en la URL real.
+- `npm run capturas` regenera las capturas de fases anteriores: usar `npx playwright test --project=capturas capturas-cinematica` y ajustar `FASE`.
 - Los resúmenes de los casos "Próximamente" son de conocimiento general: verificarlos al construir cada uno.

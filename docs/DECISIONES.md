@@ -50,3 +50,17 @@
 | Con movimiento reducido la cámara corta entre encuadres                                | Sin travellings, sacudidas ni tecleo, con la misma información.                                                                                                |
 | La cinemática no muestra la cabecera general                                           | Pantalla completa; lleva su propio selector de idioma y salida.                                                                                                |
 | Si la pestaña se oculta, se pausa                                                      | No se pierde parte de la historia.                                                                                                                             |
+
+## Fase 3
+
+| Decisión                                                               | Motivo                                                                            |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 15 pasos (la especificación sugería 14)                                | El cifrado híbrido merece su propio paso.                                         |
+| Escena nueva `memory` para EternalBlue                                 | Enseña el desbordamiento y lo que cambia el parche sin ningún detalle explotable. |
+| Cifrado híbrido y kill switch sobre la escena de red                   | Reutiliza el motor: son cadenas de elementos y mensajes.                          |
+| Aviso visible en pantalla (`note`)                                     | Marca lo recreado, ilustrativo o no confirmado donde se ve, no solo en el panel.  |
+| Los arcos mundiales son ilustrativos                                   | No se conoce con certeza el primer equipo infectado.                              |
+| Sin número de idiomas de la nota de rescate                            | Ninguna fuente leída lo confirmaba.                                               |
+| Sin dominio del kill switch ni comandos de borrado                     | No aportan a la explicación y la especificación excluye material reproducible.    |
+| El contador mundial sube hasta 200.000                                 | La estimación baja; se indica que es una animación, no una medición.              |
+| En móvil, con muchos lugares juntos, se rotula solo el último activado | Las etiquetas de Europa se pisaban.                                               |

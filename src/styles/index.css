@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './tokens.css';
 @import './effects.css';
+@import './map.css';
 
 @layer base {
   html {

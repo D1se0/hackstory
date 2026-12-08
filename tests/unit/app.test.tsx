@@ -24,7 +24,7 @@ describe('aplicación', () => {
   it('cambia a inglés en caliente sin remontar la página', async () => {
     const user = userEvent.setup();
     renderApp('/diseno');
-    const heading = screen.getByRole('heading', { level: 1 });
+    const heading = await screen.findByRole('heading', { level: 1 });
 
     await user.click(screen.getByRole('button', { name: /^EN/ }));
 
@@ -36,7 +36,7 @@ describe('aplicación', () => {
   it('conserva el estado abierto de la interfaz al cambiar de idioma', async () => {
     const user = userEvent.setup();
     renderApp('/diseno');
-    await user.click(screen.getByRole('button', { name: es.design.openModal }));
+    await user.click(await screen.findByRole('button', { name: es.design.openModal }));
     const dialog = screen.getByRole('dialog');
 
     const { default: i18n } = await import('../../src/i18n');
@@ -45,6 +45,17 @@ describe('aplicación', () => {
     expect(within(dialog).getByRole('heading')).toHaveTextContent(en.notice.title);
     await user.click(within(dialog).getByRole('button', { name: en.common.close }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('tiene una página "Acerca de" con el aviso educativo, enlazada en la cabecera', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('link', { name: es.nav.about }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: es.about.title }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(es.notice.noExploits)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: es.about.demo })).toBeInTheDocument();
   });
 
   it('redirige las rutas desconocidas al mapa', () => {

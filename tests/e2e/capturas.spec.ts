@@ -1,6 +1,6 @@
 import { expect, mapReady, marker, test } from './fixtures';
 
-const FASE = 'fase1';
+const FASE = 'fase4';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },
@@ -68,7 +68,6 @@ for (const language of ['es', 'en']) {
       await shot('08-filtros');
 
       await page.goto('./#/cinematica/wannacry');
-      await page.reload();
       await page.getByRole('heading', { level: 1 }).waitFor();
       await settle();
       await shot('09-cinematica');
@@ -78,6 +77,11 @@ for (const language of ['es', 'en']) {
       await page.getByRole('button', { name: /Lista de ataques|Attack list/ }).click();
       await settle();
       await shot('10-lista');
+
+      await page.goto('./#/acerca');
+      await page.getByRole('heading', { level: 1 }).waitFor();
+      await page.waitForTimeout(700);
+      await shot('11-acerca-de');
     });
   }
 }

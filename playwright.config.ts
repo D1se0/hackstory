@@ -10,11 +10,15 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,
   forbidOnly: !!process.env.CI,
-  reporter: 'list',
+  // En Actions, los fallos aparecen como anotaciones en la página de la ejecución.
+  reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: { ...devices['Desktop Chrome'], baseURL, locale: 'es-ES' },
   projects: [
     { name: 'e2e', testIgnore: '**/capturas*.spec.ts' },
     { name: 'capturas', testMatch: '**/capturas*.spec.ts' },
+    // Otros motores: se ejecutan con `--project=firefox` o `--project=webkit`.
+    { name: 'firefox', testIgnore: '**/capturas*.spec.ts', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testIgnore: '**/capturas*.spec.ts', use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,

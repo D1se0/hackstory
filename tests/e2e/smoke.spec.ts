@@ -57,7 +57,13 @@ test('404.html devuelve a la portada', async ({ page }) => {
 
 test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['./', './#/ataque/wannacry', './#/cinematica/wannacry', './#/diseno']) {
+  for (const path of [
+    './',
+    './#/ataque/wannacry',
+    './#/cinematica/wannacry',
+    './#/acerca',
+    './#/diseno',
+  ]) {
     await page.goto(path);
     await page.getByRole('heading', { level: 1 }).waitFor();
     const overflow = await page.evaluate(

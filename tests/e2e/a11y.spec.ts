@@ -1,0 +1,89 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import { expect, mapReady, test } from './fixtures';
+
+/** Auditoría automática (WCAG 2.1 A y AA) de cada pantalla. */
+async function audit(page: Page, screen: string) {
+  // Las entradas con fundido falsean el contraste: se espera a que terminen.
+  await page.waitForTimeout(900);
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+    .analyze();
+  const summary = violations.map(
+    (v) =>
+      `${v.id}: ${v.nodes
+        .map((n) => n.target.join(' '))
+        .slice(0, 4)
+        .join(' | ')}`,
+  );
+  expect.soft(summary, screen).toEqual([]);
+}
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' });
+
+test.describe('primera visita', () => {
+  test.use({ skipIntro: false });
+
+  test('intro', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('dialog').waitFor();
+    await page.waitForTimeout(4000);
+    await audit(page, 'intro');
+  });
+});
+
+test('mapa, ficha, lista y aviso', async ({ page }) => {
+  await page.goto('./');
+  await mapReady(page);
+  await audit(page, 'mapa');
+  await page.goto('./#/ataque/wannacry');
+  await page.getByRole('complementary').locator('dd').first().waitFor();
+  await audit(page, 'ficha');
+  await page.goto('./#/ataque/stuxnet');
+  await audit(page, 'ficha bloqueada');
+  await page.goto('./');
+  await button(page, 'Lista de ataques').click();
+  await audit(page, 'lista');
+  await page.keyboard.press('Escape');
+  await button(page, 'Aviso educativo').click();
+  await audit(page, 'aviso');
+});
+
+test('acerca de y página en inglés', async ({ page }) => {
+  await page.goto('./#/acerca');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await audit(page, 'acerca de');
+  await button(page, /^EN/).click();
+  await audit(page, 'about');
+});
+
+test('cinemática: inicio, escenas, información y final', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('./#/cinematica/wannacry');
+  await button(page, 'Cinemática continua').waitFor();
+  await audit(page, 'inicio');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  const slider = page.getByRole('slider');
+  // Un instante de cada tipo de escena.
+  for (const [screen, time] of Object.entries({
+    mapa: '9',
+    red: '33',
+    terminal: '45',
+    memoria: '57',
+    equipo: '82',
+    rescate: '118',
+    cronologia: '163',
+    defensa: '186',
+  })) {
+    await slider.fill(time);
+    await audit(page, screen);
+  }
+  await button(page, 'Información de este punto').click();
+  await audit(page, 'información');
+  await page.keyboard.press('Escape');
+  await slider.fill('187');
+  await button(page, 'Ver fuentes').click();
+  await audit(page, 'final');
+});

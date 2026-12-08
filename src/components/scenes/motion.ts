@@ -9,7 +9,9 @@ export function entrance(local: number, index: number, reduced: boolean, delay =
 
 /** Entrada con rebote. */
 export function pop(local: number, at: number, reduced: boolean): number {
-  return reduced ? (local >= at ? 1 : 0) : easeOutBack(progressOf(local, at, 0.55));
+  if (reduced) return local >= at ? 1 : 0;
+  // El redondeo puede dar un cero negativo, y SVG rechaza radios negativos.
+  return Math.max(0, easeOutBack(progressOf(local, at, 0.55)));
 }
 
 /** Ventana que llega girando en 3D y luego flota casi imperceptiblemente. */

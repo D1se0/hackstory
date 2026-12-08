@@ -1,7 +1,7 @@
 # Cyber Attack Chronicles
 
 Web educativa e interactiva (español / inglés) que explica los ciberataques más famosos de la historia
-paso a paso, como una cinemática sobre un mapa del mundo.
+paso a paso, como un documental animado sobre un globo en blanco y negro.
 
 **Web:** https://d1se0.github.io/hackstory/ · **Cinemática:** [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry)
 
@@ -12,13 +12,14 @@ paso a paso, como una cinemática sobre un mapa del mundo.
 
 ## Qué incluye
 
-- Mapa interactivo con línea de tiempo (1988 → hoy), filtros y fichas.
+- Globo interactivo con los casos en orden cronológico (1988 → hoy), filtros y fichas.
+- Diseño de atlas editorial: serifa, cristal esmerilado y un color propio para cada caso.
 - Motor de cinemáticas: pausa, búsqueda, velocidad, modo narrado, información por paso y pantalla final.
 - Tres cinemáticas con sus fuentes: [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry), [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet) y [NotPetya](https://d1se0.github.io/hackstory/#/cinematica/notpetya). Los demás casos aparecen como «Próximamente».
 - Español e inglés, uso con teclado, movimiento reducido y sonido opcional (apagado por defecto).
 - Sin cookies, sin analítica y sin peticiones a terceros.
 
-| Mapa                         | EternalBlue                                      | Rescate                                    |
+| Atlas                        | EternalBlue                                      | Rescate                                    |
 | ---------------------------- | ------------------------------------------------ | ------------------------------------------ |
 | ![Mapa](docs/media/mapa.jpg) | ![Escena de memoria](docs/media/eternalblue.jpg) | ![Nota de rescate](docs/media/rescate.jpg) |
 
@@ -77,7 +78,7 @@ REPO_NAME=mi-repo npm run preview   # http://localhost:4173/mi-repo/
 
 ```
 src/app          shell, rutas y páginas
-src/components   ui, map, cinematic, scenes
+src/components   ui, globe, hub, cinematic, scenes
 src/engine       motor de cinemáticas
 src/content      un directorio por ataque
 src/i18n         traducciones es / en

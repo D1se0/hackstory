@@ -1,6 +1,6 @@
 # Cyber Attack Chronicles
 
-Web educativa que explica ciberataques históricos como cinemáticas sobre un mapa del mundo.
+Web educativa que explica ciberataques históricos como cinemáticas sobre un globo.
 Especificación completa: `PROMPT_CLAUDE_CODE_CIBERATAQUES.md` (el "PROMPT_MAESTRO"). Léela antes de empezar una fase.
 
 ## Reglas de trabajo (resumen de la sección 1)
@@ -41,11 +41,18 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - Animar solo `transform`/`opacity`; respetar `prefers-reduced-motion`.
 - E2E importa `test` de `tests/e2e/fixtures.ts` (falla ante errores de consola o recursos rotos).
 
+## Diseño (atlas documental)
+
+- Tinta y papel (`tokens.css`), Instrument Serif para titulares y Geist para texto. Nada de neón ni estética «hacker».
+- `--color-accent` se redefine por caso (`accent` en `catalog.ts`); lo usan ficha y reproductor.
+- La serifa solo tiene peso 400: no poner `font-bold`/`font-black` en titulares.
+- `backdrop-filter`, `mask-image` y animaciones de pantalla completa salen caros: medir antes de añadir.
+
 ## Mapa del código
 
-- `src/content/attacks/`: `catalog.ts` (lo mínimo para el mapa; sin `load` = "Próximamente"), `types.ts`, un directorio por ataque con detalle e i18n propios (carga diferida), `_template/`.
-- `src/engine/`: `camera.ts` (`CameraController`, vuela fuera del ciclo de React) y `typewriter.ts` (función pura del tiempo). Reutilizables en la Fase 2.
-- `src/components/map/`: `MapView` (interacción, marcadores, arcos), `WorldMap` (SVG), `views.ts` (encuadres).
+- `src/content/attacks/`: `catalog.ts` (lo mínimo para el globo; sin `load` = "Próximamente"), `types.ts`, un directorio por ataque con detalle e i18n propios (carga diferida), `_template/`.
+- `src/components/globe/`: `math.ts` (proyección), `draw.ts` (canvas), `controller.ts` (vuelos), `land.ts`, `GlobeStage` (portada).
+- `src/engine/typewriter.ts` y `components/scenes/{motion,mapDirector}.ts`: animación como función pura del tiempo.
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
 - Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
@@ -60,7 +67,8 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 3 — WannaCry + EternalBlue
 - [x] Fase 4 — Pulido y lanzamiento
 - [x] Fase 5 — Stuxnet
-- [x] **Fase 6 — NotPetya** (hecha)
+- [x] Fase 6 — NotPetya
+- [x] **Rediseño «atlas documental»** (pendiente del visto bueno del usuario; Mirai va después)
 
 ## Publicación
 

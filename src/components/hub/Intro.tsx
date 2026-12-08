@@ -45,7 +45,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
             ref={skip}
             type="button"
             onClick={onDone}
-            className="min-h-11 cursor-pointer rounded-full border border-line bg-white/5 px-5 text-xs font-medium backdrop-blur-md hover:border-white/40"
+            className="min-h-11 cursor-pointer rounded-full border border-line bg-white/5 px-5 text-xs whitespace-nowrap font-medium backdrop-blur-md hover:border-white/40"
           >
             {t('intro.skip')}
           </button>

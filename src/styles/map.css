@@ -178,6 +178,13 @@
   backdrop-filter: blur(8px);
 }
 
+/* En pantallas muy estrechas los nombres se pisarían: bastan los puntos y las tarjetas. */
+@media (max-width: 22rem) {
+  .marker-label {
+    display: none;
+  }
+}
+
 .impact-dot {
   width: 0;
   height: 0;

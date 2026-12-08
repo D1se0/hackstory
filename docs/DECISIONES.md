@@ -95,3 +95,17 @@
 | Cuenta atrás y fechas opcionales en las escenas de rescate y cronología | La nota de NotPetya no tenía cuenta atrás y la lista de pérdidas no es cronológica. |
 | Zoom limitado en mapas verticales                                       | Con lugares muy juntos, en móvil no se reconocía el mapa (también en Stuxnet).      |
 | Cargos del GRU enlazados a Lawfare y no al Departamento de Justicia     | La página oficial no se pudo leer para verificarla.                                 |
+
+## Rediseño «atlas documental» (a petición del autor)
+
+El diseño anterior queda en la etiqueta `diseno-v1`.
+
+| Decisión                                                         | Motivo                                                                                |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Globo en blanco y negro dibujado en canvas, sin librería 3D      | Se aleja de la estética de «hacker», no añade dependencias y pesa poco.               |
+| Instrument Serif + Geist                                         | Aire de revista documental en lugar de tipografía futurista.                          |
+| Todo monocromo salvo un color por caso                           | El color indica en qué historia estás; en las escenas, solo se colorea lo que cambia. |
+| El giro del globo se puede detener                               | Contenido en movimiento de más de 5 segundos (WCAG 2.2.2).                            |
+| Marcadores de la cara oculta enfocables pero invisibles          | Con teclado, el globo gira hasta ellos.                                               |
+| Cámara del globo que sigue los sucesos en escenas muy repartidas | No caben todos los lugares a la vez en una esfera.                                    |
+| Sin desenfoque en tarjetas y ventanas, sin luz de fondo animada  | Costaban muchos fotogramas y apenas se notaban.                                       |

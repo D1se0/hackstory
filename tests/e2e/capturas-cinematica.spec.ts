@@ -1,7 +1,7 @@
 import { steps } from '../../src/content/attacks/notpetya/cinematic';
 import { expect, test } from './fixtures';
 
-const FASE = 'fase6';
+const FASE = 'rediseno';
 const ATTACK = 'notpetya';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },

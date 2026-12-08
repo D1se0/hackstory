@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { between } from '../../src/components/globe/controller';
+import { between, GlobeController } from '../../src/components/globe/controller';
 import { frameGlobe } from '../../src/components/globe/frame';
 import {
   angleBetween,
@@ -11,6 +11,7 @@ import {
   toVec,
 } from '../../src/components/globe/math';
 import { directedCenter, isSpread, unwrap } from '../../src/components/scenes/mapDirector';
+import { pop } from '../../src/components/scenes/motion';
 
 const view = { lon: 30, lat: 20, cx: 500, cy: 400, radius: 200 };
 
@@ -83,5 +84,25 @@ describe('dirección de las escenas de globo', () => {
 
   it('no da la vuelta larga al cruzar el antimeridiano', () => {
     expect(unwrap(-170, 175)).toBe(190);
+  });
+});
+
+describe('vuelos encadenados', () => {
+  it('un vuelo nuevo parte del destino del anterior, no del punto intermedio', () => {
+    const controller = new GlobeController();
+    const target = { lon: 10, lat: 0, cx: 900, cy: 400, radius: 300 };
+    controller.flyTo(target);
+    expect(controller.view.cx).not.toBe(900);
+    expect(controller.destination).toEqual(target);
+    controller.stop();
+    expect(controller.destination).toEqual(controller.view);
+  });
+});
+
+describe('entrada con rebote', () => {
+  it('nunca da un tamaño negativo', () => {
+    for (let local = 0; local <= 2; local += 0.01) {
+      expect(pop(local, 0.1, false)).toBeGreaterThanOrEqual(0);
+    }
   });
 });

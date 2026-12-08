@@ -47,11 +47,15 @@ const AMBIENT: [AttackId, AttackId][] = [
   ['heartbleed', 'log4shell'],
 ];
 const find = (id: AttackId) => ATTACKS.find((a) => a.id === id)!;
-const ambientArcs: GlobeArc[] = AMBIENT.map(([from, to]) => ({
-  from: toVec(find(from).location),
-  to: toVec(find(to).location),
-  color: find(from).accent,
-}));
+/** Solo los tramos cuyos dos extremos siguen a la vista tras filtrar. */
+const ambientArcs = (shown: readonly AttackMeta[]): GlobeArc[] =>
+  AMBIENT.filter((pair) => pair.every((id) => shown.some((a) => a.id === id))).map(
+    ([from, to]) => ({
+      from: toVec(find(from).location),
+      to: toVec(find(to).location),
+      color: find(from).accent,
+    }),
+  );
 
 interface GlobeStageProps {
   attacks: readonly AttackMeta[];
@@ -87,8 +91,8 @@ export function GlobeStage(props: GlobeStageProps) {
             to: toVec(a.location),
             color: selected.accent,
           }))
-        : ambientArcs,
-    [selected, affected],
+        : ambientArcs(attacks),
+    [selected, affected, attacks],
   );
 
   /** Lo que el bucle de pintado lee sin reiniciarse. */
@@ -241,15 +245,16 @@ export function GlobeStage(props: GlobeStageProps) {
     }
     // En escritorio el titular ocupa la izquierda y el globo se mete tras la tira de casos.
     // En la intro el globo va centrado detrás del titular.
-    if (booting) return { ...area, bottom: 0 };
+    if (booting) return { ...area, top: 0, bottom: 0 };
     if (wide) return { ...area, top: header, left: size.width * 0.26, bottom: bottomInset * 0.55 };
     return area;
   };
 
-  const home = (): GlobeView => ({
-    ...HOME,
-    ...frameGlobe(areaFor(false), size.width >= SIDE_PANEL_BREAKPOINT ? 1.06 : 1),
-  });
+  const home = (): GlobeView => {
+    // En la intro, más grande que el hueco: el titular va encima.
+    const fill = booting ? 1.2 : size.width >= SIDE_PANEL_BREAKPOINT ? 1.06 : 1;
+    return { ...HOME, ...frameGlobe(areaFor(false), fill) };
+  };
 
   const framed = useRef<string>('');
   const selectedId = selected?.id;
@@ -294,7 +299,7 @@ export function GlobeStage(props: GlobeStageProps) {
     const [lon, lat] = centroid(attacks.map((a) => a.location));
     live.current.touchedAt = clock();
     controller.flyTo(
-      { ...controller.view, lon, lat: clampLat(lat) },
+      { ...controller.destination, lon, lat: clampLat(lat) },
       { instant: prefersReducedMotion() },
     );
   }, [controller, shownIds, attacks, selectedId]);
@@ -384,14 +389,16 @@ export function GlobeStage(props: GlobeStageProps) {
     live.current.touchedAt = clock();
     controller.flyTo(view, { instant: prefersReducedMotion() });
   };
-  const zoomBy = (factor: number) =>
-    fly({ ...controller.view, radius: clampRadius.current(controller.view.radius * factor) });
+  const zoomBy = (factor: number) => {
+    const view = controller.destination;
+    fly({ ...view, radius: clampRadius.current(view.radius * factor) });
+  };
 
   /** Al enfocar con teclado un marcador oculto, el globo gira hasta él. */
   const reveal = (attack: AttackMeta) => {
     if (!markers.current.get(attack.id)?.hasAttribute('data-back')) return;
     const [lon, lat] = attack.location;
-    fly({ ...controller.view, lon, lat: clampLat(lat) });
+    fly({ ...controller.destination, lon, lat: clampLat(lat) });
   };
 
   const hoveredAttack = attacks.find((a) => a.id === hovered && a.id !== selected?.id);

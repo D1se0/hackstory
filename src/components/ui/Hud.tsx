@@ -39,7 +39,7 @@ export function Hud() {
                   end
                   className={({ isActive }) =>
                     cx(
-                      'inline-flex min-h-9 items-center rounded-full px-4 text-xs font-medium transition-colors duration-300',
+                      'inline-flex min-h-9 items-center rounded-full px-3 text-xs whitespace-nowrap sm:px-4 font-medium transition-colors duration-300',
                       isActive || (link.to === '/' && onMap)
                         ? 'bg-white/15 text-text'
                         : 'text-muted hover:text-text',

@@ -28,6 +28,7 @@ type Listener = (view: GlobeView) => void;
 export class GlobeController {
   view: GlobeView = { lon: -20, lat: 28, cx: 0, cy: 0, radius: 1 };
   private frame: number | null = null;
+  private target: GlobeView | null = null;
   private listeners = new Set<Listener>();
 
   subscribe(listener: Listener): () => void {
@@ -50,8 +51,14 @@ export class GlobeController {
     });
   }
 
+  /** Dónde acabará la cámara: el destino del vuelo en curso o la vista actual. */
+  get destination(): GlobeView {
+    return this.moving && this.target ? this.target : this.view;
+  }
+
   flyTo(target: GlobeView, { instant = false } = {}): void {
     this.stop();
+    this.target = target;
     if (instant) {
       this.apply(target);
       return;

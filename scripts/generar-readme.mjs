@@ -14,12 +14,15 @@ mkdirSync('docs/media', { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, locale: 'es-ES' });
-await page.addInitScript(() => localStorage.setItem('cac.intro', 'seen'));
+await page.addInitScript(() => {
+  localStorage.setItem('cac.intro', 'seen');
+  localStorage.setItem('cac.spin', 'off');
+});
 const shot = (name) => page.screenshot({ path: `docs/media/${name}.jpg`, quality: 82 });
 
 await page.goto(base);
 await page.locator('[data-world="ready"]').waitFor();
-await page.waitForTimeout(900);
+await page.waitForTimeout(3000);
 await shot('mapa');
 
 await page.goto(`${base}#/cinematica/wannacry`);
@@ -30,9 +33,9 @@ const at = async (time) => {
   await slider.fill(time.toFixed(1));
   await page.waitForTimeout(60);
 };
-await at(57);
+await at(58);
 await shot('eternalblue');
-await at(118);
+await at(119);
 await shot('rescate');
 
 // Momentos del GIF: [inicio, fin] en segundos de la cinemática.

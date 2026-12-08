@@ -12,8 +12,8 @@ export const CATEGORIES = [
 export type Category = (typeof CATEGORIES)[number];
 
 /**
- * Detalle de un ataque: se carga bajo demanda. La cinemática (`steps`) se añade
- * en la Fase 2, cuando el motor defina sus tipos. Los textos viven en `i18n/`.
+ * Detalle de un ataque: se carga bajo demanda. Su cinemática se registra aparte en
+ * `content/cinematics.ts` (tipos en `engine/types.ts`). Los textos viven en `i18n/`.
  */
 export interface AttackDetail {
   /** Encuadre del mapa al seleccionarlo; `zoom` es relativo a la vista global. */

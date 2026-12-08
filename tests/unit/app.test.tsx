@@ -1,0 +1,71 @@
+import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
+import { App } from '../../src/app/App';
+import { Tooltip } from '../../src/components/ui/Tooltip';
+import { en } from '../../src/i18n/locales/en';
+import { es } from '../../src/i18n/locales/es';
+
+const renderApp = (path = '/') =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+describe('aplicación', () => {
+  it('muestra la portada en español por defecto', () => {
+    renderApp();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(es.home.titleAccent);
+  });
+
+  it('cambia a inglés en caliente sin remontar la página', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const heading = screen.getByRole('heading', { level: 1 });
+
+    await user.click(screen.getByRole('button', { name: /^EN/ }));
+
+    expect(heading).toHaveTextContent(en.home.titleAccent);
+    expect(screen.getByRole('heading', { level: 1 })).toBe(heading);
+    expect(screen.getByRole('button', { name: /^EN/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('conserva el estado abierto de la interfaz al cambiar de idioma', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('button', { name: es.home.ctaNotice }));
+    const dialog = screen.getByRole('dialog');
+
+    const { default: i18n } = await import('../../src/i18n');
+    await act(() => i18n.changeLanguage('en'));
+
+    expect(within(dialog).getByRole('heading')).toHaveTextContent(en.notice.title);
+    await user.click(within(dialog).getByRole('button', { name: en.common.close }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('redirige las rutas desconocidas a la portada', () => {
+    renderApp('/no-existe');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(es.home.titleLead);
+  });
+});
+
+describe('Tooltip', () => {
+  it('aparece con el foco, describe al control y se descarta con Escape', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip content="ayuda">
+        <button type="button">control</button>
+      </Tooltip>,
+    );
+    await user.tab();
+    const button = screen.getByRole('button', { description: 'ayuda' });
+    expect(button).toHaveFocus();
+    expect(screen.getByRole('tooltip')).not.toHaveClass('invisible');
+
+    await user.keyboard('{Escape}');
+    expect(screen.getByText('ayuda')).toHaveClass('invisible');
+  });
+});

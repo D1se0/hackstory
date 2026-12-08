@@ -14,7 +14,7 @@ paso a paso, como una cinemática sobre un mapa del mundo.
 
 - Mapa interactivo con línea de tiempo (1988 → hoy), filtros y fichas.
 - Motor de cinemáticas: pausa, búsqueda, velocidad, modo narrado, información por paso y pantalla final.
-- Dos cinemáticas de 15 pasos con sus fuentes: [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry) y [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet). Los demás casos aparecen como «Próximamente».
+- Tres cinemáticas con sus fuentes: [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry), [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet) y [NotPetya](https://d1se0.github.io/hackstory/#/cinematica/notpetya). Los demás casos aparecen como «Próximamente».
 - Español e inglés, uso con teclado, movimiento reducido y sonido opcional (apagado por defecto).
 - Sin cookies, sin analítica y sin peticiones a terceros.
 

@@ -49,7 +49,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
 - Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
-- `components/scenes/` (nueve escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
+- `components/scenes/` (diez escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
 - `content/cinematics.ts` registra las cinemáticas; `content/attacks/demo/` es la demostración ficticia (`#/cinematica/demo`).
 
 ## Estado de las fases
@@ -59,7 +59,8 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 2 — Motor de cinemáticas
 - [x] Fase 3 — WannaCry + EternalBlue
 - [x] Fase 4 — Pulido y lanzamiento
-- [x] **Fase 5 — Stuxnet** (hecha)
+- [x] Fase 5 — Stuxnet
+- [x] **Fase 6 — NotPetya** (hecha)
 
 ## Publicación
 
@@ -77,9 +78,14 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - Rigor: solo el ataque de **presión** repetía lecturas grabadas; el de **velocidad** no (Langner). Hay un test que lo fija.
 - Vía de entrada, daño (~1.000 centrifugadoras) y autoría se presentan como no confirmados.
 
+## Contenido de NotPetya
+
+- `content/attacks/notpetya/`: 14 pasos (3:01). Usa la escena `disk` y la nota de rescate sin cuenta atrás.
+- No afirmar víctimas sin fuente en `index.ts` (se quitaron Francia e India por eso). Autoría: atribuida y acusada, sin juicio; Rusia la niega.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: BlueKeep, NotPetya, Mirai, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: BlueKeep, Mirai, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.

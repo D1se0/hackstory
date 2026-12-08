@@ -85,3 +85,13 @@
 | Presión en valores relativos (100 = normal)                              | No hay cifras reales publicables que aporten algo.                                     |
 | Se enlaza una copia del informe de Langner en icscsi.org                 | La dirección original redirige a otra web.                                             |
 | La atribución enlaza al resumen de Wikipedia                             | Los artículos originales de prensa no se pudieron leer para verificarlos.              |
+
+## Fase 6 — NotPetya
+
+| Decisión                                                                | Motivo                                                                              |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Licencia MIT a nombre de D1se0                                          | Elegida por el autor.                                                               |
+| Escena nueva «disco» (arranque, índice, archivos)                       | Explica por qué los datos «siguen ahí» pero no se pueden usar.                      |
+| Cuenta atrás y fechas opcionales en las escenas de rescate y cronología | La nota de NotPetya no tenía cuenta atrás y la lista de pérdidas no es cronológica. |
+| Zoom limitado en mapas verticales                                       | Con lugares muy juntos, en móvil no se reconocía el mapa (también en Stuxnet).      |
+| Cargos del GRU enlazados a Lawfare y no al Departamento de Justicia     | La página oficial no se pudo leer para verificarla.                                 |

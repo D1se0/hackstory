@@ -6,6 +6,14 @@ import { expect, mapReady, test } from './fixtures';
 async function audit(page: Page, screen: string) {
   // Las entradas con fundido falsean el contraste: se espera a que terminen.
   await page.waitForTimeout(900);
+  // En un motor lento el fundido puede durar más: se espera a toda animación que termine.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity,
+      ),
+  );
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
     .analyze();

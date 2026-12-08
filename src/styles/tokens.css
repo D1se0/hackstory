@@ -1,0 +1,27 @@
+/* Tokens del sistema de diseño. Tailwind genera utilidades a partir de @theme. */
+@theme {
+  --color-bg: #05070f;
+  --color-surface: #0b1121;
+  --color-text: #e8f1ff;
+  --color-muted: #93a7c6;
+  --color-cyan: #22e4ff;
+  --color-magenta: #ff3dbb;
+  --color-amber: #ffb020;
+  --color-red: #ff5566;
+  --color-green: #3dffa8;
+  --color-line: rgb(130 190 255 / 0.16);
+
+  --font-display: 'Orbitron Variable', ui-sans-serif, sans-serif;
+  --font-body: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --shadow-glow-cyan: 0 0 24px -4px rgb(34 228 255 / 0.55);
+  --shadow-glow-magenta: 0 0 24px -4px rgb(255 61 187 / 0.55);
+  --shadow-panel: 0 24px 60px -30px rgb(0 0 0 / 0.9);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

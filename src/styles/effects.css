@@ -1,0 +1,97 @@
+/* Ambientación: todo es estático salvo transform/opacity, para no costar fotogramas. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 78% 18%, rgb(34 228 255 / 0.13), transparent 70%),
+    radial-gradient(50% 45% at 8% 88%, rgb(255 61 187 / 0.11), transparent 70%), var(--color-bg);
+}
+
+.backdrop > * {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.55;
+  mask-image: radial-gradient(85% 70% at 50% 35%, #000, transparent);
+}
+
+.backdrop-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.018) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.backdrop-grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.backdrop-vignette {
+  background: radial-gradient(120% 100% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.75));
+}
+
+.glass {
+  background: linear-gradient(160deg, rgb(20 32 60 / 0.62), rgb(8 13 28 / 0.72));
+  border: 1px solid var(--color-line);
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.text-neon {
+  background: linear-gradient(95deg, var(--color-cyan), #a58bff 55%, var(--color-magenta));
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgb(34 228 255 / 0.35));
+}
+
+.radar-sweep {
+  transform-origin: 200px 200px;
+  animation: radar-sweep 7s linear infinite;
+}
+
+.radar-blip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-ping 3.2s var(--ease-out-expo) infinite;
+}
+
+.status-dot {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radar-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}

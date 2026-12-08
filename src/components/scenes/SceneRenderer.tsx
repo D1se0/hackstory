@@ -3,6 +3,7 @@ import type { Scene, Step } from '../../engine/types';
 import { DefenseScene } from './DefenseScene';
 import { GlobalMapScene } from './GlobalMapScene';
 import { MachineScene } from './MachineScene';
+import { MemoryScene } from './MemoryScene';
 import { NetworkScene } from './NetworkScene';
 import { RansomScreenScene } from './RansomScreenScene';
 import { TerminalScene } from './TerminalScene';
@@ -28,6 +29,8 @@ function renderScene(scene: Scene, props: Common) {
       return <TimelineScene {...props} scene={scene} />;
     case 'defense':
       return <DefenseScene {...props} scene={scene} />;
+    case 'memory':
+      return <MemoryScene {...props} scene={scene} />;
   }
 }
 

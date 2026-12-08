@@ -7,6 +7,8 @@ export const NODE_ICONS: Record<NodeKind, string> = {
   router: 'M3 13h18v7H3z M7 16.5h1 M12 13V9 M8.5 7.5a5 5 0 0 1 7 0 M6 5a9 9 0 0 1 12 0',
   hospital: 'M5 21V5h14v16 M3 21h18 M12 8v6 M9 11h6 M10 21v-4h4v4',
   internet: 'M12 3a9 9 0 1 0 .01 0z M3 12h18 M12 3c-6 5-6 13 0 18 M12 3c6 5 6 13 0 18',
+  file: 'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',
+  key: 'M8 8a4.5 4.5 0 1 0 .01 0z M11.5 15.5L20 7 M16.5 10.5l2.5 2.5',
 };
 
 export const LOCK_ICON = 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 14.5v2';

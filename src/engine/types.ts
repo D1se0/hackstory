@@ -6,7 +6,7 @@ export type Tone = 'info' | 'ok' | 'warn' | 'danger';
 export type NodeState =
   'healthy' | 'scanned' | 'vulnerable' | 'compromised' | 'encrypted' | 'protected';
 
-export type NodeKind = 'pc' | 'server' | 'router' | 'hospital' | 'internet';
+export type NodeKind = 'pc' | 'server' | 'router' | 'hospital' | 'internet' | 'file' | 'key';
 
 /** `at` y `duration`: segundos desde el inicio del paso, a velocidad 1x. */
 export type Action =
@@ -24,8 +24,11 @@ export type Action =
   | { type: 'impact'; at: number };
 
 export type Scene =
-  /** `places.<id>` */
-  | { type: 'map'; places: readonly { id: string; location: LonLat }[] }
+  /** `places.<id>`; `side` coloca la etiqueta cuando varios lugares están juntos. */
+  | {
+      type: 'map';
+      places: readonly { id: string; location: LonLat; side?: 'left' | 'right' | 'top' }[];
+    }
   /** `nodes.<id>`; coordenadas en un lienzo de 100 × 64. */
   | {
       type: 'network';
@@ -44,6 +47,12 @@ export type Scene =
   | { type: 'ransom'; countdown: number }
   /** `milestones.<id>`; fecha ISO. */
   | { type: 'timeline'; milestones: readonly { id: string; date: string }[] }
+  /**
+   * Desbordamiento de memoria explicado como concepto: `memory.*`. La acción
+   * `progress` con clave `incoming` llena las celdas; el estado `protected` de
+   * `check` muestra qué cambia el parche.
+   */
+  | { type: 'memory'; reserved: number; adjacent: number }
   /** `measures.<id>` */
   | { type: 'defense'; measures: readonly string[] };
 
@@ -62,6 +71,8 @@ export interface Step {
   scene: Scene;
   camera?: readonly CameraKeyframe[];
   actions: readonly Action[];
+  /** Aviso visible sobre el escenario (`steps.<id>.note`). */
+  note?: boolean;
   /** Qué bloques opcionales tiene el panel de información. */
   info?: { technical?: boolean; defense?: boolean };
 }

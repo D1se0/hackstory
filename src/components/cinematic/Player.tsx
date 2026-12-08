@@ -167,9 +167,13 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
       role="region"
     >
       <header className="relative z-20 flex items-center gap-3 border-b border-line bg-bg/80 px-3 py-2 sm:px-5">
-        <Logo />
+        <span className="max-sm:hidden">
+          <Logo />
+        </span>
         <div className="mr-auto min-w-0">
-          <h1 className="truncate text-sm font-bold tracking-wider uppercase">{text('title')}</h1>
+          <h1 className="text-xs font-bold uppercase sm:truncate sm:text-sm sm:tracking-wider">
+            {text('title')}
+          </h1>
           <p className="truncate font-mono text-xs text-muted" data-testid="step-title">
             {titles[index]}
           </p>
@@ -218,6 +222,7 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
 
         {/* El texto completo va a lectores de pantalla; el tecleo es solo visual. */}
         <div className={cx('relative z-10 px-4 pb-2 text-center', infoOpen && 'lg:mr-[27rem]')}>
+          {started && step.note && <p className="cine-note">{text(`steps.${step.id}.note`)}</p>}
           <p className="sr-only" aria-live="polite">
             {started && narration}
           </p>

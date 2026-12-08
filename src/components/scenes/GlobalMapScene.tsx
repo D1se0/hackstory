@@ -9,6 +9,7 @@ import { homeCamera } from '../map/views';
 import { WorldMap } from '../map/WorldMap';
 import type { WorldMapHandle } from '../map/WorldMap';
 import type { SceneProps } from './types';
+import { useNarrow } from './useNarrow';
 
 type Point = { x: number; y: number };
 
@@ -42,6 +43,7 @@ function baseCamera(points: Point[], size: Size) {
 export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps<'map'>) {
   const { t } = useTranslation();
   const { world } = useWorld();
+  const narrow = useNarrow();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<WorldMapHandle>(null);
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
@@ -79,6 +81,14 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
     map.current?.apply(camera, size, applied.current !== '' && !reduced);
     applied.current = key;
   });
+
+  // En móvil, con muchos lugares juntos, solo se rotula el último que ha cambiado.
+  const latest =
+    narrow && scene.places.length > 5
+      ? scene.places
+          .map((p) => ({ id: p.id, ...stateOf(step.actions, local, p.id) }))
+          .sort((a, b) => a.age - b.age)[0]?.id
+      : null;
 
   return (
     <div ref={box} className="absolute inset-0" role="img" aria-label={t('scene.map')}>
@@ -118,6 +128,7 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
               <div
                 key={place.id}
                 className="cine-place"
+                data-side={place.side}
                 data-state={state}
                 style={{ transform: `translate(${x}px, ${y}px)` }}
               >
@@ -128,7 +139,9 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
                     style={{ transform: `scale(${0.4 + age * 3})`, opacity: 1 - age / 1.4 }}
                   />
                 )}
-                <span className="cine-place-label">{text(`places.${place.id}`)}</span>
+                {(!latest || latest === place.id) && (
+                  <span className="cine-place-label">{text(`places.${place.id}`)}</span>
+                )}
               </div>
             );
           })}

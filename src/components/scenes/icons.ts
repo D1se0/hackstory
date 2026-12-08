@@ -9,6 +9,10 @@ export const NODE_ICONS: Record<NodeKind, string> = {
   internet: 'M12 3a9 9 0 1 0 .01 0z M3 12h18 M12 3c-6 5-6 13 0 18 M12 3c6 5 6 13 0 18',
   file: 'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',
   key: 'M8 8a4.5 4.5 0 1 0 .01 0z M11.5 15.5L20 7 M16.5 10.5l2.5 2.5',
+  usb: 'M8 10h8v11H8z M9.5 10V4h5v6 M11 6.5h.5 M13 6.5h.5',
+  plc: 'M4 5h16v14H4z M9 5v14 M12 9h5 M12 12h5 M12 15h2 M6 9h.5 M6 12h.5',
+  rotor:
+    'M8 5c0-2.5 8-2.5 8 0v14c0 2.5-8 2.5-8 0z M8 5c0 2.5 8 2.5 8 0 M8 10c0 2.5 8 2.5 8 0 M8 15c0 2.5 8 2.5 8 0',
 };
 
 export const LOCK_ICON = 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 14.5v2';

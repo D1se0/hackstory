@@ -6,7 +6,8 @@ export type Tone = 'info' | 'ok' | 'warn' | 'danger';
 export type NodeState =
   'healthy' | 'scanned' | 'vulnerable' | 'compromised' | 'encrypted' | 'protected';
 
-export type NodeKind = 'pc' | 'server' | 'router' | 'hospital' | 'internet' | 'file' | 'key';
+export type NodeKind =
+  'pc' | 'server' | 'router' | 'hospital' | 'internet' | 'file' | 'key' | 'usb' | 'plc' | 'rotor';
 
 /** `at` y `duration`: segundos desde el inicio del paso, a velocidad 1x. */
 export type Action =
@@ -54,7 +55,20 @@ export type Scene =
    */
   | { type: 'memory'; reserved: number; adjacent: number }
   /** `measures.<id>` */
-  | { type: 'defense'; measures: readonly string[] };
+  | { type: 'defense'; measures: readonly string[] }
+  /**
+   * Proceso industrial frente a la pantalla del operador: `control.*`. `curve` son
+   * pares [segundo, valor] del valor real; desde `replayFrom` la pantalla repite
+   * una grabación de la normalidad. Las máquinas son `rotor1`…`rotorN`.
+   */
+  | {
+      type: 'control';
+      metric: 'pressure' | 'speed';
+      rotors: number;
+      max: number;
+      curve: readonly (readonly [number, number])[];
+      replayFrom?: number;
+    };
 
 export interface CameraKeyframe {
   at: number;

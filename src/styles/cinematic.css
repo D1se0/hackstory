@@ -573,11 +573,112 @@
   stroke-width: 2.5;
 }
 
+/* Sala de control: proceso real y pantalla del operador. */
+.cine-room {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: min(60rem, 96%);
+}
+
+.cine-room section {
+  --state: var(--color-cyan);
+  flex: 1 1 17rem;
+  max-width: 30rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--state);
+  border-radius: var(--radius-md);
+  background: rgb(7 11 24 / 0.94);
+  box-shadow: 0 0 36px -18px var(--state);
+}
+
+.cine-room section[data-alarm='true'] {
+  --state: var(--color-red);
+}
+
+.cine-room h2 {
+  font: 700 0.68rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.cine-room-value {
+  margin-top: 0.25rem;
+  font: 800 1.9rem var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--state);
+}
+
+.cine-room-value small {
+  margin-left: 0.4rem;
+  font: 600 0.75rem var(--font-mono);
+  color: var(--color-muted);
+}
+
+.cine-room svg {
+  display: block;
+  width: 100%;
+}
+
+.cine-trace {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.cine-trace-grid {
+  stroke: var(--color-line);
+  stroke-width: 0.6;
+}
+
+.cine-rotor {
+  --state: var(--color-cyan);
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 1.2;
+}
+
+.cine-rotor[data-state='vulnerable'] {
+  --state: var(--color-amber);
+}
+
+.cine-rotor[data-state='compromised'] {
+  --state: var(--color-red);
+}
+
+.cine-room-status {
+  margin-top: 0.35rem;
+  font: 600 0.72rem var(--font-mono);
+  color: var(--state);
+}
+
+/* Apaisado bajo: las dos pantallas deben caber sin recortarse. */
+@container (max-height: 360px) {
+  .cine-room {
+    scale: 0.8;
+  }
+}
+
+@container (max-width: 560px) {
+  .cine-room section {
+    flex-basis: 100%;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .cine-room-value {
+    font-size: 1.35rem;
+  }
+}
+
 /* En escenarios amplios, las escenas de interfaz crecen para llenar el plano. */
 @container (min-width: 1100px) and (min-height: 480px) {
   .cine-window,
   .cine-memory,
   .cine-milestones,
+  .cine-room,
   .cine-defense {
     scale: 1.2;
   }
@@ -588,6 +689,7 @@
   .cine-memory,
   .cine-ransom,
   .cine-milestones,
+  .cine-room,
   .cine-defense {
     scale: 1.45;
   }

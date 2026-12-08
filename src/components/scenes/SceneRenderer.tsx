@@ -1,5 +1,6 @@
 import { cameraAt, IMPACT_SECONDS, impactAt } from '../../engine/timeline';
 import type { Scene, Step } from '../../engine/types';
+import { ControlScene } from './ControlScene';
 import { DefenseScene } from './DefenseScene';
 import { GlobalMapScene } from './GlobalMapScene';
 import { MachineScene } from './MachineScene';
@@ -31,6 +32,8 @@ function renderScene(scene: Scene, props: Common) {
       return <DefenseScene {...props} scene={scene} />;
     case 'memory':
       return <MemoryScene {...props} scene={scene} />;
+    case 'control':
+      return <ControlScene {...props} scene={scene} />;
   }
 }
 

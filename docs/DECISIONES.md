@@ -109,3 +109,7 @@ El diseño anterior queda en la etiqueta `diseno-v1`.
 | Marcadores de la cara oculta enfocables pero invisibles          | Con teclado, el globo gira hasta ellos.                                               |
 | Cámara del globo que sigue los sucesos en escenas muy repartidas | No caben todos los lugares a la vez en una esfera.                                    |
 | Sin desenfoque en tarjetas y ventanas, sin luz de fondo animada  | Costaban muchos fotogramas y apenas se notaban.                                       |
+
+Pendiente conocido: Lighthouse móvil bajó de 94 a 75 en rendimiento por el globo animado
+(bloqueo de ~1,2 s con CPU simulada 4× más lenta). Escritorio: 99. Dejar el globo quieto en
+móviles lo mejoraría a cambio de animación; queda a elección del autor.

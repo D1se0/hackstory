@@ -21,7 +21,9 @@ export function TimelineScene({ step, scene, local, text, reduced }: SceneProps<
                 transform: reduced ? undefined : `translateY(${(1 - enter) * 14}px)`,
               }}
             >
-              <time dateTime={milestone.date}>{date.format(new Date(milestone.date))}</time>
+              {milestone.date && (
+                <time dateTime={milestone.date}>{date.format(new Date(milestone.date))}</time>
+              )}
               <p>{text(`milestones.${milestone.id}`)}</p>
             </div>
           </li>

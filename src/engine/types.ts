@@ -44,10 +44,10 @@ export type Scene =
       files: readonly { id: string; ext: string; lockedExt: string }[];
       processes: readonly string[];
     }
-  /** `ransom.*`; `countdown` en segundos. */
-  | { type: 'ransom'; countdown: number }
-  /** `milestones.<id>`; fecha ISO. */
-  | { type: 'timeline'; milestones: readonly { id: string; date: string }[] }
+  /** `ransom.*`; `countdown` en segundos (sin él, no hay cuenta atrás). */
+  | { type: 'ransom'; countdown?: number }
+  /** `milestones.<id>`; fecha ISO, opcional si la lista no es cronológica. */
+  | { type: 'timeline'; milestones: readonly { id: string; date?: string }[] }
   /**
    * Desbordamiento de memoria explicado como concepto: `memory.*`. La acción
    * `progress` con clave `incoming` llena las celdas; el estado `protected` de
@@ -68,7 +68,13 @@ export type Scene =
       max: number;
       curve: readonly (readonly [number, number])[];
       replayFrom?: number;
-    };
+    }
+  /**
+   * Disco: arranque, índice y archivos: `disk.*`. Estados de `boot` e `index`
+   * (`compromised`/`encrypted`) rompen cada parte; la acción `progress` con clave
+   * `check` muestra la falsa comprobación de disco.
+   */
+  | { type: 'disk'; files: number };
 
 export interface CameraKeyframe {
   at: number;

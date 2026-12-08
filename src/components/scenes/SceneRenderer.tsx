@@ -2,6 +2,7 @@ import { cameraAt, IMPACT_SECONDS, impactAt } from '../../engine/timeline';
 import type { Scene, Step } from '../../engine/types';
 import { ControlScene } from './ControlScene';
 import { DefenseScene } from './DefenseScene';
+import { DiskScene } from './DiskScene';
 import { GlobalMapScene } from './GlobalMapScene';
 import { MachineScene } from './MachineScene';
 import { MemoryScene } from './MemoryScene';
@@ -34,6 +35,8 @@ function renderScene(scene: Scene, props: Common) {
       return <MemoryScene {...props} scene={scene} />;
     case 'control':
       return <ControlScene {...props} scene={scene} />;
+    case 'disk':
+      return <DiskScene {...props} scene={scene} />;
   }
 }
 

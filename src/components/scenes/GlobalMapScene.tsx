@@ -36,7 +36,12 @@ function baseCamera(points: Point[], size: Size) {
   return {
     x: (left + right) / 2,
     y: (top + bottom) / 2,
-    scale: Math.min(size.width / ((right - left) * 1.3), size.height / ((bottom - top) * 1.4)),
+    // Con lugares muy juntos, el ajuste se dispararía: se limita para que se reconozca el mapa.
+    scale: Math.min(
+      home.scale * 1.6,
+      size.width / ((right - left) * 1.3),
+      size.height / ((bottom - top) * 1.4),
+    ),
   };
 }
 

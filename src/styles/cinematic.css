@@ -673,12 +673,98 @@
   }
 }
 
+/* Disco: arranque, índice y archivos. */
+.cine-disk {
+  position: relative;
+  width: min(38rem, 94%);
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: rgb(7 11 24 / 0.94);
+  box-shadow: var(--shadow-panel);
+}
+
+.cine-disk-part {
+  --state: var(--color-cyan);
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--state);
+  border-radius: var(--radius-sm);
+  color: var(--state);
+  box-shadow: 0 0 22px -12px var(--state);
+}
+
+.cine-disk-part[data-broken='true'] {
+  --state: var(--color-red);
+}
+
+.cine-disk h2 {
+  font: 700 0.72rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cine-disk-entries {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  font: 600 0.7rem var(--font-mono);
+  text-align: center;
+}
+
+.cine-disk-files {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.cine-disk-files svg {
+  width: 100%;
+  max-height: 2.6rem;
+  fill: none;
+  stroke: var(--color-cyan);
+  stroke-width: 1.4;
+}
+
+.cine-disk-files[data-lost='true'] svg {
+  stroke: var(--color-muted);
+}
+
+.cine-disk-verdict {
+  --state: var(--color-green);
+  margin-top: 0.6rem;
+  font: 600 0.75rem var(--font-mono);
+  color: var(--state);
+}
+
+.cine-disk-verdict[data-lost='true'] {
+  --state: var(--color-red);
+}
+
+/* Falsa comprobación de disco, a pantalla completa sobre el disco. */
+.cine-disk-check {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.92);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
 /* En escenarios amplios, las escenas de interfaz crecen para llenar el plano. */
 @container (min-width: 1100px) and (min-height: 480px) {
   .cine-window,
   .cine-memory,
   .cine-milestones,
   .cine-room,
+  .cine-disk,
   .cine-defense {
     scale: 1.2;
   }
@@ -690,6 +776,7 @@
   .cine-ransom,
   .cine-milestones,
   .cine-room,
+  .cine-disk,
   .cine-defense {
     scale: 1.45;
   }

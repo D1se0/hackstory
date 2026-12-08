@@ -1,20 +1,28 @@
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { cx } from '../../utils/cx';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 
 const links = [
-  { to: '/', key: 'nav.home' },
+  { to: '/', key: 'nav.map' },
   { to: '/diseno', key: 'nav.design' },
 ] as const;
 
 export function Hud() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const onMap = pathname.startsWith('/ataque/') || pathname.startsWith('/cinematica/');
 
   return (
-    <header className="border-b border-line bg-bg/70 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6 px-4 py-3 sm:px-8">
+    <header className="hud border-b border-line bg-bg/70 backdrop-blur-md">
+      <div
+        className={cx(
+          'flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-3 sm:gap-x-6',
+          // En el mapa la cabecera ocupa todo el ancho, como el resto de la pantalla.
+          pathname.startsWith('/diseno') ? 'mx-auto max-w-7xl sm:px-8' : 'sm:px-5',
+        )}
+      >
         <Link to="/" className="mr-auto flex min-h-11 items-center gap-2 sm:gap-3">
           <Logo />
           <span className="font-display text-[0.7rem] leading-snug font-bold tracking-[0.14em] uppercase max-sm:max-w-36 sm:text-sm sm:tracking-[0.18em]">
@@ -31,7 +39,7 @@ export function Hud() {
                   className={({ isActive }) =>
                     cx(
                       'inline-flex min-h-9 items-center border-b-2 font-mono text-xs tracking-widest uppercase transition-colors',
-                      isActive
+                      isActive || (link.to === '/' && onMap)
                         ? 'border-cyan text-cyan'
                         : 'border-transparent text-muted hover:text-text',
                     )

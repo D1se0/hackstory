@@ -3,45 +3,54 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Backdrop } from '../components/ui/Backdrop';
 import { Hud } from '../components/ui/Hud';
+import { cx } from '../utils/cx';
+import { CinematicPage } from './CinematicPage';
 import { DesignPage } from './DesignPage';
-import { HomePage } from './HomePage';
+import { HubPage } from './HubPage';
 
 export function App() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  // El mapa y sus fichas son la misma pantalla: no se remonta al abrir un caso.
+  const isHub = pathname === '/' || pathname.startsWith('/ataque/');
+  const screen = isHub ? 'hub' : pathname;
+
+  const hub = <HubPage />;
 
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <Backdrop />
-        <div className="flex min-h-dvh flex-col">
+        <div className={cx('flex flex-col', isHub ? 'h-dvh min-h-[34rem]' : 'min-h-dvh')}>
           {/* Un ancla chocaría con HashRouter, así que el salto se hace moviendo el foco. */}
           <button
             type="button"
             onClick={() => document.getElementById('content')?.focus()}
-            className="sr-only z-30 rounded-sm bg-cyan px-4 py-2 font-bold text-bg focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+            className="sr-only z-40 rounded-sm bg-cyan px-4 py-2 font-bold text-bg focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
           >
             {t('common.skipToContent')}
           </button>
           <Hud />
           <m.main
-            key={pathname}
+            key={screen}
             id="content"
             tabIndex={-1}
-            className="mx-auto w-full max-w-7xl grow px-4 pb-12 outline-none sm:px-8"
-            initial={{ y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className={cx(
+              'flex w-full grow flex-col outline-none',
+              isHub ? 'min-h-0' : 'mx-auto max-w-7xl px-4 pb-12 sm:px-8',
+            )}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={hub} />
+              <Route path="/ataque/:id" element={hub} />
+              <Route path="/cinematica/:id" element={<CinematicPage />} />
               <Route path="/diseno" element={<DesignPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </m.main>
-          <footer className="border-t border-line px-4 py-5 text-center font-mono text-xs text-muted">
-            {t('home.footer')}
-          </footer>
         </div>
       </MotionConfig>
     </LazyMotion>

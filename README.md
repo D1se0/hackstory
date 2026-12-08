@@ -3,11 +3,29 @@
 Web educativa e interactiva (español / inglés) que explica los ciberataques más famosos de la historia
 paso a paso, como una cinemática sobre un mapa del mundo.
 
+**Web:** https://d1se0.github.io/hackstory/ · **Cinemática:** [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry)
+
+![Cinemática de WannaCry: el parche, el desbordamiento de EternalBlue, el contagio mundial y la nota de rescate](docs/media/wannacry.gif)
+
 > Contenido exclusivamente divulgativo: sin código de explotación ni instrucciones para reproducir ataques.
+> Las consolas y pantallas que aparecen son simulaciones.
 
-**Web:** https://d1se0.github.io/hackstory/
+## Qué incluye
 
-**Estado:** Fase 3. Ya se puede ver la [cinemática de WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry). Queda el pulido final (Fase 4).
+- Mapa interactivo con línea de tiempo (1988 → hoy), filtros y fichas.
+- Motor de cinemáticas: pausa, búsqueda, velocidad, modo narrado, información por paso y pantalla final.
+- WannaCry y EternalBlue en 15 pasos, con sus fuentes. Los demás casos aparecen como «Próximamente».
+- Español e inglés, uso con teclado, movimiento reducido y sonido opcional (apagado por defecto).
+- Sin cookies, sin analítica y sin peticiones a terceros.
+
+| Mapa                         | EternalBlue                                      | Rescate                                    |
+| ---------------------------- | ------------------------------------------------ | ------------------------------------------ |
+| ![Mapa](docs/media/mapa.jpg) | ![Escena de memoria](docs/media/eternalblue.jpg) | ![Nota de rescate](docs/media/rescate.jpg) |
+
+## Añadir un ataque
+
+Es contenido: datos y textos, sin tocar el motor. Guía en
+[`src/content/attacks/_template/README.md`](src/content/attacks/_template/README.md).
 
 ## Desarrollo
 
@@ -26,8 +44,11 @@ npm run typecheck
 npm test
 npm run build
 npx playwright install chromium   # solo la primera vez
-npm run e2e
+npm run e2e                       # incluye la auditoría de accesibilidad (axe)
 ```
+
+Firefox y WebKit: `npx playwright test --project=firefox` (o `webkit`). GitHub los ejecuta en cada
+push con el workflow **Navegadores**.
 
 ## Probar como en GitHub Pages
 
@@ -57,10 +78,13 @@ REPO_NAME=mi-repo npm run preview   # http://localhost:4173/mi-repo/
 ```
 src/app          shell, rutas y páginas
 src/components   ui, map, cinematic, scenes
-src/engine       motor de cinemáticas (Fase 2)
+src/engine       motor de cinemáticas
 src/content      un directorio por ataque
 src/i18n         traducciones es / en
 src/styles       tokens y efectos
 tests            unit y e2e
 docs             decisiones y capturas
 ```
+
+Imágenes generadas con `node scripts/generar-imagenes.mjs` (iconos y vista previa) y
+`node scripts/generar-readme.mjs` (capturas y GIF).

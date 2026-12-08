@@ -17,7 +17,7 @@ Especificación completa: `PROMPT_CLAUDE_CODE_CIBERATAQUES.md` (el "PROMPT_MAEST
 Vite 8 · React 18 · TypeScript 6 (strict) · Tailwind 4 · react-router (HashRouter) · i18next ·
 Framer Motion (`LazyMotion` + `m`) · Zustand · d3-geo + d3-interpolate + topojson-client + world-atlas · Vitest + Testing Library · Playwright · ESLint 9 + Prettier · npm · Node 22.
 
-Sin GSAP (ver `docs/DECISIONES.md`). Pendiente si se necesita en la Fase 4: Howler.
+Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para accesibilidad.
 
 ## Comandos
 
@@ -57,8 +57,8 @@ Sin GSAP (ver `docs/DECISIONES.md`). Pendiente si se necesita en la Fase 4: Howl
 - [x] Fase 0 — Cimientos
 - [x] Fase 1 — Mapa interactivo
 - [x] Fase 2 — Motor de cinemáticas
-- [x] **Fase 3 — WannaCry + EternalBlue** (hecha; pendiente de confirmación del usuario)
-- [ ] Fase 4 — Pulido y lanzamiento
+- [x] Fase 3 — WannaCry + EternalBlue
+- [x] **Fase 4 — Pulido y lanzamiento** (hecha)
 
 ## Publicación
 
@@ -70,8 +70,9 @@ Sin GSAP (ver `docs/DECISIONES.md`). Pendiente si se necesita en la Fase 4: Howl
 - `content/attacks/wannacry/`: `cinematic.ts` (15 pasos, 3:07), `i18n/film.{es,en}.ts`, fuentes en `index.ts`.
 - Reglas de contenido: nada de comandos reales, dominios del kill switch ni direcciones de pago; lo discutido (NSA, atribución, cifras) se señala como tal.
 
-## Para la Fase 4
+## Siguientes fases (una por ataque)
 
-- Rendimiento, accesibilidad, audio, SEO/Open Graph, favicon/manifest, README con capturas y GIF, página "Acerca de / Aviso educativo", verificación final en la URL real.
-- `npm run capturas` regenera las capturas de fases anteriores: usar `npx playwright test --project=capturas capturas-cinematica` y ajustar `FASE`.
-- Los resúmenes de los casos "Próximamente" son de conocimiento general: verificarlos al construir cada uno.
+- Candidatos: Stuxnet, BlueKeep, NotPetya, Mirai, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
+- Ajustar `FASE` en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
+- Pendiente de decisión del usuario: licencia del repositorio.

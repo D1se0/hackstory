@@ -64,3 +64,14 @@
 | Sin dominio del kill switch ni comandos de borrado                     | No aportan a la explicación y la especificación excluye material reproducible.    |
 | El contador mundial sube hasta 200.000                                 | La estimación baja; se indica que es una animación, no una medición.              |
 | En móvil, con muchos lugares juntos, se rotula solo el último activado | Las etiquetas de Europa se pisaban.                                               |
+
+## Fase 4
+
+| Decisión                                                   | Motivo                                                                      |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------- |
+| «Acerca de» sustituye a «Sistema de diseño» en la cabecera | La segunda es una página interna; sigue en `#/diseno`.                      |
+| Reproductor, «Acerca de» y diseño se cargan al visitarlos  | Menos código en la primera carga.                                           |
+| Ambiente sonoro con Web Audio en lugar de Howler           | No hay archivos de audio que gestionar; apagado por defecto.                |
+| Workflow «Navegadores» separado del despliegue             | Informa de fallos en Firefox y WebKit sin bloquear una publicación.         |
+| La vista previa para compartir está solo en español        | Los rastreadores no ejecutan el cambio de idioma; es el idioma por defecto. |
+| Sin licencia en el repositorio                             | La elige el autor.                                                          |

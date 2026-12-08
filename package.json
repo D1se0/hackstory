@@ -19,9 +19,9 @@
     "capturas": "playwright test --project=capturas"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/orbitron": "^5.3.1",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "d3-geo": "^3.1.2",
     "d3-interpolate": "^3.0.2",
     "framer-motion": "^15.0.2",

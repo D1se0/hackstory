@@ -6,14 +6,16 @@ test('carga bajo la ruta base, en español, con fuentes y mapa autoalojados', as
 
   await page.goto('./');
   await mapReady(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mapa de operaciones');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Los ataques que cambiaron el mundo',
+  );
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page).toHaveTitle(/paso a paso/);
 
   const families = await page.evaluate(() =>
     [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family),
   );
-  for (const family of ['Orbitron', 'Space Grotesk', 'JetBrains Mono']) {
+  for (const family of ['Instrument Serif', 'Geist', 'Geist Mono']) {
     expect(families.join(' ')).toContain(family);
   }
 
@@ -26,12 +28,16 @@ test('carga bajo la ruta base, en español, con fuentes y mapa autoalojados', as
 test('cambia a inglés y recuerda la preferencia tras recargar', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: /^EN/ }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Operations map');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'The attacks that changed the world',
+  );
   await expect(page).toHaveTitle(/step by step/);
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Operations map');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'The attacks that changed the world',
+  );
 });
 
 test.describe('navegador en inglés', () => {

@@ -14,7 +14,7 @@ export function MemoryScene({ step, scene, local, text }: SceneProps<'memory'>) 
   const hijacked = filled === total;
 
   const groups = [
-    { id: 'reserved', from: 0, size: scene.reserved, color: 'var(--color-cyan)', grow: 4 },
+    { id: 'reserved', from: 0, size: scene.reserved, color: 'var(--color-accent)', grow: 4 },
     {
       id: 'adjacent',
       from: scene.reserved,
@@ -22,7 +22,7 @@ export function MemoryScene({ step, scene, local, text }: SceneProps<'memory'>) 
       color: 'var(--color-amber)',
       grow: 3,
     },
-    { id: 'control', from: total - 1, size: 1, color: 'var(--color-magenta)', grow: 1 },
+    { id: 'control', from: total - 1, size: 1, color: 'var(--color-alt)', grow: 1 },
   ] as const;
 
   return (

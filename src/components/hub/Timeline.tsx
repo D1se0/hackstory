@@ -1,14 +1,15 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ATTACKS, FIRST_YEAR, LAST_YEAR } from '../../content/attacks/catalog';
 import type { AttackId } from '../../content/attacks/catalog';
 import { useHubStore } from '../../store/hubStore';
 import { cx } from '../../utils/cx';
-import { assignLanes } from './filtering';
+import { prefersReducedMotion } from '../../utils/motion';
+import { spotlight } from '../ui/spotlight';
 
 const SPAN = LAST_YEAR - FIRST_YEAR;
 const sorted = [...ATTACKS].sort((a, b) => a.year - b.year);
-const ticks = Array.from({ length: SPAN + 1 }, (_, i) => FIRST_YEAR + i);
 const percent = (year: number) => ((year - FIRST_YEAR) / SPAN) * 100;
 
 interface TimelineProps {
@@ -17,100 +18,82 @@ interface TimelineProps {
   onSelect: (id: AttackId) => void;
 }
 
+/** Los casos como portadas en orden cronológico, con el rango de años debajo. */
 export function Timeline({ visible, selected, onSelect }: TimelineProps) {
   const { t } = useTranslation();
   const [from, to] = useHubStore((s) => s.years);
   const setYears = useHubStore((s) => s.setYears);
-  const scroller = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(1000);
+  const scroller = useRef<HTMLOListElement>(null);
 
-  useLayoutEffect(() => {
-    const element = track.current!;
-    const measure = () => setWidth(element.clientWidth || 1000);
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    measure();
-    // En pantallas estrechas se empieza por los años recientes, donde están los casos.
+  // Se empieza por el primer caso disponible y se centra el elegido.
+  useEffect(() => {
     const box = scroller.current!;
-    box.scrollLeft = box.scrollWidth;
-    return () => observer.disconnect();
-  }, []);
-
-  const lanes = assignLanes(
-    sorted.map((a) => a.year),
-    width / SPAN,
-    26,
-  );
-  const laneCount = Math.max(...lanes) + 1;
+    const target = selected
+      ? box.querySelector<HTMLElement>(`[data-case="${selected}"]`)
+      : box.querySelector<HTMLElement>('.case-live');
+    if (!target || !box.scrollTo) return;
+    const left = selected
+      ? target.offsetLeft - (box.clientWidth - target.offsetWidth) / 2
+      : target.offsetLeft - 16;
+    box.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [selected]);
 
   return (
-    <section
-      aria-label={t('timeline.label')}
-      className="hub-chrome border-t border-line bg-bg/85 px-3 py-2"
-    >
-      <div ref={scroller} className="scrollbar-none overflow-x-auto">
-        <div className="min-w-[46rem] px-4">
-          <div ref={track} className="relative" style={{ height: laneCount * 26 + 4 }}>
-            {sorted.map((attack, i) => (
-              <button
-                key={attack.id}
-                type="button"
-                disabled={!visible.has(attack.id)}
-                aria-label={`${t(`attacks.${attack.id}.name`)}, ${attack.year}`}
-                title={`${t(`attacks.${attack.id}.name`)} · ${attack.year}`}
-                aria-current={selected === attack.id ? 'true' : undefined}
-                onClick={() => onSelect(attack.id)}
-                className={cx(
-                  'timeline-dot',
-                  attack.load && 'timeline-dot-live',
-                  selected === attack.id && 'timeline-dot-selected',
-                )}
-                style={{ left: `${percent(attack.year)}%`, bottom: lanes[i]! * 26 }}
-              />
-            ))}
-          </div>
+    <section aria-label={t('timeline.label')}>
+      <ol ref={scroller} className="case-strip scrollbar-none">
+        {sorted.map((attack, i) => (
+          <li key={attack.id} className="reveal" style={{ '--i': i } as CSSProperties}>
+            <button
+              type="button"
+              data-case={attack.id}
+              disabled={!visible.has(attack.id)}
+              aria-current={selected === attack.id ? 'true' : undefined}
+              onClick={() => onSelect(attack.id)}
+              onPointerMove={spotlight}
+              className={cx('case spotlight', attack.load && 'case-live')}
+              style={{ '--color-accent': attack.accent } as CSSProperties}
+            >
+              {/* El nombre va primero en el DOM (y en el nombre accesible); el año, arriba con CSS. */}
+              <span className="case-name">{t(`attacks.${attack.id}.name`)}</span>{' '}
+              <span className="case-year">{attack.year}</span>{' '}
+              <span className="case-meta">
+                {attack.load ? t(`categories.${attack.category}`) : t('common.comingSoon')}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
 
-          <div className="relative h-6">
-            <div className="absolute inset-x-0 top-1/2 h-px bg-line" />
-            <div
-              className="absolute top-1/2 h-0.5 -translate-y-1/2 bg-linear-to-r from-cyan to-magenta"
-              style={{ left: `${percent(from)}%`, right: `${100 - percent(to)}%` }}
+      <div className="mx-4 flex items-center gap-3 sm:mx-6">
+        <span className="font-mono text-[0.68rem] text-muted" aria-hidden="true">
+          {from}
+        </span>
+        <div className="relative h-6 grow">
+          <div className="absolute inset-x-0 top-1/2 h-px bg-line" />
+          <div
+            className="absolute top-1/2 h-px -translate-y-1/2 bg-text"
+            style={{ left: `${percent(from)}%`, right: `${100 - percent(to)}%` }}
+          />
+          {(['from', 'to'] as const).map((edge) => (
+            <input
+              key={edge}
+              type="range"
+              className="year-range"
+              min={FIRST_YEAR}
+              max={LAST_YEAR}
+              value={edge === 'from' ? from : to}
+              aria-label={t(`timeline.${edge}`)}
+              onChange={(event) => {
+                const year = Number(event.target.value);
+                if (edge === 'from') setYears(Math.min(year, to), to);
+                else setYears(from, Math.max(year, from));
+              }}
             />
-            {(['from', 'to'] as const).map((edge) => (
-              <input
-                key={edge}
-                type="range"
-                className="year-range"
-                min={FIRST_YEAR}
-                max={LAST_YEAR}
-                value={edge === 'from' ? from : to}
-                aria-label={t(`timeline.${edge}`)}
-                onChange={(event) => {
-                  const year = Number(event.target.value);
-                  if (edge === 'from') setYears(Math.min(year, to), to);
-                  else setYears(from, Math.max(year, from));
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="relative h-4" aria-hidden="true">
-            {ticks
-              .filter(
-                (y) => y === FIRST_YEAR || y === LAST_YEAR || (y % 4 === 0 && LAST_YEAR - y > 1),
-              )
-              .map((year) => (
-                <span
-                  key={year}
-                  className="absolute -translate-x-1/2 font-mono text-[0.65rem] text-muted"
-                  style={{ left: `${percent(year)}%` }}
-                >
-                  {year}
-                </span>
-              ))}
-          </div>
+          ))}
         </div>
+        <span className="font-mono text-[0.68rem] text-muted" aria-hidden="true">
+          {to}
+        </span>
       </div>
       <p className="sr-only" role="status">
         {t('timeline.range', { from, to })}

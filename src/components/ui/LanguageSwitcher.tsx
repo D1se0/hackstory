@@ -10,7 +10,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('language.label')}
-      className="flex rounded-full border border-line bg-surface/70 p-1"
+      className="flex rounded-full border border-line bg-white/5 p-1 backdrop-blur-md"
     >
       {LANGUAGES.map((language) => {
         const active = i18n.resolvedLanguage === language;
@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
             onClick={() => setLanguage(language)}
             className={cx(
               'min-h-9 min-w-11 cursor-pointer rounded-full px-3 font-mono text-xs font-bold uppercase transition duration-300',
-              active ? 'bg-cyan text-bg shadow-glow-cyan' : 'text-muted hover:text-text',
+              active ? 'bg-text text-bg' : 'text-muted hover:text-text',
             )}
           >
             {language}

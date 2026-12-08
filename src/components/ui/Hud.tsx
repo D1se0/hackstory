@@ -13,26 +13,25 @@ export function Hud() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const onMap = pathname.startsWith('/ataque/') || pathname.startsWith('/cinematica/');
+  const [first, ...rest] = t('common.brand').split(' ');
 
   return (
-    <header className="hud border-b border-line bg-bg/70 backdrop-blur-md">
+    <header className="hud relative z-20">
       <div
         className={cx(
-          'flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-3 sm:gap-x-6',
-          // En el mapa la cabecera ocupa todo el ancho, como el resto de la pantalla.
-          pathname === '/diseno' || pathname === '/acerca'
-            ? 'mx-auto max-w-7xl sm:px-8'
-            : 'sm:px-5',
+          'flex items-center gap-3 px-3 py-3 sm:gap-5 sm:px-6',
+          // En las páginas de lectura la cabecera sigue el ancho del texto.
+          (pathname === '/diseno' || pathname === '/acerca') && 'mx-auto max-w-7xl sm:px-8',
         )}
       >
-        <Link to="/" className="mr-auto flex min-h-11 items-center gap-2 sm:gap-3">
+        <Link to="/" className="mr-auto flex min-h-11 items-center gap-3">
           <Logo />
-          <span className="font-display text-[0.7rem] leading-snug font-bold tracking-[0.14em] uppercase max-sm:max-w-36 sm:text-sm sm:tracking-[0.18em]">
-            {t('common.brand')}
+          <span className="font-display text-xl leading-none max-md:sr-only">
+            {first} <em className="text-muted">{rest.join(' ')}</em>
           </span>
         </Link>
-        <nav aria-label={t('nav.label')} className="order-last w-full sm:order-none sm:w-auto">
-          <ul className="flex gap-6">
+        <nav aria-label={t('nav.label')}>
+          <ul className="flex rounded-full border border-line bg-white/5 p-1 backdrop-blur-md">
             {links.map((link) => (
               <li key={link.to}>
                 <NavLink
@@ -40,10 +39,10 @@ export function Hud() {
                   end
                   className={({ isActive }) =>
                     cx(
-                      'inline-flex min-h-9 items-center border-b-2 font-mono text-xs tracking-widest uppercase transition-colors',
+                      'inline-flex min-h-9 items-center rounded-full px-4 text-xs font-medium transition-colors duration-300',
                       isActive || (link.to === '/' && onMap)
-                        ? 'border-cyan text-cyan'
-                        : 'border-transparent text-muted hover:text-text',
+                        ? 'bg-white/15 text-text'
+                        : 'text-muted hover:text-text',
                     )
                   }
                 >

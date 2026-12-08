@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import { useEffect, useRef } from 'react';
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { AttackMeta } from '../../content/attacks/catalog';
@@ -16,7 +17,8 @@ interface AttackPanelProps {
   onClose: () => void;
 }
 
-const sectionTitle = 'mb-3 font-mono text-xs font-bold tracking-[0.2em] text-cyan uppercase';
+const sectionTitle = 'eyebrow mb-4 !font-mono text-accent';
+const turn = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /** Textos del namespace del ataque: sus claves son dinámicas, no tipables. */
 type ContentT = (key: string, options?: Record<string, unknown>) => string;
@@ -38,32 +40,36 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
   return (
     <m.aside
       aria-labelledby="panel-title"
-      className="attack-panel glass fixed inset-x-0 bottom-0 z-30 flex h-[55dvh] flex-col rounded-t-lg lg:absolute lg:inset-y-3 lg:right-3 lg:left-auto lg:h-auto lg:w-[25rem] lg:rounded-lg"
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 40 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="attack-panel glass fixed inset-x-0 bottom-0 z-30 flex h-[58dvh] flex-col overflow-hidden rounded-t-lg lg:absolute lg:inset-y-3 lg:right-3 lg:left-auto lg:h-auto lg:w-[26.5rem] lg:rounded-lg"
+      style={{ '--color-accent': attack.accent } as CSSProperties}
+      initial={{ opacity: 0, y: 60, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 40, scale: 0.98 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
     >
-      <header className="flex items-start gap-3 border-b border-line px-5 pt-4 pb-3">
+      <header className="panel-header relative flex items-start gap-3 px-6 pt-5 pb-4">
+        <span className="panel-year" aria-hidden="true">
+          {attack.year}
+        </span>
         <div className="min-w-0 grow">
           <p className="flex flex-wrap items-center gap-2">
-            <Badge tone={attack.load ? 'red' : 'muted'}>{t(`categories.${attack.category}`)}</Badge>
-            <span className="font-mono text-sm text-cyan">{attack.year}</span>
-            {!attack.load && <Badge tone="amber">{t('common.comingSoon')}</Badge>}
+            <Badge tone="accent">{t(`categories.${attack.category}`)}</Badge>
+            <span className="font-mono text-sm text-muted">{attack.year}</span>
+            {!attack.load && <Badge tone="muted">{t('common.comingSoon')}</Badge>}
           </p>
           <h2
             ref={heading}
             id="panel-title"
             tabIndex={-1}
-            className="mt-2 text-2xl font-black uppercase outline-none"
+            className="mt-3 text-5xl leading-none outline-none"
           >
             {t(`attacks.${attack.id}.name`)}
           </h2>
-          <p className="font-mono text-xs text-muted">{t(`attacks.${attack.id}.place`)}</p>
+          <p className="mt-2 text-sm text-muted">{t(`attacks.${attack.id}.place`)}</p>
         </div>
         <Button
           variant="ghost"
-          className="size-11 shrink-0 !px-0 !text-lg"
+          className="relative size-11 shrink-0 !px-0 !text-base"
           aria-label={t('panel.close')}
           onClick={onClose}
         >
@@ -72,9 +78,14 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
       </header>
 
       {/* La zona desplazable debe poder recorrerse con teclado. */}
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-      <div tabIndex={0} className="grow space-y-6 overflow-y-auto overscroll-contain px-5 py-4">
-        <p className="text-base leading-relaxed">{t(`attacks.${attack.id}.summary`)}</p>
+      <div
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className="panel-body grow space-y-8 overflow-y-auto overscroll-contain px-6 py-5"
+      >
+        <p className="reveal font-display text-2xl leading-snug" style={turn(1)}>
+          {t(`attacks.${attack.id}.summary`)}
+        </p>
 
         {!attack.load && <p className="leading-relaxed text-muted">{t('panel.locked')}</p>}
 
@@ -86,18 +97,18 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
 
         {detail && (
           <>
-            <section>
+            <section className="reveal" style={turn(2)}>
               <h3 className={sectionTitle}>{t('panel.stats')}</h3>
-              <dl className="grid grid-cols-2 gap-2">
+              <dl className="grid grid-cols-2 gap-x-5 gap-y-5">
                 {detail.stats.map((stat) => (
                   <div
                     key={stat.id}
-                    className="flex flex-col-reverse justify-end rounded-sm border border-line bg-bg/50 p-3"
+                    className="flex flex-col-reverse justify-end border-t border-line pt-3"
                   >
-                    <dt className="mt-1 text-xs leading-snug text-muted">
+                    <dt className="mt-2 text-xs leading-snug text-muted">
                       {content(`stats.${stat.id}.label`)}
                     </dt>
-                    <dd className="font-display text-xl font-bold text-amber">
+                    <dd className="font-display text-3xl leading-none text-accent">
                       {content(`stats.${stat.id}.value`, formatted(stat.values))}
                     </dd>
                   </div>
@@ -105,7 +116,7 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
               </dl>
             </section>
 
-            <section>
+            <section className="reveal" style={turn(3)}>
               <h3 className={sectionTitle}>{t('panel.history')}</h3>
               <div className="space-y-3 text-sm leading-relaxed text-muted">
                 {detail.history.map((id) => (
@@ -114,20 +125,20 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
               </div>
             </section>
 
-            <section>
+            <section className="reveal" style={turn(3)}>
               <h3 className={sectionTitle}>{t('panel.affected')}</h3>
               <p className="mb-2 text-xs text-muted">{t('panel.affectedNote')}</p>
               <ul className="space-y-1.5 text-sm">
                 {detail.affected.map((place) => (
                   <li key={place.id} className="flex items-center gap-2">
-                    <span className="size-2 shrink-0 rounded-full bg-red" aria-hidden="true" />
+                    <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                     {content(`affected.${place.id}`)}
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section>
+            <section className="reveal" style={turn(3)}>
               <h3 className={sectionTitle}>{t('panel.sources')}</h3>
               <ul className="space-y-1 text-sm">
                 {detail.sources.map((source) => (
@@ -136,7 +147,7 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
                       href={source.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-block py-1 text-muted underline decoration-cyan/50 underline-offset-4 hover:text-cyan"
+                      className="inline-block py-1 text-muted underline decoration-accent/50 underline-offset-4 hover:text-accent"
                     >
                       {content(`sources.${source.id}`)}
                       <span className="sr-only">{` (${t('panel.newTab')})`}</span>

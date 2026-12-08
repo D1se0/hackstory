@@ -38,7 +38,7 @@ export function App() {
           <button
             type="button"
             onClick={() => document.getElementById('content')?.focus()}
-            className="sr-only z-40 rounded-sm bg-cyan px-4 py-2 font-bold text-bg focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+            className="sr-only z-40 rounded-sm bg-accent px-4 py-2 font-bold text-bg focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
           >
             {t('common.skipToContent')}
           </button>

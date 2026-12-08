@@ -53,7 +53,7 @@ export function EndScreen({ cinematic, text, exitTo, onReplay }: EndScreenProps)
           </ul>
         </section>
         <div className="grid gap-3 md:grid-cols-2">
-          {list('lessons', t('ending.lessons'), 'text-magenta')}
+          {list('lessons', t('ending.lessons'), 'text-alt')}
           {list('protections', t('ending.protect'), 'text-green')}
         </div>
         <div className="flex flex-wrap justify-center gap-3">
@@ -70,7 +70,7 @@ export function EndScreen({ cinematic, text, exitTo, onReplay }: EndScreenProps)
             {ending.sources.map((source) => (
               <li key={source.id}>
                 <a
-                  className="text-cyan underline"
+                  className="text-accent underline"
                   href={source.url}
                   target="_blank"
                   rel="noreferrer"

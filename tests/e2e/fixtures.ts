@@ -6,6 +6,8 @@ export const test = base.extend<{ problems: string[]; skipIntro: boolean }>({
   /** Por defecto se entra como alguien que ya vio la intro. */
   skipIntro: [true, { option: true }],
   page: async ({ page, skipIntro }, use) => {
+    // Y con el giro del globo parado, para que los marcadores no se muevan solos.
+    await page.addInitScript(() => localStorage.setItem('cac.spin', 'off'));
     if (skipIntro) await page.addInitScript(() => localStorage.setItem('cac.intro', 'seen'));
     await use(page);
   },

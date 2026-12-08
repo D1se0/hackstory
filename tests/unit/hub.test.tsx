@@ -89,7 +89,7 @@ describe('mapa', () => {
     expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent('NotPetya');
 
     const timeline = screen.getByRole('region', { name: es.timeline.label });
-    await user.click(within(timeline).getByRole('button', { name: 'Mirai, 2016' }));
+    await user.click(within(timeline).getByRole('button', { name: /^Mirai 2016/ }));
     expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent('Mirai');
   });
 
@@ -144,7 +144,7 @@ describe('intro', () => {
     const dialog = screen.getByRole('dialog', { name: es.intro.label });
     await user.click(within(dialog).getByRole('button', { name: /^EN/ }));
     expect(screen.getByRole('dialog', { name: en.intro.label })).toBe(dialog);
-    expect(within(dialog).getByText(en.intro.boot.ready)).toBeInTheDocument();
+    expect(within(dialog).getByText(en.intro.lead)).toBeInTheDocument();
   });
 
   it('no interrumpe a quien entra por un enlace directo', () => {

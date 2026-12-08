@@ -1,4 +1,7 @@
-import type { Point } from '../../engine/camera';
+export interface Point {
+  x: number;
+  y: number;
+}
 
 /** Separa marcadores que se solaparían en pantalla, moviéndolos lo mínimo. */
 export function declutter(points: readonly Point[], minDistance: number, iterations = 40): Point[] {

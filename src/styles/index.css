@@ -18,20 +18,24 @@
     overflow-x: hidden;
   }
 
+  /* La serifa solo tiene un peso: sin negritas sintéticas. */
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-magenta);
+    background: var(--color-alt);
     color: var(--color-bg);
   }
 }

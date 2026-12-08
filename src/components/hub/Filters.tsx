@@ -4,9 +4,9 @@ import { useHubStore } from '../../store/hubStore';
 import { cx } from '../../utils/cx';
 
 const chip =
-  'min-h-9 shrink-0 cursor-pointer rounded-full border px-3 font-mono text-[0.7rem] tracking-wider uppercase transition duration-300';
-const on = 'border-cyan bg-cyan text-bg font-bold shadow-glow-cyan';
-const off = 'border-line bg-surface/80 text-muted hover:border-cyan/60 hover:text-text';
+  'min-h-9 shrink-0 cursor-pointer rounded-full border px-4 text-xs font-medium backdrop-blur-md transition duration-300';
+const on = 'border-transparent bg-text text-bg';
+const off = 'border-line bg-white/5 text-muted hover:border-white/40 hover:text-text';
 
 export function Filters() {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ export function Filters() {
     <div
       role="group"
       aria-label={t('filters.label')}
-      className="scrollbar-none flex gap-2 overflow-x-auto p-1"
+      className="scrollbar-none flex gap-2 overflow-x-auto px-4 py-1 sm:px-6"
     >
       <button
         type="button"

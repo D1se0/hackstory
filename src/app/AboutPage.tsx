@@ -22,10 +22,10 @@ export default function AboutPage() {
       </section>
 
       <Panel>
-        <h2 className={`${heading} text-cyan`}>{t('about.methodTitle')}</h2>
+        <h2 className={`${heading} text-accent`}>{t('about.methodTitle')}</h2>
         <p>{t('about.method')}</p>
         <p className="mt-2">{t('about.report')}</p>
-        <a className="mt-1 inline-block text-cyan underline" href={ISSUES_URL} rel="noreferrer">
+        <a className="mt-1 inline-block text-accent underline" href={ISSUES_URL} rel="noreferrer">
           {t('about.issues')}
         </a>
       </Panel>
@@ -35,7 +35,7 @@ export default function AboutPage() {
         <p className="mt-2 text-muted">{t('about.hosting')}</p>
       </Panel>
       <Panel>
-        <h2 className={`${heading} text-magenta`}>{t('about.accessTitle')}</h2>
+        <h2 className={`${heading} text-alt`}>{t('about.accessTitle')}</h2>
         <p>{t('about.access')}</p>
       </Panel>
       <Panel>

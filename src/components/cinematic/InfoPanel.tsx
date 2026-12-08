@@ -34,7 +34,7 @@ export function InfoPanel(props: InfoPanelProps) {
     >
       <div className="flex items-start gap-3 border-b border-line p-4">
         <div className="mr-auto">
-          <p className="font-mono text-xs tracking-widest text-cyan uppercase">
+          <p className="font-mono text-xs tracking-widest text-accent uppercase">
             {text(`${key}.title`)}
           </p>
           <h2 ref={heading} tabIndex={-1} className="mt-1 text-lg font-bold outline-none">
@@ -62,7 +62,7 @@ export function InfoPanel(props: InfoPanelProps) {
         <p>{text(`${key}.body`)}</p>
         {step.info?.technical && (
           <details key={step.id} className="rounded-sm border border-line p-3">
-            <summary className="cursor-pointer font-mono text-xs tracking-widest text-magenta uppercase">
+            <summary className="cursor-pointer font-mono text-xs tracking-widest text-alt uppercase">
               {t('info.technical')}
             </summary>
             <p className="mt-2 text-sm text-muted">{text(`${key}.technical`)}</p>

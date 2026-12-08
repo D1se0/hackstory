@@ -3,13 +3,13 @@ import { cx } from '../../utils/cx';
 export type ButtonVariant = 'primary' | 'ghost';
 
 const base =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm border px-5 py-2.5 font-mono text-sm font-semibold tracking-wide uppercase transition duration-300 ease-out-expo disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border px-6 py-2.5 text-sm font-medium tracking-tight transition duration-500 ease-out-expo disabled:cursor-not-allowed disabled:opacity-40';
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'border-cyan bg-cyan text-bg enabled:hover:-translate-y-0.5 enabled:hover:shadow-glow-cyan [a&]:hover:-translate-y-0.5 [a&]:hover:shadow-glow-cyan',
+    'border-transparent bg-accent text-bg enabled:hover:-translate-y-0.5 enabled:hover:shadow-lift [a&]:hover:-translate-y-0.5 [a&]:hover:shadow-lift',
   ghost:
-    'border-line bg-surface/60 text-text enabled:hover:border-magenta enabled:hover:shadow-glow-magenta [a&]:hover:border-magenta [a&]:hover:shadow-glow-magenta',
+    'border-line bg-white/5 text-text backdrop-blur-md enabled:hover:border-white/40 enabled:hover:bg-white/10 [a&]:hover:border-white/40 [a&]:hover:bg-white/10',
 };
 
 /** Compartido por botones y enlaces con aspecto de botón. */

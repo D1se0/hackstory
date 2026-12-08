@@ -4,6 +4,8 @@ interface Entry {
   id: string;
   year: number;
   category: Category;
+  /** Color propio de la historia; tiñe su ficha y su cinemática. */
+  accent: string;
   /** Punto del marcador: lugar emblemático del caso, no necesariamente su origen. */
   location: LonLat;
   /** Sin `load`, el ataque se muestra como "Próximamente". */
@@ -12,18 +14,26 @@ interface Entry {
 
 /** Datos mínimos para pintar el mapa. Textos: `attacks.<id>.*` en los locales. */
 const entries = [
-  { id: 'morris', year: 1988, category: 'worm', location: [-71.09, 42.36] },
+  { id: 'morris', accent: '#d8ae7e', year: 1988, category: 'worm', location: [-71.09, 42.36] },
   {
     id: 'stuxnet',
+    accent: '#e9c53b',
     year: 2010,
     category: 'sabotage',
     location: [51.73, 33.72],
     load: () => import('./stuxnet'),
   },
-  { id: 'heartbleed', year: 2014, category: 'vulnerability', location: [25.47, 65.01] },
-  { id: 'mirai', year: 2016, category: 'botnet', location: [-71.46, 42.99] },
+  {
+    id: 'heartbleed',
+    accent: '#ff6b8a',
+    year: 2014,
+    category: 'vulnerability',
+    location: [25.47, 65.01],
+  },
+  { id: 'mirai', accent: '#a98bff', year: 2016, category: 'botnet', location: [-71.46, 42.99] },
   {
     id: 'wannacry',
+    accent: '#ff6b45',
     year: 2017,
     category: 'ransomware',
     location: [-0.13, 51.51],
@@ -31,15 +41,40 @@ const entries = [
   },
   {
     id: 'notpetya',
+    accent: '#6f9bff',
     year: 2017,
     category: 'sabotage',
     location: [30.52, 50.45],
     load: () => import('./notpetya'),
   },
-  { id: 'bluekeep', year: 2019, category: 'vulnerability', location: [-122.12, 47.67] },
-  { id: 'solarwinds', year: 2020, category: 'espionage', location: [-97.74, 30.27] },
-  { id: 'colonial', year: 2021, category: 'ransomware', location: [-84.29, 34.08] },
-  { id: 'log4shell', year: 2021, category: 'vulnerability', location: [120.15, 30.27] },
+  {
+    id: 'bluekeep',
+    accent: '#58c4f0',
+    year: 2019,
+    category: 'vulnerability',
+    location: [-122.12, 47.67],
+  },
+  {
+    id: 'solarwinds',
+    accent: '#ffa24d',
+    year: 2020,
+    category: 'espionage',
+    location: [-97.74, 30.27],
+  },
+  {
+    id: 'colonial',
+    accent: '#b4dc5a',
+    year: 2021,
+    category: 'ransomware',
+    location: [-84.29, 34.08],
+  },
+  {
+    id: 'log4shell',
+    accent: '#f288c4',
+    year: 2021,
+    category: 'vulnerability',
+    location: [120.15, 30.27],
+  },
 ] as const satisfies readonly Entry[];
 
 export type AttackId = (typeof entries)[number]['id'];

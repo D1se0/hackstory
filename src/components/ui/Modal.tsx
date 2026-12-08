@@ -30,7 +30,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
       onClose={onClose}
       className="glass m-auto w-[min(34rem,calc(100vw-2rem))] rounded-lg p-7 text-text backdrop:bg-bg/80 backdrop:backdrop-blur-sm"
     >
-      <h2 id={titleId} className="mb-4 text-xl font-bold text-cyan">
+      <h2 id={titleId} className="mb-4 text-3xl">
         {title}
       </h2>
       <div className="space-y-3 leading-relaxed text-muted">{children}</div>

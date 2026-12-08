@@ -12,8 +12,8 @@ const colors = [
   'surface',
   'text',
   'muted',
-  'cyan',
-  'magenta',
+  'accent',
+  'alt',
   'amber',
   'red',
   'green',
@@ -30,10 +30,10 @@ const states: {
   tone: Tone;
 }[] = [
   { id: 'healthy', tone: 'green' },
-  { id: 'scanned', tone: 'cyan' },
+  { id: 'scanned', tone: 'accent' },
   { id: 'vulnerable', tone: 'amber' },
   { id: 'compromised', tone: 'red' },
-  { id: 'encrypted', tone: 'magenta' },
+  { id: 'encrypted', tone: 'alt' },
 ];
 
 export default function DesignPage() {
@@ -48,7 +48,7 @@ export default function DesignPage() {
       </div>
 
       <section aria-labelledby="colors-heading">
-        <h2 id="colors-heading" className="mb-4 text-lg font-bold text-cyan uppercase">
+        <h2 id="colors-heading" className="mb-4 text-lg font-bold text-accent uppercase">
           {t('design.colors')}
         </h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -68,7 +68,7 @@ export default function DesignPage() {
       </section>
 
       <section aria-labelledby="type-heading">
-        <h2 id="type-heading" className="mb-4 text-lg font-bold text-cyan uppercase">
+        <h2 id="type-heading" className="mb-4 text-lg font-bold text-accent uppercase">
           {t('design.typography')}
         </h2>
         <Panel className="space-y-5">
@@ -86,7 +86,7 @@ export default function DesignPage() {
       </section>
 
       <section aria-labelledby="components-heading">
-        <h2 id="components-heading" className="mb-4 text-lg font-bold text-cyan uppercase">
+        <h2 id="components-heading" className="mb-4 text-lg font-bold text-accent uppercase">
           {t('design.components')}
         </h2>
         <Panel className="space-y-6">

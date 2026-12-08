@@ -1,57 +1,36 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toScreen } from '../../engine/camera';
-import type { Size } from '../../engine/camera';
-import { actionsOf, cameraAt, easeInOut, progressOf, stateOf } from '../../engine/timeline';
-import { project } from '../map/geo';
-import { useWorld } from '../map/useWorld';
-import { homeCamera } from '../map/views';
-import { WorldMap } from '../map/WorldMap';
-import type { WorldMapHandle } from '../map/WorldMap';
+import {
+  actionsOf,
+  cameraAt,
+  easeInOut,
+  easeOut,
+  progressOf,
+  stateOf,
+} from '../../engine/timeline';
+import type { Tone } from '../../engine/types';
+import { drawGlobe, prepareCanvas } from '../globe/draw';
+import { useLand } from '../globe/land';
+import { centroid, clampLat, projector, toVec } from '../globe/math';
+import type { GlobeView } from '../globe/math';
+import { directedCenter, globeZoom, isSpread, unwrap } from './mapDirector';
 import type { SceneProps } from './types';
 import { useNarrow } from './useNarrow';
 
-type Point = { x: number; y: number };
-
-function bezier(a: Point, c: Point, b: Point, t: number): Point {
-  const u = 1 - t;
-  return {
-    x: u * u * a.x + 2 * u * t * c.x + t * t * b.x,
-    y: u * u * a.y + 2 * u * t * c.y + t * t * b.y,
-  };
-}
-
-/** Plano general. En vertical se ajusta a los lugares de la escena para no dejar ninguno fuera. */
-function baseCamera(points: Point[], size: Size) {
-  const home = homeCamera(size.width ? size : { width: 960, height: 540 });
-  if (!size.width || size.width >= size.height) return home;
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  const [left, right, top, bottom] = [
-    Math.min(...xs),
-    Math.max(...xs),
-    Math.min(...ys),
-    Math.max(...ys),
-  ];
-  return {
-    x: (left + right) / 2,
-    y: (top + bottom) / 2,
-    // Con lugares muy juntos, el ajuste se dispararía: se limita para que se reconozca el mapa.
-    scale: Math.min(
-      home.scale * 1.6,
-      size.width / ((right - left) * 1.3),
-      size.height / ((bottom - top) * 1.4),
-    ),
-  };
-}
+const TONES: Record<Tone, string> = {
+  info: '#e6ecff',
+  ok: '#8fdcb1',
+  warn: '#efb757',
+  danger: '#ff6a55',
+};
 
 export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps<'map'>) {
   const { t } = useTranslation();
-  const { world } = useWorld();
+  const { land } = useLand();
   const narrow = useNarrow();
   const box = useRef<HTMLDivElement>(null);
-  const map = useRef<WorldMapHandle>(null);
-  const [size, setSize] = useState<Size>({ width: 0, height: 0 });
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
     const element = box.current!;
@@ -62,29 +41,53 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
     return () => observer.disconnect();
   }, []);
 
-  const places = new Map(
-    scene.places.map((p) => {
-      const [x, y] = project(p.location);
-      return [p.id, { x, y }];
-    }),
-  );
-  const home = baseCamera([...places.values()], size);
-  const view = cameraAt(
+  const places = new Map(scene.places.map((p) => [p.id, p.location]));
+  const locations = [...places.values()];
+  const middle = centroid(locations);
+  const wide = isSpread(locations) ? directedCenter(places, step.actions, local) : middle;
+  const camera = cameraAt(
     step.camera,
     local,
-    (focus) => (focus && places.get(focus)) || { x: home.x, y: home.y },
+    (focus) => {
+      const [lon, lat] = (focus && places.get(focus)) || wide;
+      return { x: unwrap(lon, middle[0]), y: lat };
+    },
     reduced,
   );
-  const camera = { x: view.x, y: view.y, scale: home.scale * view.zoom };
-  const screen = (id: string) => toScreen(camera, size, places.get(id)!);
+  // Al entrar en la escena, el globo llega girando y creciendo.
+  const arrive = reduced ? 1 : easeOut(Math.min(1, local / 1.8));
+  const drift = reduced ? 0 : local * 0.35;
+  const view: GlobeView = {
+    lon: camera.x - (1 - arrive) * 55 + drift,
+    lat: clampLat(camera.y - 6),
+    cx: size.width / 2,
+    cy: size.height / 2,
+    radius:
+      Math.min(size.width * 0.5, size.height * 0.47) *
+      globeZoom(camera.zoom) *
+      (0.8 + arrive * 0.2),
+  };
 
-  // Solo se toca el SVG del mapa si el encuadre cambia; en movimiento va sin halo.
-  const applied = useRef('');
   useLayoutEffect(() => {
-    const key = `${camera.x.toFixed(2)} ${camera.y.toFixed(2)} ${camera.scale.toFixed(4)} ${size.width} ${size.height} ${Boolean(world)}`;
-    if (key === applied.current) return;
-    map.current?.apply(camera, size, applied.current !== '' && !reduced);
-    applied.current = key;
+    if (!canvas.current || !size.width) return;
+    const ctx = prepareCanvas(canvas.current, size.width, size.height);
+    if (!ctx) return;
+    drawGlobe(ctx, {
+      view,
+      ...size,
+      land,
+      arcs: actionsOf(step.actions, 'packet').map((packet) => {
+        const p = progressOf(local, packet.at, packet.duration);
+        const eased = reduced && p > 0 ? 1 : easeInOut(p);
+        return {
+          from: toVec(places.get(packet.from)!),
+          to: toVec(places.get(packet.to)!),
+          color: TONES[packet.tone ?? 'info'],
+          progress: eased,
+          pulse: p > 0 && p < 1 ? 1 : undefined,
+        };
+      }),
+    });
   });
 
   // En móvil, con muchos lugares juntos, solo se rotula el último que ha cambiado.
@@ -94,64 +97,39 @@ export function GlobalMapScene({ step, scene, local, text, reduced }: SceneProps
           .map((p) => ({ id: p.id, ...stateOf(step.actions, local, p.id) }))
           .sort((a, b) => a.age - b.age)[0]?.id
       : null;
+  const project = projector(view);
 
   return (
     <div ref={box} className="absolute inset-0" role="img" aria-label={t('scene.map')}>
-      <WorldMap ref={map} world={world} booting={false} />
-      {size.width > 0 && (
-        <>
-          <svg className="absolute inset-0 size-full" aria-hidden="true">
-            {actionsOf(step.actions, 'packet').map((packet) => {
-              const p = progressOf(local, packet.at, packet.duration);
-              if (p === 0) return null;
-              const a = screen(packet.from);
-              const b = screen(packet.to);
-              const lift = Math.hypot(b.x - a.x, b.y - a.y) * 0.28;
-              const c = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - lift };
-              const eased = reduced ? 1 : easeInOut(p);
-              const head = bezier(a, c, b, eased);
-              return (
-                <g key={`${packet.from}-${packet.to}-${packet.at}`} data-tone={packet.tone}>
-                  {['cine-arc cine-arc-glow', 'cine-arc'].map((className) => (
-                    <path
-                      key={className}
-                      className={className}
-                      d={`M${a.x} ${a.y}Q${c.x} ${c.y} ${b.x} ${b.y}`}
-                      pathLength={1}
-                      strokeDasharray={`${eased} 1`}
-                    />
-                  ))}
-                  {p < 1 && <circle className="cine-head" cx={head.x} cy={head.y} r={4} />}
-                </g>
-              );
-            })}
-          </svg>
-          {scene.places.map((place) => {
-            const { x, y } = screen(place.id);
-            const { state, age } = stateOf(step.actions, local, place.id);
-            return (
-              <div
-                key={place.id}
-                className="cine-place"
-                data-side={place.side}
-                data-state={state}
-                style={{ transform: `translate(${x}px, ${y}px)` }}
-              >
-                <span className="cine-place-dot" />
-                {!reduced && age < 1.4 && (
-                  <span
-                    className="cine-ripple"
-                    style={{ transform: `scale(${0.4 + age * 3})`, opacity: 1 - age / 1.4 }}
-                  />
-                )}
-                {(!latest || latest === place.id) && (
-                  <span className="cine-place-label">{text(`places.${place.id}`)}</span>
-                )}
-              </div>
-            );
-          })}
-        </>
-      )}
+      <canvas ref={canvas} className="absolute inset-0 size-full" />
+      {size.width > 0 &&
+        scene.places.map((place) => {
+          const { x, y, z } = project(toVec(place.location));
+          const { state, age } = stateOf(step.actions, local, place.id);
+          return (
+            <div
+              key={place.id}
+              className="cine-place"
+              data-side={place.side}
+              data-state={state}
+              style={{
+                transform: `translate(${x}px, ${y}px)`,
+                opacity: Math.max(0, Math.min(1, z * 5)),
+              }}
+            >
+              <span className="cine-place-dot" />
+              {!reduced && age < 1.4 && (
+                <span
+                  className="cine-ripple"
+                  style={{ transform: `scale(${0.4 + age * 3})`, opacity: 1 - age / 1.4 }}
+                />
+              )}
+              {(!latest || latest === place.id) && (
+                <span className="cine-place-label">{text(`places.${place.id}`)}</span>
+              )}
+            </div>
+          );
+        })}
     </div>
   );
 }

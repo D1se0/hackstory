@@ -50,7 +50,7 @@
 }
 
 [data-state='healthy'] {
-  --state: var(--color-cyan);
+  --state: var(--color-accent);
 }
 [data-state='scanned'] {
   --state: #7ab8ff;
@@ -62,7 +62,7 @@
   --state: var(--color-red);
 }
 [data-state='encrypted'] {
-  --state: var(--color-magenta);
+  --state: var(--color-alt);
 }
 [data-state='protected'] {
   --state: var(--color-green);
@@ -71,7 +71,7 @@
 /* Mapa */
 .cine-arc {
   fill: none;
-  stroke: var(--tone, var(--color-cyan));
+  stroke: var(--tone, var(--color-accent));
   stroke-width: 1.8;
 }
 
@@ -82,7 +82,7 @@
 
 .cine-head {
   fill: #fff;
-  stroke: var(--tone, var(--color-cyan));
+  stroke: var(--tone, var(--color-accent));
   stroke-width: 3;
 }
 
@@ -197,7 +197,7 @@
 }
 
 .cine-cell[data-fill='ok'] {
-  border-color: var(--color-cyan);
+  border-color: var(--color-accent);
   background: rgb(34 228 255 / 0.45);
 }
 
@@ -232,8 +232,8 @@
 }
 
 .cine-packet {
-  fill: var(--tone, var(--color-cyan));
-  filter: drop-shadow(0 0 1.2px var(--tone, var(--color-cyan)));
+  fill: var(--tone, var(--color-accent));
+  filter: drop-shadow(0 0 1.2px var(--tone, var(--color-accent)));
 }
 
 .cine-node-body {
@@ -282,7 +282,7 @@
   background: rgb(7 11 24 / 0.94);
   box-shadow:
     var(--shadow-panel),
-    0 0 40px -18px var(--color-cyan);
+    0 0 40px -18px var(--color-accent);
 }
 
 .cine-window-bar {
@@ -342,7 +342,7 @@
 
 .cine-progress {
   font: 0.72rem var(--font-mono);
-  color: var(--color-cyan);
+  color: var(--color-accent);
 }
 
 .cine-progress p {
@@ -364,7 +364,7 @@
   display: block;
   height: 100%;
   transform-origin: left;
-  background: linear-gradient(90deg, var(--color-cyan), var(--color-magenta));
+  background: linear-gradient(90deg, var(--color-accent), var(--color-alt));
 }
 
 .cine-heading {
@@ -583,7 +583,7 @@
 }
 
 .cine-room section {
-  --state: var(--color-cyan);
+  --state: var(--color-accent);
   flex: 1 1 17rem;
   max-width: 30rem;
   padding: 0.75rem 1rem;
@@ -635,7 +635,7 @@
 }
 
 .cine-rotor {
-  --state: var(--color-cyan);
+  --state: var(--color-accent);
   fill: none;
   stroke: var(--state);
   stroke-width: 1.2;
@@ -685,7 +685,7 @@
 }
 
 .cine-disk-part {
-  --state: var(--color-cyan);
+  --state: var(--color-accent);
   margin-bottom: 0.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--state);
@@ -724,7 +724,7 @@
   width: 100%;
   max-height: 2.6rem;
   fill: none;
-  stroke: var(--color-cyan);
+  stroke: var(--color-accent);
   stroke-width: 1.4;
 }
 
@@ -821,7 +821,7 @@
   display: block;
   height: 100%;
   transform-origin: left;
-  background: linear-gradient(90deg, var(--color-cyan), var(--color-magenta));
+  background: linear-gradient(90deg, var(--color-accent), var(--color-alt));
 }
 
 .cine-range {
@@ -840,7 +840,7 @@
   height: 0.9rem;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 0 12px var(--color-cyan);
+  box-shadow: 0 0 12px var(--color-accent);
 }
 
 .cine-range::-moz-range-thumb {
@@ -872,7 +872,7 @@
 }
 
 .cine-marker:hover::after {
-  background: var(--color-cyan);
+  background: var(--color-accent);
   transform: scaleY(1.6);
   opacity: 1;
 }
@@ -893,7 +893,7 @@
 }
 
 .cine-control:hover {
-  border-color: var(--color-cyan);
+  border-color: var(--color-accent);
 }
 
 .cine-control svg {
@@ -907,12 +907,12 @@
 }
 
 .cine-control[aria-pressed='true'] {
-  border-color: var(--color-cyan);
-  color: var(--color-cyan);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .cine-primary {
-  border-color: var(--color-cyan);
-  background: var(--color-cyan);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
   color: var(--color-bg);
 }

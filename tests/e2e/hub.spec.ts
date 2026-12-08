@@ -54,7 +54,7 @@ test('recorrido: tarjeta, vuelo, ficha, cinemática y vuelta', async ({ page }) 
   await expect(panel).toBeHidden();
 });
 
-test('todos los marcadores se pueden pulsar en la vista global', async ({ page }) => {
+test('los marcadores de la cara visible del globo se pueden pulsar', async ({ page }) => {
   for (const viewport of [
     { width: 1920, height: 1080 },
     { width: 1366, height: 768 },
@@ -62,15 +62,18 @@ test('todos los marcadores se pueden pulsar en la vista global', async ({ page }
     await page.setViewportSize(viewport);
     await page.goto('./');
     await mapReady(page);
-    const blocked = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('[data-marker]')]
-        .filter((el) => {
-          const box = el.getBoundingClientRect();
-          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-          return !el.contains(hit);
-        })
-        .map((el) => el.dataset.marker),
-    );
+    const { front, blocked } = await page.evaluate(() => {
+      const front = [...document.querySelectorAll<HTMLElement>('[data-marker]')].filter(
+        (el) => !el.parentElement!.hasAttribute('data-back'),
+      );
+      const blocked = front.filter((el) => {
+        const box = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return !el.contains(hit);
+      });
+      return { front: front.length, blocked: blocked.map((el) => el.dataset.marker) };
+    });
+    expect(front, `${viewport.width}`).toBeGreaterThanOrEqual(8);
     expect(blocked, `${viewport.width}`).toEqual([]);
   }
 });
@@ -105,7 +108,7 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await expect(page.locator('[data-marker]')).toHaveCount(4);
   await page.getByRole('slider', { name: 'Año inicial' }).fill('1988');
 
-  await page.getByRole('button', { name: 'Mirai, 2016', exact: true }).click();
+  await page.getByRole('button', { name: /^Mirai 2016/ }).click();
   await expect(page.getByRole('complementary')).toContainText('Manchester (Nuevo Hampshire)');
   await page.keyboard.press('Escape');
 
@@ -118,7 +121,7 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
 
   await page.keyboard.press('Escape');
   const target = marker(page, 'wannacry');
-  const other = marker(page, 'log4shell');
+  const other = marker(page, 'stuxnet');
   const distance = async () =>
     Math.abs((await target.boundingBox())!.x - (await other.boundingBox())!.x);
   await page.getByRole('button', { name: 'Vista global' }).click();
@@ -128,7 +131,7 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await expect.poll(distance).toBeGreaterThan(before * 1.4);
 });
 
-test('arrastrar y rueda mueven el mapa', async ({ page }) => {
+test('arrastrar gira el globo y la rueda lo acerca', async ({ page }) => {
   await page.goto('./');
   await mapReady(page);
   const target = marker(page, 'wannacry');
@@ -138,7 +141,7 @@ test('arrastrar y rueda mueven el mapa', async ({ page }) => {
   await page.mouse.move(380, 360, { steps: 5 });
   await page.mouse.up();
   const after = (await target.boundingBox())!;
-  expect(after.x - before.x).toBeCloseTo(-120, -1);
+  expect(after.x).toBeLessThan(before.x - 40);
   await page.mouse.wheel(0, -400);
   await expect.poll(async () => (await target.boundingBox())!.x).not.toBe(after.x);
 });

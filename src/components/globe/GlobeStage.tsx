@@ -18,6 +18,7 @@ import type { Area } from './frame';
 import { HoverCard } from './HoverCard';
 import { useLand } from './land';
 import type { Land } from './land';
+import { createPacer } from './pace';
 import { centroid, clampLat, projector, toVec } from './math';
 import type { GlobeView } from './math';
 
@@ -110,6 +111,7 @@ export function GlobeStage(props: GlobeStageProps) {
     arcsSince: 0,
     touchedAt: 0,
     wasBooting: false,
+    dirty: true,
   });
 
   /** Coloca en el DOM todo lo que depende de la vista. */
@@ -153,7 +155,7 @@ export function GlobeStage(props: GlobeStageProps) {
     }
   });
 
-  const paintRef = useRef((now: number | null) => {
+  const paintRef = useRef((now: number | null, lite = false) => {
     const element = canvas.current;
     const state = live.current;
     if (!element || !state.size.width) return;
@@ -166,6 +168,7 @@ export function GlobeStage(props: GlobeStageProps) {
       width: state.size.width,
       height: state.size.height,
       land: state.land,
+      lite,
       reveal: state.booting && seconds !== null ? Math.min(1, since / 2.6) : 1,
       arcs: state.arcs.map((arc, i) => ({
         ...arc,
@@ -189,6 +192,7 @@ export function GlobeStage(props: GlobeStageProps) {
       state.arcsSince = clock() / 1000;
     }
     Object.assign(state, { attacks, affected, arcs, hovered, land, size, spin, selected, booting });
+    state.dirty = true;
     layoutRef.current(controller.view);
     if (prefersReducedMotion()) paintRef.current(null);
   });
@@ -200,6 +204,7 @@ export function GlobeStage(props: GlobeStageProps) {
     observer.observe(element);
     measure();
     const unsubscribe = controller.subscribe((view) => {
+      live.current.dirty = true;
       layoutRef.current(view);
       if (prefersReducedMotion()) paintRef.current(null);
     });
@@ -215,16 +220,31 @@ export function GlobeStage(props: GlobeStageProps) {
     if (prefersReducedMotion() || !canvas.current?.getContext('2d')) return;
     let frame = 0;
     let last: number | null = null;
+    const pacer = createPacer();
+    let painted = false;
     const loop = (now: number) => {
       const state = live.current;
-      const dt = Math.min(0.05, (now - (last ?? now)) / 1000);
+      const gap = now - (last ?? now);
+      const dt = Math.min(0.05, gap / 1000);
       last = now;
+      if (painted) pacer.painted(now, gap - 17);
+      painted = false;
       const idle = state.booting || now - state.touchedAt > IDLE_MS;
-      if (state.spin && idle && !state.selected && !state.hovered && !controller.moving) {
+      const still = pacer.tooSlow;
+      if (state.spin && !still && idle && !state.selected && !state.hovered && !controller.moving) {
         const speed = state.booting ? SPIN_SPEED * 3 : SPIN_SPEED;
         controller.set({ ...controller.view, lon: controller.view.lon + speed * dt });
       }
-      paintRef.current(now);
+      // Arrastrando o volando se pinta siempre, para que responda al instante.
+      const wanted = still
+        ? state.dirty
+        : pacer.due(now) || controller.moving || now - state.touchedAt < 200;
+      if (wanted) {
+        state.dirty = false;
+        // Quieto, se pinta el resultado final (arcos completos), no un instante de la animación.
+        paintRef.current(still ? null : now, pacer.cost > 14);
+        painted = true;
+      }
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);

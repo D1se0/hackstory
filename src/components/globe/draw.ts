@@ -29,6 +29,9 @@ export interface GlobeScene {
 /** Luz desde arriba a la izquierda: da volumen de fotografía en blanco y negro. */
 const LIGHT: Vec = [-0.48, 0.55, 0.68];
 const TONES = [0.14, 0.24, 0.38, 0.55, 0.74, 0.95];
+const SQUARE_BELOW = 1.7;
+/** Por debajo de este radio las fronteras apenas se ven: no se trazan. */
+const BORDERS_FROM = 260;
 
 function atmosphere(ctx: CanvasRenderingContext2D, { cx, cy, radius }: GlobeView) {
   const halo = ctx.createRadialGradient(cx, cy, radius * 0.96, cx, cy, radius * 1.28);
@@ -112,8 +115,13 @@ function dots(ctx: CanvasRenderingContext2D, scene: GlobeScene, land: Land) {
     ctx.beginPath();
     for (let i = 0; i < bucket.length; i += 3) {
       const r = bucket[i + 2]!;
-      ctx.moveTo(bucket[i]! + r, bucket[i + 1]!);
-      ctx.arc(bucket[i]!, bucket[i + 1]!, r, 0, Math.PI * 2);
+      // Un punto de un par de píxeles se ve igual cuadrado y cuesta mucho menos.
+      if (base < SQUARE_BELOW) {
+        ctx.rect(bucket[i]! - r * 0.89, bucket[i + 1]! - r * 0.89, r * 1.78, r * 1.78);
+      } else {
+        ctx.moveTo(bucket[i]! + r, bucket[i + 1]!);
+        ctx.arc(bucket[i]!, bucket[i + 1]!, r, 0, Math.PI * 2);
+      }
     }
     ctx.fill();
   });
@@ -182,7 +190,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, scene: GlobeScene): voi
 
   if (land) {
     dots(ctx, scene, land);
-    if (!lite) {
+    if (!lite && view.radius >= BORDERS_FROM) {
       ctx.strokeStyle = 'rgb(244 241 234 / 0.2)';
       ctx.beginPath();
       for (const line of land.borders) stroke(ctx, line, project);

@@ -10,6 +10,7 @@ import {
   toLonLat,
   toVec,
 } from '../../src/components/globe/math';
+import { createPacer } from '../../src/components/globe/pace';
 import { directedCenter, isSpread, unwrap } from '../../src/components/scenes/mapDirector';
 import { pop } from '../../src/components/scenes/motion';
 
@@ -104,5 +105,21 @@ describe('entrada con rebote', () => {
     for (let local = 0; local <= 2; local += 0.01) {
       expect(pop(local, 0.1, false)).toBeGreaterThanOrEqual(0);
     }
+  });
+});
+
+describe('cadencia de repintado', () => {
+  it('pinta cada fotograma si va fluido, se espacia si cuesta y se para si no puede', () => {
+    const pacer = createPacer();
+    pacer.painted(100, 0);
+    expect(pacer.due(116)).toBe(true);
+
+    for (let i = 0; i < 20; i++) pacer.painted(200, 24);
+    expect(pacer.due(216)).toBe(false);
+    expect(pacer.due(300)).toBe(true);
+    expect(pacer.tooSlow).toBe(false);
+
+    for (let i = 0; i < 20; i++) pacer.painted(400, 90);
+    expect(pacer.tooSlow).toBe(true);
   });
 });

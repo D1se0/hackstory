@@ -14,7 +14,7 @@ export interface Land {
 
 /** Separación entre puntos, en grados. */
 export const DOT_STEP = 1.15;
-const MASK = { width: 1440, height: 720 };
+const MASK = { width: 720, height: 360 };
 
 /** Pinta la tierra en un lienzo plano y muestrea una rejilla uniforme sobre la esfera. */
 function sampleDots(topology: Topology<{ countries: GeometryCollection }>): Vec[] {

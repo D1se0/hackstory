@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Backdrop } from '../components/ui/Backdrop';
 import { Hud } from '../components/ui/Hud';
+import { CINEMATICS } from '../content/cinematics';
 import { cx } from '../utils/cx';
 import { CinematicPage } from './CinematicPage';
 import { DesignPage } from './DesignPage';
@@ -14,6 +15,8 @@ export function App() {
   // El mapa y sus fichas son la misma pantalla: no se remonta al abrir un caso.
   const isHub = pathname === '/' || pathname.startsWith('/ataque/');
   const screen = isHub ? 'hub' : pathname;
+  // El reproductor ocupa toda la pantalla y trae su propia cabecera.
+  const immersive = Boolean(CINEMATICS[pathname.replace('/cinematica/', '')]);
 
   const hub = <HubPage />;
 
@@ -21,7 +24,12 @@ export function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <Backdrop />
-        <div className={cx('flex flex-col', isHub ? 'h-dvh min-h-[34rem]' : 'min-h-dvh')}>
+        <div
+          className={cx(
+            'flex flex-col',
+            immersive ? 'h-dvh' : isHub ? 'h-dvh min-h-[34rem]' : 'min-h-dvh',
+          )}
+        >
           {/* Un ancla chocaría con HashRouter, así que el salto se hace moviendo el foco. */}
           <button
             type="button"
@@ -30,14 +38,14 @@ export function App() {
           >
             {t('common.skipToContent')}
           </button>
-          <Hud />
+          {!immersive && <Hud />}
           <m.main
             key={screen}
             id="content"
             tabIndex={-1}
             className={cx(
               'flex w-full grow flex-col outline-none',
-              isHub ? 'min-h-0' : 'mx-auto max-w-7xl px-4 pb-12 sm:px-8',
+              isHub || immersive ? 'min-h-0' : 'mx-auto max-w-7xl px-4 pb-12 sm:px-8',
             )}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

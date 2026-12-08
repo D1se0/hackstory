@@ -2,6 +2,7 @@
 @import './tokens.css';
 @import './effects.css';
 @import './map.css';
+@import './cinematic.css';
 
 @layer base {
   html {

@@ -49,7 +49,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
 - Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
-- `components/scenes/` (ocho escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
+- `components/scenes/` (nueve escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
 - `content/cinematics.ts` registra las cinemáticas; `content/attacks/demo/` es la demostración ficticia (`#/cinematica/demo`).
 
 ## Estado de las fases
@@ -58,7 +58,8 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 1 — Mapa interactivo
 - [x] Fase 2 — Motor de cinemáticas
 - [x] Fase 3 — WannaCry + EternalBlue
-- [x] **Fase 4 — Pulido y lanzamiento** (hecha)
+- [x] Fase 4 — Pulido y lanzamiento
+- [x] **Fase 5 — Stuxnet** (hecha)
 
 ## Publicación
 
@@ -70,9 +71,17 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/wannacry/`: `cinematic.ts` (15 pasos, 3:07), `i18n/film.{es,en}.ts`, fuentes en `index.ts`.
 - Reglas de contenido: nada de comandos reales, dominios del kill switch ni direcciones de pago; lo discutido (NSA, atribución, cifras) se señala como tal.
 
+## Contenido de Stuxnet
+
+- `content/attacks/stuxnet/`: 15 pasos (3:13). Usa la escena `control` (`components/scenes/ControlScene.tsx`).
+- Rigor: solo el ataque de **presión** repetía lecturas grabadas; el de **velocidad** no (Langner). Hay un test que lo fija.
+- Vía de entrada, daño (~1.000 centrifugadoras) y autoría se presentan como no confirmados.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: Stuxnet, BlueKeep, NotPetya, Mirai, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: BlueKeep, NotPetya, Mirai, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
-- Ajustar `FASE` en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
+- Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
+- Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
+- Las pruebas usan Mirai como caso "Próximamente"; cambiarlo cuando se publique.
 - Pendiente de decisión del usuario: licencia del repositorio.

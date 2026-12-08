@@ -14,7 +14,7 @@ paso a paso, como una cinemática sobre un mapa del mundo.
 
 - Mapa interactivo con línea de tiempo (1988 → hoy), filtros y fichas.
 - Motor de cinemáticas: pausa, búsqueda, velocidad, modo narrado, información por paso y pantalla final.
-- WannaCry y EternalBlue en 15 pasos, con sus fuentes. Los demás casos aparecen como «Próximamente».
+- Dos cinemáticas de 15 pasos con sus fuentes: [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry) y [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet). Los demás casos aparecen como «Próximamente».
 - Español e inglés, uso con teclado, movimiento reducido y sonido opcional (apagado por defecto).
 - Sin cookies, sin analítica y sin peticiones a terceros.
 

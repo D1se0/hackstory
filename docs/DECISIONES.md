@@ -75,3 +75,13 @@
 | Workflow «Navegadores» separado del despliegue             | Informa de fallos en Firefox y WebKit sin bloquear una publicación.         |
 | La vista previa para compartir está solo en español        | Los rastreadores no ejecutan el cambio de idioma; es el idioma por defecto. |
 | Sin licencia en el repositorio                             | La elige el autor.                                                          |
+
+## Fase 5 — Stuxnet
+
+| Decisión                                                                 | Motivo                                                                                 |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Escena nueva «sala de control» (realidad frente a pantalla del operador) | Es lo que hace único a Stuxnet y no cabía en las escenas existentes.                   |
+| Los dos sabotajes en pasos separados                                     | Según Langner, solo el de presión falseaba lecturas; muchas divulgaciones los mezclan. |
+| Presión en valores relativos (100 = normal)                              | No hay cifras reales publicables que aporten algo.                                     |
+| Se enlaza una copia del informe de Langner en icscsi.org                 | La dirección original redirige a otra web.                                             |
+| La atribución enlaza al resumen de Wikipedia                             | Los artículos originales de prensa no se pudieron leer para verificarlos.              |

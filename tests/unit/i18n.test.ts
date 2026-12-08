@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import * as template from '../../src/content/attacks/_template';
+import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
+import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
+import type { Cinematic } from '../../src/engine/types';
 import i18n, { setLanguage } from '../../src/i18n';
 import { detectLanguage, STORAGE_KEY } from '../../src/i18n/language';
 import { en } from '../../src/i18n/locales/en';
@@ -29,6 +32,8 @@ const placeholders = (text: unknown) =>
 const SAME_IN_BOTH = new Set([
   'common.brand',
   'design.states.vulnerable',
+  'scene.state.vulnerable',
+  'player.infoShort',
   'categories.ransomware',
   'categories.botnet',
   // Nombres propios de los ataques.
@@ -36,9 +41,43 @@ const SAME_IN_BOTH = new Set([
   'attacks.log4shell.place',
 ]);
 
+/** Claves de texto que el motor pedirá al reproducir una cinemática. */
+function cinematicKeys({ steps, ending }: Cinematic): string[] {
+  const keys = ['title', 'subtitle', 'intro'];
+  for (const { id, scene, actions, info } of steps) {
+    keys.push(...['title', 'narration', 'heading', 'body'].map((k) => `steps.${id}.${k}`));
+    if (info?.technical) keys.push(`steps.${id}.technical`);
+    if (info?.defense) keys.push(`steps.${id}.defense`);
+    for (const action of actions) {
+      if (action.type === 'line') keys.push(`lines.${action.key}`);
+      if (action.type === 'progress') keys.push(`progress.${action.key}`);
+      if (action.type === 'counter') keys.push(`counters.${action.key}`);
+    }
+    if (scene.type === 'map') keys.push(...scene.places.map((p) => `places.${p.id}`));
+    if (scene.type === 'network') keys.push(...scene.nodes.map((n) => `nodes.${n.id}`));
+    if (scene.type === 'terminal') keys.push('terminal.title');
+    if (scene.type === 'machine') {
+      keys.push(...scene.files.map((f) => `files.${f.id}`));
+      keys.push(...scene.processes.map((p) => `processes.${p}`));
+    }
+    if (scene.type === 'ransom') {
+      keys.push('ransom.title', 'ransom.body', 'ransom.timer', 'ransom.pay');
+    }
+    if (scene.type === 'timeline') keys.push(...scene.milestones.map((m) => `milestones.${m.id}`));
+    if (scene.type === 'defense') keys.push(...scene.measures.map((m) => `measures.${m}`));
+  }
+  for (const stat of ending.stats) {
+    keys.push(`ending.stats.${stat.id}.value`, `ending.stats.${stat.id}.label`);
+  }
+  keys.push(...ending.lessons.map((l) => `ending.lessons.${l}`));
+  keys.push(...ending.protections.map((p) => `ending.protections.${p}`));
+  keys.push(...ending.sources.map((s) => `sources.${s.id}`));
+  return keys;
+}
+
 const contentModules = [
-  ['wannacry', wannacry],
-  ['_template', template],
+  ['wannacry', wannacry, undefined],
+  ['_template', template, templateCinematic],
 ] as const;
 
 describe('paridad ES/EN', () => {
@@ -69,7 +108,29 @@ describe('paridad ES/EN', () => {
   });
 });
 
-describe.each(contentModules)('contenido de %s', (_name, { detail, resources }) => {
+describe.each([
+  ['la demostración', demo.cinematic, demo.resources],
+  ['la plantilla', templateCinematic, template.resources],
+])('textos de la cinemática de %s', (_name, cinematic, resources) => {
+  const spanish = flatten(resources.es);
+  const english = flatten(resources.en);
+
+  it('tienen paridad ES/EN, sin vacíos y con los mismos marcadores', () => {
+    expect([...english.keys()].sort()).toEqual([...spanish.keys()].sort());
+    for (const [key, value] of spanish) {
+      expect(String(value).trim(), key).not.toBe('');
+      expect(String(english.get(key)).trim(), key).not.toBe('');
+      expect(placeholders(english.get(key)), key).toEqual(placeholders(value));
+    }
+  });
+
+  it('cubren todas las claves que piden los datos de la cinemática', () => {
+    const missing = cinematicKeys(cinematic).filter((key) => !spanish.has(key));
+    expect(missing).toEqual([]);
+  });
+});
+
+describe.each(contentModules)('contenido de %s', (_name, { detail, resources }, cinematic) => {
   const spanish = flatten(resources.es);
   const english = flatten(resources.en);
 
@@ -88,6 +149,7 @@ describe.each(contentModules)('contenido de %s', (_name, { detail, resources }) 
       ...detail.affected.map((a) => `affected.${a.id}`),
       ...detail.stats.flatMap((s) => [`stats.${s.id}.value`, `stats.${s.id}.label`]),
       ...detail.sources.map((s) => `sources.${s.id}`),
+      ...(cinematic ? cinematicKeys(cinematic) : []),
     ];
     expect([...spanish.keys()].sort()).toEqual(needed.sort());
     for (const source of detail.sources) expect(source.url).toMatch(/^https:/);

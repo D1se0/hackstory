@@ -1,0 +1,88 @@
+import { expect, mapReady, marker, test } from './fixtures';
+import type { Page } from '@playwright/test';
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: typeof name === 'string' });
+
+test('recorrido completo: mapa → reproducir → pausar → información → saltar → fin → mapa', async ({
+  page,
+}) => {
+  await page.goto('./');
+  await mapReady(page);
+  await marker(page, 'wannacry').click();
+  await page.getByRole('link', { name: 'Ver cinemática' }).click();
+  await page.getByRole('link', { name: 'Ver demostración del motor' }).click();
+  await button(page, 'Cinemática continua').click();
+
+  const stage = page.getByTestId('stage');
+  const position = page.getByTestId('position');
+  await expect(position).toContainText('0:02');
+
+  await button(page, 'Pausar').click();
+  const frozen = await stage.innerHTML();
+  await page.waitForTimeout(900);
+  expect(await stage.innerHTML()).toBe(frozen);
+
+  await button(page, 'Información de este punto').click();
+  await expect(page.getByRole('complementary')).toContainText('Qué es un gusano');
+  await button(page, 'Cerrar información').click();
+
+  await button(page, 'Reproducir').click();
+  await expect(position).toContainText('0:04');
+
+  await button(page, /Ir al paso 3/).click();
+  await expect(stage).toHaveAttribute('data-step', 'spread');
+
+  // Cambio de idioma en caliente: mismo paso, textos nuevos.
+  await button(page, /^EN/).click();
+  await expect(page.getByTestId('step-title')).toHaveText('Spreading across the network');
+  await expect(stage).toHaveAttribute('data-step', 'spread');
+  await button(page, /^ES/).click();
+
+  await button(page, /Ir al paso 7/).click();
+  await page.getByRole('combobox', { name: 'Velocidad' }).selectOption('2');
+  await expect(page.getByTestId('ending')).toBeVisible({ timeout: 10_000 });
+  await button(page, 'Ver fuentes').click();
+  await expect(page.getByRole('link', { name: /CISA/ })).toBeVisible();
+  await page.getByTestId('ending').getByRole('link', { name: 'Volver al mapa' }).click();
+  await mapReady(page);
+});
+
+test('la barra se puede arrastrar para buscar', async ({ page }) => {
+  await page.goto('./#/cinematica/demo');
+  await button(page, 'Cinemática continua').click();
+  const slider = page.getByRole('slider');
+  const box = (await slider.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + 8, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.62, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'ransom');
+});
+
+test('en móvil los controles caben y la información sale como hoja inferior', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('./#/cinematica/demo');
+  await button(page, 'Narrada paso a paso').click();
+  for (const name of ['Paso anterior', 'Paso siguiente', 'Información de este punto']) {
+    await expect(button(page, name)).toBeInViewport();
+  }
+  await expect(page.getByRole('link', { name: 'Salir al mapa' })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await button(page, 'Información de este punto').click();
+  const panel = (await page.getByRole('complementary').boundingBox())!;
+  expect(panel.width).toBeGreaterThan(340);
+  expect(panel.y).toBeGreaterThan(80);
+});
+
+test.describe('con movimiento reducido', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('la narración aparece entera y la cámara no se sacude', async ({ page }) => {
+    await page.goto('./#/cinematica/demo');
+    await button(page, 'Cinemática continua').click();
+    await expect(page.getByTestId('narration')).toContainText('cuatro sedes');
+    await expect(page.locator('.cine-glitch')).toHaveCount(0);
+  });
+});

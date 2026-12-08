@@ -13,8 +13,8 @@ export default defineConfig({
   reporter: 'list',
   use: { ...devices['Desktop Chrome'], baseURL, locale: 'es-ES' },
   projects: [
-    { name: 'e2e', testIgnore: '**/capturas.spec.ts' },
-    { name: 'capturas', testMatch: '**/capturas.spec.ts' },
+    { name: 'e2e', testIgnore: '**/capturas*.spec.ts' },
+    { name: 'capturas', testMatch: '**/capturas*.spec.ts' },
   ],
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,

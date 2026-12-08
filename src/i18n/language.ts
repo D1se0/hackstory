@@ -1,3 +1,5 @@
+import { readStorage, writeStorage } from '../utils/storage';
+
 export const LANGUAGES = ['es', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
@@ -21,19 +23,10 @@ export function detectLanguage(
   return DEFAULT_LANGUAGE;
 }
 
-// localStorage puede lanzar (modo privado, almacenamiento bloqueado).
 export function readStoredLanguage(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
+  return readStorage(STORAGE_KEY);
 }
 
 export function storeLanguage(language: Language): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, language);
-  } catch {
-    // Sin persistencia: la elección vale para esta visita.
-  }
+  writeStorage(STORAGE_KEY, language);
 }

@@ -1,6 +1,9 @@
 # Plantilla de ataque
 
-Cada ataque es solo datos. La plantilla tipada (`index.ts`, `steps.ts`, `i18n/es.ts`, `i18n/en.ts`)
-se completa en la Fase 2, cuando el motor defina los tipos `Attack` y `Step`.
+1. Copia esta carpeta con el id del ataque (`stuxnet/`, ...).
+2. Rellena `index.ts` y `i18n/es.ts` + `i18n/en.ts` (mismas claves).
+3. En `../catalog.ts` añade `load: () => import('./<id>')` a su entrada.
+4. Los textos del mapa (nombre, lugar, resumen) van en `src/i18n/locales/`, bajo `attacks.<id>`.
 
-Regla: ningún string visible en los datos; solo claves i18n, presentes en `es` y `en`.
+Ningún string visible en los datos: solo claves. Verifica cada dato y enlaza sus fuentes.
+La cinemática (`steps`) se añadirá a esta plantilla en la Fase 2.

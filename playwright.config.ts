@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Se prueba siempre el build de producción bajo una ruta base como la de GitHub Pages.
-const REPO_NAME = 'cyber-attack-chronicles';
+const REPO_NAME = 'hackstory';
 const PORT = 4173;
 const baseURL = `http://localhost:${PORT}/${REPO_NAME}/`;
 

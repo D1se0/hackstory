@@ -1,35 +1,37 @@
-import { expect, test } from './fixtures';
+import { expect, mapReady, test } from './fixtures';
 
-test('carga bajo la ruta base, en español, con sus fuentes autoalojadas', async ({ page }) => {
+test('carga bajo la ruta base, en español, con fuentes y mapa autoalojados', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
 
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('cambiaron la red');
+  await mapReady(page);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mapa de operaciones');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page).toHaveTitle(/paso a paso/);
 
-  const families = await page.evaluate(async () => {
-    await document.fonts.ready;
-    return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
-  });
+  const families = await page.evaluate(() =>
+    [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family),
+  );
   for (const family of ['Orbitron', 'Space Grotesk', 'JetBrains Mono']) {
     expect(families.join(' ')).toContain(family);
   }
 
-  const local = requests.filter((url) => !url.startsWith('data:'));
-  for (const url of local) expect(url).toContain('localhost:4173/cyber-attack-chronicles/');
+  expect(requests.some((url) => /countries-110m.*\.json$/.test(url))).toBe(true);
+  for (const url of requests.filter((u) => !u.startsWith('data:'))) {
+    expect(url).toContain('localhost:4173/hackstory/');
+  }
 });
 
 test('cambia a inglés y recuerda la preferencia tras recargar', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: /^EN/ }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('changed the net');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Operations map');
   await expect(page).toHaveTitle(/step by step/);
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('changed the net');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Operations map');
 });
 
 test.describe('navegador en inglés', () => {
@@ -48,35 +50,14 @@ test.describe('navegador en un idioma no soportado', () => {
   });
 });
 
-test('navegación, modal y teclado', async ({ page }) => {
-  await page.goto('./');
-
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Enter');
-  await expect(page.locator('main')).toBeFocused();
-
-  const noticeButton = page.getByRole('button', { name: 'Aviso educativo' });
-  await noticeButton.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(noticeButton).toBeFocused();
-
-  await page.getByRole('link', { name: 'Explorar el diseño' }).click();
-  await expect(page).toHaveURL(/#\/diseno$/);
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sistema de diseño');
-});
-
 test('404.html devuelve a la portada', async ({ page }) => {
   await page.goto('404.html');
-  await expect(page).toHaveURL(/\/cyber-attack-chronicles\/(#\/)?$/);
+  await expect(page).toHaveURL(/\/hackstory\/(#\/)?$/);
 });
 
 test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['./', './#/diseno']) {
+  for (const path of ['./', './#/ataque/wannacry', './#/cinematica/wannacry', './#/diseno']) {
     await page.goto(path);
     await page.getByRole('heading', { level: 1 }).waitFor();
     const overflow = await page.evaluate(

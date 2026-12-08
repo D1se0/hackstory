@@ -6,6 +6,7 @@ import { App } from '../../src/app/App';
 import { Tooltip } from '../../src/components/ui/Tooltip';
 import { en } from '../../src/i18n/locales/en';
 import { es } from '../../src/i18n/locales/es';
+import { useHubStore } from '../../src/store/hubStore';
 
 const renderApp = (path = '/') =>
   render(
@@ -15,27 +16,27 @@ const renderApp = (path = '/') =>
   );
 
 describe('aplicación', () => {
-  it('muestra la portada en español por defecto', () => {
+  it('muestra el mapa en español por defecto', () => {
     renderApp();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(es.home.titleAccent);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(es.hub.title);
   });
 
   it('cambia a inglés en caliente sin remontar la página', async () => {
     const user = userEvent.setup();
-    renderApp();
+    renderApp('/diseno');
     const heading = screen.getByRole('heading', { level: 1 });
 
     await user.click(screen.getByRole('button', { name: /^EN/ }));
 
-    expect(heading).toHaveTextContent(en.home.titleAccent);
+    expect(heading).toHaveTextContent(en.design.title);
     expect(screen.getByRole('heading', { level: 1 })).toBe(heading);
     expect(screen.getByRole('button', { name: /^EN/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('conserva el estado abierto de la interfaz al cambiar de idioma', async () => {
     const user = userEvent.setup();
-    renderApp();
-    await user.click(screen.getByRole('button', { name: es.home.ctaNotice }));
+    renderApp('/diseno');
+    await user.click(screen.getByRole('button', { name: es.design.openModal }));
     const dialog = screen.getByRole('dialog');
 
     const { default: i18n } = await import('../../src/i18n');
@@ -46,9 +47,10 @@ describe('aplicación', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('redirige las rutas desconocidas a la portada', () => {
+  it('redirige las rutas desconocidas al mapa', () => {
+    useHubStore.getState().closeIntro();
     renderApp('/no-existe');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(es.home.titleLead);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(es.hub.title);
   });
 });
 

@@ -1,4 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ATTACKS } from '../../src/content/attacks/catalog';
+import * as template from '../../src/content/attacks/_template';
+import * as wannacry from '../../src/content/attacks/wannacry';
 import i18n, { setLanguage } from '../../src/i18n';
 import { detectLanguage, STORAGE_KEY } from '../../src/i18n/language';
 import { en } from '../../src/i18n/locales/en';
@@ -23,7 +26,20 @@ const placeholders = (text: unknown) =>
     ?.sort() ?? [];
 
 /** Claves cuyo texto es legítimamente idéntico en ambos idiomas. */
-const SAME_IN_BOTH = new Set(['common.brand', 'design.states.vulnerable']);
+const SAME_IN_BOTH = new Set([
+  'common.brand',
+  'design.states.vulnerable',
+  'categories.ransomware',
+  'categories.botnet',
+  // Nombres propios de los ataques.
+  ...ATTACKS.filter((a) => a.id !== 'morris').map((a) => `attacks.${a.id}.name`),
+  'attacks.log4shell.place',
+]);
+
+const contentModules = [
+  ['wannacry', wannacry],
+  ['_template', template],
+] as const;
 
 describe('paridad ES/EN', () => {
   const spanish = flatten(es);
@@ -50,6 +66,38 @@ describe('paridad ES/EN', () => {
     for (const [key, value] of spanish) {
       expect(placeholders(english.get(key)), key).toEqual(placeholders(value));
     }
+  });
+});
+
+describe.each(contentModules)('contenido de %s', (_name, { detail, resources }) => {
+  const spanish = flatten(resources.es);
+  const english = flatten(resources.en);
+
+  it('tiene paridad ES/EN, sin vacíos y con los mismos marcadores', () => {
+    expect([...english.keys()].sort()).toEqual([...spanish.keys()].sort());
+    for (const [key, value] of spanish) {
+      expect(String(value).trim(), key).not.toBe('');
+      expect(String(english.get(key)).trim(), key).not.toBe('');
+      expect(placeholders(english.get(key)), key).toEqual(placeholders(value));
+    }
+  });
+
+  it('define todos los textos que piden sus datos', () => {
+    const needed = [
+      ...detail.history.map((id) => `history.${id}`),
+      ...detail.affected.map((a) => `affected.${a.id}`),
+      ...detail.stats.flatMap((s) => [`stats.${s.id}.value`, `stats.${s.id}.label`]),
+      ...detail.sources.map((s) => `sources.${s.id}`),
+    ];
+    expect([...spanish.keys()].sort()).toEqual(needed.sort());
+    for (const source of detail.sources) expect(source.url).toMatch(/^https:/);
+  });
+});
+
+describe('catálogo', () => {
+  it('tiene ids únicos y textos para cada caso', () => {
+    expect(new Set(ATTACKS.map((a) => a.id)).size).toBe(ATTACKS.length);
+    expect(Object.keys(es.attacks).sort()).toEqual(ATTACKS.map((a) => a.id).sort());
   });
 });
 

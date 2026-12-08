@@ -1,0 +1,9 @@
+import type { CinematicModule } from '../engine/types';
+
+/**
+ * Cinemáticas disponibles, cargadas bajo demanda. Para publicar la de un ataque,
+ * añade aquí su entrada: el motor no necesita cambios.
+ */
+export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>> = {
+  demo: () => import('./attacks/demo'),
+};

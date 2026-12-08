@@ -3,8 +3,15 @@ import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { resolveBase } from './scripts/resolveBase.ts';
+import { resolveSiteUrl } from './scripts/resolveSiteUrl.ts';
 
 const base = resolveBase(process.env);
+const siteUrl = resolveSiteUrl(process.env, base);
+
+const siteMeta: Plugin = {
+  name: 'site-url',
+  transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl),
+};
 
 /** 404.html de respaldo: cualquier ruta inexistente en Pages vuelve a la portada. */
 function pagesFallback(): Plugin {
@@ -33,7 +40,7 @@ function pagesFallback(): Plugin {
 
 export default defineConfig({
   base,
-  plugins: [react(), tailwindcss(), pagesFallback()],
+  plugins: [react(), tailwindcss(), siteMeta, pagesFallback()],
   test: {
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.{ts,tsx}'],

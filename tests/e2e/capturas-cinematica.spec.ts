@@ -1,8 +1,8 @@
-import { steps } from '../../src/content/attacks/stuxnet/cinematic';
+import { steps } from '../../src/content/attacks/notpetya/cinematic';
 import { expect, test } from './fixtures';
 
-const FASE = 'fase5';
-const ATTACK = 'stuxnet';
+const FASE = 'fase6';
+const ATTACK = 'notpetya';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },
@@ -11,7 +11,7 @@ const viewports = {
 };
 
 /** Un instante avanzado de cada paso; algunos piden otro para enseñar lo esencial. */
-const AT: Record<string, number> = { speed: 0.4, damage: 0.95 };
+const AT: Record<string, number> = { boot: 0.8, fakecheck: 0.4, world: 0.95 };
 let start = 0;
 const moments = steps.map((step, index) => {
   const time = start + step.duration * (AT[step.id] ?? 0.86);

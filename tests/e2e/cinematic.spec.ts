@@ -111,3 +111,19 @@ test('Stuxnet: la pantalla del operador miente mientras sube la presión', async
   await button(page, 'Ver fuentes').click();
   await expect(page.getByRole('link', { name: /Langner/ })).toBeVisible();
 });
+
+test('NotPetya: el disco se pierde y la nota de rescate no tiene cuenta atrás', async ({
+  page,
+}) => {
+  await page.goto('./#/cinematica/notpetya');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  await button(page, /Ir al paso 6:/).click();
+  await expect(page.getByTestId('disk-verdict')).toContainText('arranca');
+  await button(page, /Ir al paso 7:/).click();
+  await expect(page.getByTestId('disk-verdict')).toContainText('ya no puede');
+
+  await button(page, /Ir al paso 8:/).click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'ransom');
+  await expect(page.getByTestId('countdown')).toHaveCount(0);
+});

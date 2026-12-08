@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
+import * as notpetya from '../../src/content/attacks/notpetya';
 import * as stuxnet from '../../src/content/attacks/stuxnet';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
@@ -67,7 +68,13 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
       keys.push(...scene.processes.map((p) => `processes.${p}`));
     }
     if (scene.type === 'ransom') {
-      keys.push('ransom.title', 'ransom.body', 'ransom.timer', 'ransom.pay');
+      keys.push('ransom.title', 'ransom.body', 'ransom.pay');
+      if (scene.countdown !== undefined) keys.push('ransom.timer');
+    }
+    if (scene.type === 'disk') {
+      keys.push(
+        ...['boot', 'index', 'files', 'ok', 'noboot', 'lost', 'checking'].map((k) => `disk.${k}`),
+      );
     }
     if (scene.type === 'timeline') keys.push(...scene.milestones.map((m) => `milestones.${m.id}`));
     if (scene.type === 'defense') keys.push(...scene.measures.map((m) => `measures.${m}`));
@@ -88,6 +95,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 }
 
 const contentModules = [
+  ['notpetya', notpetya, notpetya.cinematic],
   ['stuxnet', stuxnet, stuxnet.cinematic],
   ['wannacry', wannacry, wannacry.cinematic],
   ['_template', template, templateCinematic],

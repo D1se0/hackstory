@@ -105,3 +105,13 @@ test('sala de control (Stuxnet)', async ({ page }) => {
     await audit(page, `paso ${step}`);
   }
 });
+
+test('disco y rescate (NotPetya)', async ({ page }) => {
+  await page.goto('./#/cinematica/notpetya');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [6, 7, 8]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});

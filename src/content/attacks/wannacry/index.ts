@@ -1,4 +1,6 @@
+import type { Cinematic } from '../../../engine/types';
 import type { AttackDetail } from '../types';
+import { ending, steps } from './cinematic';
 import { en } from './i18n/en';
 import { es } from './i18n/es';
 
@@ -52,5 +54,26 @@ export const detail: AttackDetail = {
       id: 'whitehouse',
       url: 'https://www.presidency.ucsb.edu/documents/press-briefing-assistant-the-president-for-homeland-security-and-counterterrorism-tom',
     },
+    {
+      id: 'checkpoint',
+      url: 'https://research.checkpoint.com/2017/brokers-shadows-analyzing-vulnerabilities-attacks-spawned-leaked-nsa-hacking-tools',
+    },
+    {
+      id: 'cso',
+      url: 'https://www.csoonline.com/article/3196831/paying-the-wannacry-ransom-will-probably-get-you-nothing-heres-why.html',
+    },
+    { id: 'talos', url: 'https://blog.talosintelligence.com/wannacry' },
+    { id: 'sophos', url: 'https://www.sophos.com/en-us/research/wcry-ransomware-analysis' },
+    { id: 'certeu', url: 'https://www.cert.europa.eu/publications/security-advisories/2017-012/' },
+    {
+      id: 'doj',
+      url: 'https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and',
+    },
   ],
+};
+
+export const cinematic: Cinematic = {
+  id: 'wannacry',
+  steps,
+  ending: { ...ending, sources: detail.sources },
 };

@@ -1,4 +1,6 @@
+import { filmEs } from './film.es';
 export const es = {
+  ...filmEs,
   history: {
     flaw: 'En marzo de 2017 Microsoft corrigió un grave fallo en SMBv1, el protocolo con el que Windows comparte archivos en red (boletín MS17-010). Un mes después, el grupo The Shadow Brokers filtró EternalBlue, una herramienta que lo aprovechaba y que, según se ha informado ampliamente, procedía de la NSA.',
     outbreak:
@@ -33,5 +35,11 @@ export const es = {
     nao: 'National Audit Office — WannaCry y el NHS',
     malwaretech: 'MalwareTech — Cómo detener por accidente un ciberataque global',
     whitehouse: 'Casa Blanca — Comparecencia sobre la atribución (2017)',
+    checkpoint: 'Check Point — Las herramientas filtradas por The Shadow Brokers',
+    talos: 'Cisco Talos — Análisis de WannaCry',
+    sophos: 'Sophos — Análisis del ransomware WCry',
+    cso: 'CSO — Por qué pagar el rescate de WannaCry probablemente no sirva',
+    certeu: 'CERT-EU — Aviso de seguridad 2017-012',
+    doj: 'Departamento de Justicia de EE. UU. — Cargos de 2018',
   },
 };

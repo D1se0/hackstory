@@ -1,6 +1,8 @@
+import { filmEn } from './film.en';
 import type { es } from './es';
 
 export const en: typeof es = {
+  ...filmEn,
   history: {
     flaw: 'In March 2017 Microsoft fixed a serious flaw in SMBv1, the protocol Windows uses to share files over a network (bulletin MS17-010). A month later a group calling itself The Shadow Brokers leaked EternalBlue, a tool that exploited it and which, as widely reported, came from the NSA.',
     outbreak:
@@ -32,5 +34,11 @@ export const en: typeof es = {
     nao: 'National Audit Office — WannaCry and the NHS',
     malwaretech: 'MalwareTech — How to accidentally stop a global cyber attack',
     whitehouse: 'White House — Press briefing on attribution (2017)',
+    checkpoint: 'Check Point — Tools leaked by The Shadow Brokers',
+    talos: 'Cisco Talos — WannaCry analysis',
+    sophos: 'Sophos — WCry ransomware analysis',
+    cso: 'CSO — Why paying the WannaCry ransom will probably get you nothing',
+    certeu: 'CERT-EU — Security advisory 2017-012',
+    doj: 'US Department of Justice — 2018 charges',
   },
 };

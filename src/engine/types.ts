@@ -7,7 +7,17 @@ export type NodeState =
   'healthy' | 'scanned' | 'vulnerable' | 'compromised' | 'encrypted' | 'protected';
 
 export type NodeKind =
-  'pc' | 'server' | 'router' | 'hospital' | 'internet' | 'file' | 'key' | 'usb' | 'plc' | 'rotor';
+  | 'pc'
+  | 'server'
+  | 'router'
+  | 'hospital'
+  | 'internet'
+  | 'file'
+  | 'key'
+  | 'usb'
+  | 'plc'
+  | 'rotor'
+  | 'camera';
 
 /** `at` y `duration`: segundos desde el inicio del paso, a velocidad 1x. */
 export type Action =
@@ -74,7 +84,13 @@ export type Scene =
    * (`compromised`/`encrypted`) rompen cada parte; la acción `progress` con clave
    * `check` muestra la falsa comprobación de disco.
    */
-  | { type: 'disk'; files: number };
+  | { type: 'disk'; files: number }
+  /**
+   * Botnet: `bots` dispositivos alrededor de un objetivo: `botnet.*`. La acción
+   * `progress` con clave `infect` los va sumando; el estado del objetivo `target`
+   * (`compromised` = saturado, `protected` = recuperado) activa o corta el ataque.
+   */
+  | { type: 'botnet'; bots: number };
 
 export interface CameraKeyframe {
   at: number;

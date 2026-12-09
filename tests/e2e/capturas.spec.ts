@@ -1,6 +1,6 @@
 import { expect, mapReady, marker, test } from './fixtures';
 
-const FASE = 'rediseno';
+const FASE = 'fase7';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },
@@ -54,7 +54,7 @@ for (const language of ['es', 'en']) {
       await page.keyboard.press('Escape');
 
       await page.mouse.move(0, 0);
-      await page.goto('./#/ataque/mirai');
+      await page.goto('./#/ataque/heartbleed');
       await mapReady(page);
       await settle();
       await shot('07-bloqueado');

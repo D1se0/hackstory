@@ -48,7 +48,7 @@ test('mapa, ficha, lista y aviso', async ({ page }) => {
   await page.goto('./#/ataque/wannacry');
   await page.getByRole('complementary').locator('dd').first().waitFor();
   await audit(page, 'ficha');
-  await page.goto('./#/ataque/mirai');
+  await page.goto('./#/ataque/heartbleed');
   await audit(page, 'ficha bloqueada');
   await page.goto('./');
   await button(page, 'Lista de ataques').click();
@@ -111,6 +111,16 @@ test('disco y rescate (NotPetya)', async ({ page }) => {
   await button(page, 'Cinemática continua').click();
   await button(page, 'Pausar').click();
   for (const step of [6, 7, 8]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});
+
+test('botnet y red de nombres (Mirai)', async ({ page }) => {
+  await page.goto('./#/cinematica/mirai');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [3, 6, 9, 10]) {
     await button(page, new RegExp(`Ir al paso ${step}:`)).click();
     await audit(page, `paso ${step}`);
   }

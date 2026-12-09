@@ -1249,3 +1249,32 @@ select.cine-control option {
     padding: 0 0.45rem;
   }
 }
+
+/* Botnet: dispositivos alrededor de un objetivo */
+.cine-botnet {
+  width: min(96cqw, 72cqh * 100 / 64);
+  aspect-ratio: 100 / 64;
+  overflow: visible;
+}
+
+.cine-botnet.is-narrow {
+  width: min(86cqw, 72cqh * 64 / 100);
+  aspect-ratio: 64 / 100;
+}
+
+.cine-bot {
+  fill: rgb(244 241 234 / 0.22);
+}
+
+.cine-bot[data-on='true'] {
+  fill: var(--color-red);
+  filter: drop-shadow(0 0 0.9px var(--color-red));
+}
+
+.cine-beam {
+  stroke: var(--color-red);
+  stroke-width: 0.22;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 2.6;
+  opacity: 0.75;
+}

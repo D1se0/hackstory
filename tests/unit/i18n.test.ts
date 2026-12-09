@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
+import * as mirai from '../../src/content/attacks/mirai';
 import * as notpetya from '../../src/content/attacks/notpetya';
 import * as stuxnet from '../../src/content/attacks/stuxnet';
 import * as demo from '../../src/content/attacks/demo';
@@ -77,6 +78,8 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
         ...['boot', 'index', 'files', 'ok', 'noboot', 'lost', 'checking'].map((k) => `disk.${k}`),
       );
     }
+    if (scene.type === 'botnet')
+      keys.push(...['target', 'normal', 'saturated', 'recovered'].map((k) => `botnet.${k}`));
     if (scene.type === 'timeline') keys.push(...scene.milestones.map((m) => `milestones.${m.id}`));
     if (scene.type === 'defense') keys.push(...scene.measures.map((m) => `measures.${m}`));
     if (scene.type === 'control') {
@@ -96,6 +99,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 }
 
 const contentModules = [
+  ['mirai', mirai, mirai.cinematic],
   ['notpetya', notpetya, notpetya.cinematic],
   ['stuxnet', stuxnet, stuxnet.cinematic],
   ['wannacry', wannacry, wannacry.cinematic],

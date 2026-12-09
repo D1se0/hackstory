@@ -11,6 +11,7 @@ export const NODE_ICONS: Record<NodeKind, string> = {
   key: 'M8 8a4.5 4.5 0 1 0 .01 0z M11.5 15.5L20 7 M16.5 10.5l2.5 2.5',
   usb: 'M8 10h8v11H8z M9.5 10V4h5v6 M11 6.5h.5 M13 6.5h.5',
   plc: 'M4 5h16v14H4z M9 5v14 M12 9h5 M12 12h5 M12 15h2 M6 9h.5 M6 12h.5',
+  camera: 'M3 8h13v9H3z M16 11l5-3v9l-5-3 M7 12h2',
   rotor:
     'M8 5c0-2.5 8-2.5 8 0v14c0 2.5-8 2.5-8 0z M8 5c0 2.5 8 2.5 8 0 M8 10c0 2.5 8 2.5 8 0 M8 15c0 2.5 8 2.5 8 0',
 };

@@ -145,6 +145,7 @@ export const es = {
     processes: 'Procesos',
     files: 'Archivos',
     network: 'Red local simulada',
+    botnet: 'Botnet: dispositivos infectados atacando un objetivo',
     map: 'Mapa de la propagación',
   },
   attacks: {

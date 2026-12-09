@@ -30,7 +30,14 @@ const entries = [
     category: 'vulnerability',
     location: [25.47, 65.01],
   },
-  { id: 'mirai', accent: '#a98bff', year: 2016, category: 'botnet', location: [-71.46, 42.99] },
+  {
+    id: 'mirai',
+    accent: '#a98bff',
+    year: 2016,
+    category: 'botnet',
+    location: [-71.46, 42.99],
+    load: () => import('./mirai'),
+  },
   {
     id: 'wannacry',
     accent: '#ff6b45',

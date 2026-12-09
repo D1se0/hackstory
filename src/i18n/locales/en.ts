@@ -147,6 +147,7 @@ export const en: Translation = {
     processes: 'Processes',
     files: 'Files',
     network: 'Simulated local network',
+    botnet: 'Botnet: infected devices attacking a target',
     map: 'Spread map',
   },
   attacks: {

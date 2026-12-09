@@ -127,3 +127,15 @@ test('NotPetya: el disco se pierde y la nota de rescate no tiene cuenta atrás',
   await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'ransom');
   await expect(page.getByTestId('countdown')).toHaveCount(0);
 });
+
+test('Mirai: el objetivo se satura cuando llega la orden de ataque', async ({ page }) => {
+  await page.goto('./#/cinematica/mirai');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  await button(page, /Ir al paso 6:/).click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'krebs');
+  await expect(page.getByTestId('botnet-status')).toContainText('Funciona');
+  // Paso 6 empieza en el segundo 62; la orden llega 2 s después.
+  await page.getByRole('slider').fill('68');
+  await expect(page.getByTestId('botnet-status')).toContainText('Saturado');
+});

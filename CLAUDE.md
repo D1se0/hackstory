@@ -56,7 +56,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
 - Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
-- `components/scenes/` (diez escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
+- `components/scenes/` (once escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
 - `content/cinematics.ts` registra las cinemáticas; `content/attacks/demo/` es la demostración ficticia (`#/cinematica/demo`).
 
 ## Estado de las fases
@@ -68,7 +68,8 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 4 — Pulido y lanzamiento
 - [x] Fase 5 — Stuxnet
 - [x] Fase 6 — NotPetya
-- [x] **Rediseño «atlas documental»** (pendiente del visto bueno del usuario; Mirai va después)
+- [x] Rediseño «atlas documental» (aprobado por el usuario)
+- [x] Fase 7 — Mirai
 
 ## Publicación
 
@@ -91,11 +92,16 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/notpetya/`: 14 pasos (3:01). Usa la escena `disk` y la nota de rescate sin cuenta atrás.
 - No afirmar víctimas sin fuente en `index.ts` (se quitaron Francia e India por eso). Autoría: atribuida y acusada, sin juicio; Rusia la niega.
 
+## Contenido de Mirai
+
+- `content/attacks/mirai/`: 14 pasos (3:01). Usa la escena `botnet` (`components/scenes/BotnetScene.tsx`: dispositivos alrededor de un objetivo; `progress` con clave `infect` los suma, el estado del objetivo `target` activa el ataque).
+- Rigor: cifras de Krebs/OVH vienen de CISA (620 Gbps; al menos 1,1 Tbps); las del estudio de USENIX 2017 (pico de 600.000, 107.500 direcciones contra Dyn). La autoría del ataque a Dyn **no consta**: las condenas son por la botnet. No listar contraseñas, dominios de control ni órdenes.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: BlueKeep, Mirai, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: BlueKeep, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
-- Las pruebas usan Mirai como caso "Próximamente"; cambiarlo cuando se publique.
+- Las pruebas usan Heartbleed como caso "Próximamente"; cambiarlo cuando se publique.
 - Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

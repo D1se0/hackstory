@@ -113,3 +113,15 @@ El diseño anterior queda en la etiqueta `diseno-v1`.
 Pendiente conocido: Lighthouse móvil bajó de 94 a 75 en rendimiento por el globo animado
 (bloqueo de ~1,2 s con CPU simulada 4× más lenta). Escritorio: 99. Dejar el globo quieto en
 móviles lo mejoraría a cambio de animación; queda a elección del autor.
+
+## Fase 7 — Mirai
+
+| Decisión                                                      | Motivo                                                                                                                                          |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Escena nueva «botnet» (dispositivos alrededor de un objetivo) | El ataque es la suma de muchos aparatos modestos; no cabía en la red o el mapa.                                                                 |
+| Cifras de Krebs y OVH tomadas de CISA, no de Krebs            | La web de Krebs bloquea la lectura automática; CISA las cita y es una fuente oficial.                                                           |
+| La página de Dyn pasó a Oracle y no se pudo leer              | Se enlaza la crónica de Computerworld que recoge su comunicado; las horas de las oleadas vienen de ahí.                                         |
+| Condenas enlazadas a SC Media, no al Departamento de Justicia | La página oficial devuelve «no autorizado» a lectores automáticos. Algunas fuentes dan el 11 y otras el 18 de septiembre de 2018; se usa el 18. |
+| Fecha del ataque a Krebs (20 de septiembre)                   | Compatible con el estudio de USENIX, pero no leída en la crónica original.                                                                      |
+| Sin autoría para el ataque a Dyn                              | Las fuentes leídas solo condenan por la botnet; el estudio de USENIX plantea que el objetivo pudo ser una red de juegos, como hipótesis.        |
+| Heartbleed pasa a ser el caso «Próximamente» de las pruebas   | Mirai ya está publicado.                                                                                                                        |

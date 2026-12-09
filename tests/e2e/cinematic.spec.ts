@@ -139,3 +139,68 @@ test('Mirai: el objetivo se satura cuando llega la orden de ataque', async ({ pa
   await page.getByRole('slider').fill('68');
   await expect(page.getByTestId('botnet-status')).toContainText('Saturado');
 });
+
+/** Voz de pega: guarda lo dicho y no termina hasta que la prueba lo ordena. */
+const FAKE_VOICE = () => {
+  const spoken: string[] = [];
+  let pending: (() => void) | null = null;
+  class Utterance {
+    voice: unknown = null;
+    lang = '';
+    rate = 1;
+    onend: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    onboundary: (() => void) | null = null;
+    constructor(public text: string) {}
+  }
+  Object.assign(window, {
+    SpeechSynthesisUtterance: Utterance,
+    __spoken: spoken,
+    __finishSpeech: () => pending?.(),
+  });
+  // `speechSynthesis` es un accesor de solo lectura: hay que redefinirlo.
+  Object.defineProperty(window, 'speechSynthesis', {
+    configurable: true,
+    value: {
+      getVoices: () => [{ name: 'Falsa', lang: 'es-ES', localService: true, default: true }],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      speak: (u: Utterance) => {
+        spoken.push(u.text);
+        pending = () => u.onend?.();
+      },
+      cancel: () => {
+        pending = null;
+      },
+    },
+  });
+};
+
+test('voz: narra el paso, el reloj la espera y pausar la corta', async ({ page }) => {
+  await page.addInitScript(FAKE_VOICE);
+  await page.goto('./#/cinematica/wannacry');
+  await button(page, 'Cinemática continua').click();
+  const spoken = () => page.evaluate(() => (window as never as { __spoken: string[] }).__spoken);
+
+  await expect.poll(spoken).toHaveLength(1);
+  expect((await spoken())[0]).toContain('Hospitales, telecos, fábricas');
+  await expect(button(page, 'Silenciar la voz narradora')).toHaveAttribute('aria-pressed', 'true');
+
+  // Cerca del final del paso 1 (11 s): la voz no ha terminado y el reloj se queda esperando.
+  await page.getByRole('slider').fill('10');
+  await expect.poll(spoken).toHaveLength(2);
+  await page.waitForTimeout(2600);
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'context');
+  await page.evaluate(() => (window as never as { __finishSpeech: () => void }).__finishSpeech());
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'leak');
+
+  // Apagar la voz no detiene la película.
+  await button(page, 'Silenciar la voz narradora').click();
+  await expect(button(page, 'Activar la voz narradora')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('voz: sin voces locales el botón avisa y está desactivado', async ({ page }) => {
+  await page.goto('./#/cinematica/wannacry');
+  await button(page, 'Cinemática continua').click();
+  await expect(button(page, /No hay voz en español/)).toBeDisabled();
+});

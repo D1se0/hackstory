@@ -91,7 +91,7 @@ export const es = {
   player: {
     region: 'Reproductor de cinemática',
     start: 'Reproducir',
-    keys: 'Teclado: espacio pausa · flechas cambian de paso · I información',
+    keys: 'Teclado: espacio pausa · flechas cambian de paso · I información · V voz',
     play: 'Reproducir',
     pause: 'Pausar',
     continue: 'Continuar',
@@ -109,6 +109,9 @@ export const es = {
     narratedShort: 'Narrada',
     soundOn: 'Activar sonido',
     soundOff: 'Silenciar',
+    voiceOn: 'Activar la voz narradora',
+    voiceOff: 'Silenciar la voz narradora',
+    voiceNone: 'No hay voz en español instalada en este equipo',
     fullscreen: 'Pantalla completa',
     exitFullscreen: 'Salir de pantalla completa',
     exit: 'Salir al mapa',

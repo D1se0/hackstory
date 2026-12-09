@@ -12,6 +12,10 @@ interface ControlsProps {
   exitTo: string;
   sound: boolean;
   onToggleSound: () => void;
+  /** Voz activada y si hay una voz local para el idioma. */
+  voice: boolean;
+  voiceAvailable: boolean;
+  onToggleVoice: () => void;
   fullscreen: boolean | null;
   onToggleFullscreen: () => void;
   infoOpen: boolean;
@@ -34,6 +38,11 @@ export function Controls(props: ControlsProps) {
   const { timeline } = store;
   const { index } = timeline.locate(time);
   const player = store.getState();
+  const voiceLabel = !props.voiceAvailable
+    ? t('player.voiceNone')
+    : props.voice
+      ? t('player.voiceOff')
+      : t('player.voiceOn');
   const playLabel = playing ? t('player.pause') : waiting ? t('player.continue') : t('player.play');
 
   return (
@@ -142,6 +151,17 @@ export function Controls(props: ControlsProps) {
           onClick={props.onToggleSound}
         >
           <Icon name={sound ? 'soundOn' : 'soundOff'} />
+        </button>
+        <button
+          type="button"
+          className="cine-control"
+          aria-label={voiceLabel}
+          aria-pressed={props.voice && props.voiceAvailable}
+          disabled={!props.voiceAvailable}
+          title={props.voiceAvailable ? undefined : t('player.voiceNone')}
+          onClick={props.onToggleVoice}
+        >
+          <Icon name={props.voice && props.voiceAvailable ? 'voiceOn' : 'voiceOff'} />
         </button>
         {fullscreen !== null && (
           <button

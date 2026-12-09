@@ -125,3 +125,14 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Fecha del ataque a Krebs (20 de septiembre)                   | Compatible con el estudio de USENIX, pero no leída en la crónica original.                                                                      |
 | Sin autoría para el ataque a Dyn                              | Las fuentes leídas solo condenan por la botnet; el estudio de USENIX plantea que el objetivo pudo ser una red de juegos, como hipótesis.        |
 | Heartbleed pasa a ser el caso «Próximamente» de las pruebas   | Mirai ya está publicado.                                                                                                                        |
+
+## Voz narradora
+
+| Decisión                                                                               | Motivo                                                                                          |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Voz del navegador (Web Speech) como primera prueba                                     | Sin archivos ni servicios; si no gusta, se sustituye por voces generadas con IA por cinemática. |
+| Solo voces locales (`localService`)                                                    | Las voces en línea mandan el texto a un tercero y rompen «sin peticiones a terceros».           |
+| Activada por defecto si hay voz local; botón y tecla V                                 | Es lo que se pidió; la preferencia se guarda y se puede silenciar.                              |
+| La voz se acelera (hasta 1,4×) para caber en el paso; si no cabe, el reloj espera      | Que nunca se corte una frase ni se solape con el paso siguiente.                                |
+| Pausar corta la voz y retoma desde la última palabra, si el navegador informa de ellas | `speechSynthesis.pause()` falla en varios navegadores.                                          |
+| Sin voz local en el idioma, el botón se desactiva con un aviso                         | Mejor que un botón que no hace nada.                                                            |

@@ -93,7 +93,7 @@ export const en: Translation = {
   player: {
     region: 'Cinematic player',
     start: 'Play',
-    keys: 'Keyboard: space pauses · arrows change step · I for details',
+    keys: 'Keyboard: space pauses · arrows change step · I for details · V voice',
     play: 'Play',
     pause: 'Pause',
     continue: 'Continue',
@@ -111,6 +111,9 @@ export const en: Translation = {
     narratedShort: 'Narrated',
     soundOn: 'Turn sound on',
     soundOff: 'Mute',
+    voiceOn: 'Turn the narrator voice on',
+    voiceOff: 'Mute the narrator voice',
+    voiceNone: 'No English voice is installed on this device',
     fullscreen: 'Full screen',
     exitFullscreen: 'Exit full screen',
     exit: 'Back to the map',

@@ -56,6 +56,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `src/components/hub/`: intro, ficha, filtros, línea de tiempo, lista.
 - `src/store/hubStore.ts`: filtros e intro.
 - Motor de cinemáticas: `engine/{types,timeline,playerStore,useClock,sound}.ts`. Todo lo visible es función pura de (paso, segundo): **no usar en el escenario transiciones CSS ni estado que dependa de haber reproducido**.
+- Voz narradora: `engine/voice.ts` (elección de voz local, velocidad, locutor con pausa) + `components/cinematic/useNarrationVoice.ts`. Solo voces locales (`localService`), nunca en línea. Si la voz no termina el paso, el reloj espera (`holding` en `playerStore`). Preferencia en `cac.voice`; tecla V.
 - `components/scenes/` (once escenas + `SceneRenderer`), `components/cinematic/` (reproductor, controles, información, final).
 - `content/cinematics.ts` registra las cinemáticas; `content/attacks/demo/` es la demostración ficticia (`#/cinematica/demo`).
 

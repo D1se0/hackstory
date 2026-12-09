@@ -25,8 +25,10 @@ import { EndScreen } from './EndScreen';
 import { InfoPanel } from './InfoPanel';
 import { Narration } from './Narration';
 import { useContentText } from './useContentText';
+import { useNarrationVoice, useSpeechVoice } from './useNarrationVoice';
 
 const SOUND_KEY = 'cac.sound';
+const VOICE_KEY = 'cac.voice';
 const MODE_KEY = 'cac.mode';
 const AUTOPAUSE_KEY = 'cac.autopause';
 
@@ -107,10 +109,13 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
   const [started, setStarted] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
   const [sound, setSound] = useState(() => readStorage(SOUND_KEY) === 'on');
+  const [voicePref, setVoicePref] = useState(() => readStorage(VOICE_KEY) !== 'off');
   const [autoPause, setAutoPause] = useState(() => readStorage(AUTOPAUSE_KEY) === 'on');
   const root = useRef<HTMLDivElement>(null);
   const fullscreen = useFullscreen(root);
   useSoundCues(store, cinematic, sound);
+  const localVoice = useSpeechVoice(i18n.language);
+  useNarrationVoice(store, cinematic, text, voicePref ? localVoice : null);
 
   useEffect(() => writeStorage(MODE_KEY, mode), [mode]);
 
@@ -121,6 +126,12 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
   const toggleSound = useCallback(() => {
     setSound((on) => {
       writeStorage(SOUND_KEY, on ? 'off' : 'on');
+      return !on;
+    });
+  }, []);
+  const toggleVoice = useCallback(() => {
+    setVoicePref((on) => {
+      writeStorage(VOICE_KEY, on ? 'off' : 'on');
       return !on;
     });
   }, []);
@@ -150,6 +161,7 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
         ArrowRight: player.next,
         i: toggleInfo,
         m: toggleSound,
+        v: toggleVoice,
         f: fullscreen.toggle,
         Escape: () => setInfoOpen(false),
       };
@@ -160,7 +172,7 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [started, store, toggleInfo, toggleSound, fullscreen.toggle]);
+  }, [started, store, toggleInfo, toggleSound, toggleVoice, fullscreen.toggle]);
 
   const narration = text(`steps.${step.id}.narration`);
   const spoken = reduced
@@ -321,6 +333,9 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
           exitTo={exitTo}
           sound={sound}
           onToggleSound={toggleSound}
+          voice={voicePref}
+          voiceAvailable={localVoice !== null}
+          onToggleVoice={toggleVoice}
           fullscreen={fullscreen.active}
           onToggleFullscreen={fullscreen.toggle}
           infoOpen={infoOpen}

@@ -16,6 +16,8 @@ export interface PlayerState {
   mode: Mode;
   /** Modo narrado: detenido al final de un paso, a la espera de "Continuar". */
   waiting: boolean;
+  /** Detenido al final de un paso hasta que termine la voz (el reproductor sigue «reproduciendo»). */
+  holding: boolean;
   finished: boolean;
   play: () => void;
   pause: () => void;
@@ -36,6 +38,7 @@ export function createPlayerStore(
 ) {
   const timeline: Timeline = buildTimeline(durations);
   const last = durations.length - 1;
+  let holdWhen: ((step: number) => boolean) | null = null;
 
   const store = createStore<PlayerState>()((set, get) => ({
     time: 0,
@@ -43,6 +46,7 @@ export function createPlayerStore(
     speed: initial.speed ?? 1,
     mode: initial.mode ?? 'continuous',
     waiting: false,
+    holding: false,
     finished: false,
 
     play() {
@@ -61,7 +65,13 @@ export function createPlayerStore(
     seek(time) {
       const next = Math.min(timeline.total, Math.max(0, time));
       const finished = next >= timeline.total;
-      set({ time: next, waiting: false, finished, playing: finished ? false : get().playing });
+      set({
+        time: next,
+        waiting: false,
+        holding: false,
+        finished,
+        playing: finished ? false : get().playing,
+      });
     },
     setSpeed: (speed) => set({ speed }),
     setMode: (mode) => set({ mode }),
@@ -83,12 +93,19 @@ export function createPlayerStore(
     },
 
     tick(seconds) {
-      const { playing, time, speed, mode } = get();
+      const { playing, time, speed, mode, holding } = get();
       if (!playing) return;
       const { index } = timeline.locate(time);
       const end = timeline.starts[index]! + timeline.durations[index]!;
+      const hold = holdWhen?.(index) ?? false;
+      if (holding) {
+        if (hold) return;
+        set({ holding: false });
+      }
       const next = time + seconds * speed;
-      if (mode === 'narrated' && next >= end) {
+      if (next >= end && hold) {
+        set({ time: end - EDGE, holding: true });
+      } else if (mode === 'narrated' && next >= end) {
         set({ time: end - EDGE, playing: false, waiting: true });
       } else if (next >= timeline.total) {
         set({ time: timeline.total, playing: false, finished: true });
@@ -98,7 +115,13 @@ export function createPlayerStore(
     },
   }));
 
-  return Object.assign(store, { timeline });
+  return Object.assign(store, {
+    timeline,
+    /** Pide esperar al final de un paso mientras la función devuelva `true`. */
+    setHold(fn: ((step: number) => boolean) | null) {
+      holdWhen = fn;
+    },
+  });
 }
 
 export type PlayerStore = ReturnType<typeof createPlayerStore>;

@@ -62,19 +62,23 @@ test('los marcadores de la cara visible del globo se pueden pulsar', async ({ pa
     await page.setViewportSize(viewport);
     await page.goto('./');
     await mapReady(page);
-    const { front, blocked } = await page.evaluate(() => {
-      const front = [...document.querySelectorAll<HTMLElement>('[data-marker]')].filter(
-        (el) => !el.parentElement!.hasAttribute('data-back'),
-      );
-      const blocked = front.filter((el) => {
-        const box = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-        return !el.contains(hit);
+    const measure = () =>
+      page.evaluate(() => {
+        const front = [...document.querySelectorAll<HTMLElement>('[data-marker]')].filter(
+          (el) => !el.parentElement!.hasAttribute('data-back'),
+        );
+        const blocked = front.filter((el) => {
+          const box = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+          return !el.contains(hit);
+        });
+        return { front: front.length, blocked: blocked.map((el) => el.dataset.marker) };
       });
-      return { front: front.length, blocked: blocked.map((el) => el.dataset.marker) };
-    });
-    expect(front, `${viewport.width}`).toBeGreaterThanOrEqual(8);
-    expect(blocked, `${viewport.width}`).toEqual([]);
+    // Sin GPU, WebKit puede tardar en colocar los marcadores: se espera a que se asienten.
+    await expect
+      .poll(async () => (await measure()).front, `${viewport.width}`)
+      .toBeGreaterThanOrEqual(8);
+    await expect.poll(async () => (await measure()).blocked, `${viewport.width}`).toEqual([]);
   }
 });
 
@@ -111,6 +115,8 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await page.getByRole('button', { name: /^Mirai 2016/ }).click();
   await expect(page.getByRole('complementary')).toContainText('Manchester (Nuevo Hampshire)');
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('complementary')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Lista de ataques' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Lista de ataques' }).click();
   await page

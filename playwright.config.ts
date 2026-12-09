@@ -24,6 +24,7 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
       // Sin GPU dibuja a muy pocos fotogramas por segundo en Actions.
       timeout: 90_000,
+      retries: process.env.CI ? 1 : 0,
       expect: { timeout: 20_000 },
     },
   ],

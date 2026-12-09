@@ -113,7 +113,7 @@ export const en: Translation = {
     soundOff: 'Mute',
     voiceOn: 'Turn the narrator voice on',
     voiceOff: 'Mute the narrator voice',
-    voiceNone: 'No English voice is installed on this device',
+    voiceNone: 'This cinematic has no voice narration yet',
     fullscreen: 'Full screen',
     exitFullscreen: 'Exit full screen',
     exit: 'Back to the map',

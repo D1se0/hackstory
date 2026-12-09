@@ -128,11 +128,11 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Voz narradora
 
-| Decisión                                                                               | Motivo                                                                                          |
-| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Voz del navegador (Web Speech) como primera prueba                                     | Sin archivos ni servicios; si no gusta, se sustituye por voces generadas con IA por cinemática. |
-| Solo voces locales (`localService`)                                                    | Las voces en línea mandan el texto a un tercero y rompen «sin peticiones a terceros».           |
-| Activada por defecto si hay voz local; botón y tecla V                                 | Es lo que se pidió; la preferencia se guarda y se puede silenciar.                              |
-| La voz se acelera (hasta 1,4×) para caber en el paso; si no cabe, el reloj espera      | Que nunca se corte una frase ni se solape con el paso siguiente.                                |
-| Pausar corta la voz y retoma desde la última palabra, si el navegador informa de ellas | `speechSynthesis.pause()` falla en varios navegadores.                                          |
-| Sin voz local en el idioma, el botón se desactiva con un aviso                         | Mejor que un botón que no hace nada.                                                            |
+| Decisión                                                                                             | Motivo                                                                                       |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Primero se probó la voz del navegador (Web Speech) y se descartó                                     | Obliga a tener una voz instalada: en muchos equipos no hay voz en castellano.                |
+| Audios MP3 generados con Piper (voces neuronales locales) y guardados en el repositorio              | Suenan igual para todos, sin servicios externos, sin claves y sin coste; unos 5 MB en total. |
+| Voces `es_ES-davefx-medium` (CC0) y `en_US-john-medium` (dominio público)                            | `en_US-ryan` y `en_GB-alan` suenan mejor, pero su licencia excluye el uso comercial.         |
+| Huella de cada texto en `voices.json` y un test que la compara                                       | Evita publicar un audio que ya no dice lo que pone en el subtítulo.                          |
+| El audio sigue el reloj; si no cabe se acelera hasta 1,25× y, si aun así no termina, el reloj espera | Que nunca se corte una frase ni se solape con el paso siguiente.                             |
+| Activada por defecto, con botón y tecla V                                                            | Es lo que se pidió; la preferencia se guarda.                                                |

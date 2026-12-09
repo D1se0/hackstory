@@ -6,6 +6,7 @@ import { useStore } from 'zustand';
 import { createPlayerStore } from '../../engine/playerStore';
 import type { Mode, PlayerStore } from '../../engine/playerStore';
 import { createSound } from '../../engine/sound';
+import { hasVoice } from '../../engine/voice';
 import type { Cue } from '../../engine/sound';
 import { actionsOf, counterValue, impactAt } from '../../engine/timeline';
 import { findAttack } from '../../content/attacks/catalog';
@@ -25,7 +26,7 @@ import { EndScreen } from './EndScreen';
 import { InfoPanel } from './InfoPanel';
 import { Narration } from './Narration';
 import { useContentText } from './useContentText';
-import { useNarrationVoice, useSpeechVoice } from './useNarrationVoice';
+import { useNarrationVoice } from './useNarrationVoice';
 
 const SOUND_KEY = 'cac.sound';
 const VOICE_KEY = 'cac.voice';
@@ -114,8 +115,8 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
   const root = useRef<HTMLDivElement>(null);
   const fullscreen = useFullscreen(root);
   useSoundCues(store, cinematic, sound);
-  const localVoice = useSpeechVoice(i18n.language);
-  useNarrationVoice(store, cinematic, text, voicePref ? localVoice : null);
+  const voiceAvailable = hasVoice(cinematic.id, i18n.language);
+  useNarrationVoice(store, cinematic, i18n.language, voicePref && voiceAvailable);
 
   useEffect(() => writeStorage(MODE_KEY, mode), [mode]);
 
@@ -334,7 +335,7 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
           sound={sound}
           onToggleSound={toggleSound}
           voice={voicePref}
-          voiceAvailable={localVoice !== null}
+          voiceAvailable={voiceAvailable}
           onToggleVoice={toggleVoice}
           fullscreen={fullscreen.active}
           onToggleFullscreen={fullscreen.toggle}

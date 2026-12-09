@@ -111,7 +111,7 @@ export const es = {
     soundOff: 'Silenciar',
     voiceOn: 'Activar la voz narradora',
     voiceOff: 'Silenciar la voz narradora',
-    voiceNone: 'No hay voz en español instalada en este equipo',
+    voiceNone: 'Esta cinemática aún no tiene narración con voz',
     fullscreen: 'Pantalla completa',
     exitFullscreen: 'Salir de pantalla completa',
     exit: 'Salir al mapa',

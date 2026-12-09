@@ -1,0 +1,496 @@
+{
+  "voices": {
+    "es": "es_ES-davefx-medium",
+    "en": "en_US-john-medium"
+  },
+  "clips": {
+    "notpetya": {
+      "es": {
+        "context": {
+          "d": 7.46,
+          "h": "8623e5404d"
+        },
+        "backdoor": {
+          "d": 5.71,
+          "h": "fbb14fc9b7"
+        },
+        "update": {
+          "d": 5.35,
+          "h": "3282d518c3"
+        },
+        "exploit": {
+          "d": 7.59,
+          "h": "59d0e4f2b2"
+        },
+        "credentials": {
+          "d": 6.84,
+          "h": "0daec36d73"
+        },
+        "boot": {
+          "d": 5.33,
+          "h": "40f2492f3b"
+        },
+        "fakecheck": {
+          "d": 7.01,
+          "h": "4ed9f4b131"
+        },
+        "ransom": {
+          "d": 6.97,
+          "h": "5826645ba3"
+        },
+        "nopay": {
+          "d": 6.11,
+          "h": "b2508e845f"
+        },
+        "world": {
+          "d": 7,
+          "h": "3c0397df53"
+        },
+        "maersk": {
+          "d": 6.53,
+          "h": "e8a27f2c3c"
+        },
+        "bill": {
+          "d": 6.93,
+          "h": "eacfe4cacc"
+        },
+        "attribution": {
+          "d": 7.92,
+          "h": "3f51c1882d"
+        },
+        "defense": {
+          "d": 7.4,
+          "h": "4d9811b35b"
+        }
+      },
+      "en": {
+        "context": {
+          "d": 9.1,
+          "h": "b4a0c1831b"
+        },
+        "backdoor": {
+          "d": 5.94,
+          "h": "51f6e48f47"
+        },
+        "update": {
+          "d": 5.52,
+          "h": "69b77a30ae"
+        },
+        "exploit": {
+          "d": 8.3,
+          "h": "0c838dc227"
+        },
+        "credentials": {
+          "d": 6.61,
+          "h": "69355fe692"
+        },
+        "boot": {
+          "d": 5.54,
+          "h": "477460a6fb"
+        },
+        "fakecheck": {
+          "d": 5.85,
+          "h": "3aaf724191"
+        },
+        "ransom": {
+          "d": 8.6,
+          "h": "4efc7e5c35"
+        },
+        "nopay": {
+          "d": 6.66,
+          "h": "d474854eac"
+        },
+        "world": {
+          "d": 7.4,
+          "h": "e9b080926d"
+        },
+        "maersk": {
+          "d": 8.25,
+          "h": "ac9ba199c9"
+        },
+        "bill": {
+          "d": 6.82,
+          "h": "528e410fdc"
+        },
+        "attribution": {
+          "d": 8.94,
+          "h": "c3909c2b3c"
+        },
+        "defense": {
+          "d": 7.51,
+          "h": "5e30922dec"
+        }
+      }
+    },
+    "mirai": {
+      "es": {
+        "things": {
+          "d": 9.28,
+          "h": "83c81889eb"
+        },
+        "scan": {
+          "d": 6,
+          "h": "b1403b96b4"
+        },
+        "spread": {
+          "d": 6.52,
+          "h": "5aeef8ade2"
+        },
+        "where": {
+          "d": 7.52,
+          "h": "0f5b02a4e6"
+        },
+        "control": {
+          "d": 7.29,
+          "h": "7697b8dd45"
+        },
+        "krebs": {
+          "d": 6.68,
+          "h": "b726177b62"
+        },
+        "ovh": {
+          "d": 6.3,
+          "h": "fbae68106b"
+        },
+        "release": {
+          "d": 7.37,
+          "h": "97fbba1f81"
+        },
+        "dns": {
+          "d": 8.17,
+          "h": "55c44d9f3b"
+        },
+        "dyn": {
+          "d": 8.34,
+          "h": "92b12beb2d"
+        },
+        "outage": {
+          "d": 6.72,
+          "h": "7c9609d938"
+        },
+        "authors": {
+          "d": 7.6,
+          "h": "179d98b5e9"
+        },
+        "variants": {
+          "d": 3.98,
+          "h": "619adc028d"
+        },
+        "defense": {
+          "d": 6.71,
+          "h": "40208bba24"
+        }
+      },
+      "en": {
+        "things": {
+          "d": 10.54,
+          "h": "388a73f44f"
+        },
+        "scan": {
+          "d": 7.67,
+          "h": "f1c20d2dbc"
+        },
+        "spread": {
+          "d": 8.89,
+          "h": "e58c2040a9"
+        },
+        "where": {
+          "d": 9.14,
+          "h": "77e2d2016e"
+        },
+        "control": {
+          "d": 7.55,
+          "h": "6737290f4a"
+        },
+        "krebs": {
+          "d": 8.51,
+          "h": "6031b07bab"
+        },
+        "ovh": {
+          "d": 7.79,
+          "h": "f9b87d8a84"
+        },
+        "release": {
+          "d": 8.11,
+          "h": "6b412f8a49"
+        },
+        "dns": {
+          "d": 9.9,
+          "h": "5c2301997b"
+        },
+        "dyn": {
+          "d": 11.2,
+          "h": "ab0c46c8f9"
+        },
+        "outage": {
+          "d": 7.26,
+          "h": "9e85e5795a"
+        },
+        "authors": {
+          "d": 7.79,
+          "h": "4c070a1441"
+        },
+        "variants": {
+          "d": 4.55,
+          "h": "f55d3b438d"
+        },
+        "defense": {
+          "d": 6.71,
+          "h": "f17a8dafed"
+        }
+      }
+    },
+    "stuxnet": {
+      "es": {
+        "context": {
+          "d": 6.88,
+          "h": "c0630326ef"
+        },
+        "airgap": {
+          "d": 5.88,
+          "h": "9b525553f5"
+        },
+        "usb": {
+          "d": 6.23,
+          "h": "4857e1275d"
+        },
+        "shortcut": {
+          "d": 6.4,
+          "h": "aef67fb204"
+        },
+        "disguise": {
+          "d": 6.36,
+          "h": "4263e01e4a"
+        },
+        "spread": {
+          "d": 6.03,
+          "h": "c672b20671"
+        },
+        "world": {
+          "d": 5.62,
+          "h": "499f537e65"
+        },
+        "target": {
+          "d": 5.67,
+          "h": "5cad83e71b"
+        },
+        "plc": {
+          "d": 5.75,
+          "h": "5b469a3146"
+        },
+        "overpressure": {
+          "d": 5.82,
+          "h": "f48b845a58"
+        },
+        "speed": {
+          "d": 6.36,
+          "h": "1a06bce0f4"
+        },
+        "damage": {
+          "d": 8.16,
+          "h": "3238f85c7d"
+        },
+        "discovery": {
+          "d": 6.51,
+          "h": "0fa134284b"
+        },
+        "attribution": {
+          "d": 6.01,
+          "h": "91267d112b"
+        },
+        "defense": {
+          "d": 6.87,
+          "h": "7fd2819e62"
+        }
+      },
+      "en": {
+        "context": {
+          "d": 7.81,
+          "h": "dbbcd30efe"
+        },
+        "airgap": {
+          "d": 6.16,
+          "h": "4f9da0b7e9"
+        },
+        "usb": {
+          "d": 5.91,
+          "h": "e3b01bdcc5"
+        },
+        "shortcut": {
+          "d": 6.83,
+          "h": "c72f83d75a"
+        },
+        "disguise": {
+          "d": 7.08,
+          "h": "406b06300e"
+        },
+        "spread": {
+          "d": 7.89,
+          "h": "6a36f9d5e5"
+        },
+        "world": {
+          "d": 7.26,
+          "h": "7fa03b184b"
+        },
+        "target": {
+          "d": 7.9,
+          "h": "60c5ac471a"
+        },
+        "plc": {
+          "d": 6.37,
+          "h": "eb80929dd0"
+        },
+        "overpressure": {
+          "d": 5.9,
+          "h": "2e59589b5e"
+        },
+        "speed": {
+          "d": 7.74,
+          "h": "fe49b7c483"
+        },
+        "damage": {
+          "d": 8.41,
+          "h": "babf2242d6"
+        },
+        "discovery": {
+          "d": 8,
+          "h": "821cabb2d8"
+        },
+        "attribution": {
+          "d": 7.09,
+          "h": "35edf826df"
+        },
+        "defense": {
+          "d": 7.66,
+          "h": "8166771e41"
+        }
+      }
+    },
+    "wannacry": {
+      "es": {
+        "context": {
+          "d": 7.16,
+          "h": "fe9c339a9e"
+        },
+        "leak": {
+          "d": 5.48,
+          "h": "3592df0346"
+        },
+        "patch": {
+          "d": 5.37,
+          "h": "b615f49c6b"
+        },
+        "outbreak": {
+          "d": 7.68,
+          "h": "9141965aef"
+        },
+        "eternalblue": {
+          "d": 5.26,
+          "h": "2d1c7fbc91"
+        },
+        "doublepulsar": {
+          "d": 5.74,
+          "h": "93cf7ca70d"
+        },
+        "encrypt": {
+          "d": 5.85,
+          "h": "1deea0f046"
+        },
+        "keys": {
+          "d": 5.8,
+          "h": "5e7384320a"
+        },
+        "spread": {
+          "d": 5.63,
+          "h": "339269475a"
+        },
+        "ransom": {
+          "d": 5.72,
+          "h": "730df7538e"
+        },
+        "impact": {
+          "d": 7.61,
+          "h": "0d5bc0495c"
+        },
+        "killswitch": {
+          "d": 6.53,
+          "h": "34dab231b8"
+        },
+        "response": {
+          "d": 5,
+          "h": "3e7daea1df"
+        },
+        "attribution": {
+          "d": 5.09,
+          "h": "a838a0a8aa"
+        },
+        "defense": {
+          "d": 6.21,
+          "h": "5d69096861"
+        }
+      },
+      "en": {
+        "context": {
+          "d": 8.46,
+          "h": "a9c60d9895"
+        },
+        "leak": {
+          "d": 6,
+          "h": "533dfa90db"
+        },
+        "patch": {
+          "d": 5.32,
+          "h": "9efcdfc4ac"
+        },
+        "outbreak": {
+          "d": 9.51,
+          "h": "95e29a43ec"
+        },
+        "eternalblue": {
+          "d": 6.11,
+          "h": "8a0a2df7ab"
+        },
+        "doublepulsar": {
+          "d": 6.34,
+          "h": "e9d111e36b"
+        },
+        "encrypt": {
+          "d": 6.73,
+          "h": "6c3e082dd1"
+        },
+        "keys": {
+          "d": 6.23,
+          "h": "29112a435b"
+        },
+        "spread": {
+          "d": 6.77,
+          "h": "8be7ee8a3c"
+        },
+        "ransom": {
+          "d": 6.07,
+          "h": "951802ca56"
+        },
+        "impact": {
+          "d": 7.34,
+          "h": "faa419633c"
+        },
+        "killswitch": {
+          "d": 6.47,
+          "h": "02d143acd6"
+        },
+        "response": {
+          "d": 5.06,
+          "h": "62f685e467"
+        },
+        "attribution": {
+          "d": 8.95,
+          "h": "0ab7fbd73f"
+        },
+        "defense": {
+          "d": 6.64,
+          "h": "5fb6c81357"
+        }
+      }
+    }
+  }
+}

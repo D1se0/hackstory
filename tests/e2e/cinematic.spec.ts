@@ -140,67 +140,58 @@ test('Mirai: el objetivo se satura cuando llega la orden de ataque', async ({ pa
   await expect(page.getByTestId('botnet-status')).toContainText('Saturado');
 });
 
-/** Voz de pega: guarda lo dicho y no termina hasta que la prueba lo ordena. */
-const FAKE_VOICE = () => {
-  const spoken: string[] = [];
-  let pending: (() => void) | null = null;
-  class Utterance {
-    voice: unknown = null;
-    lang = '';
-    rate = 1;
-    onend: (() => void) | null = null;
-    onerror: (() => void) | null = null;
-    onboundary: (() => void) | null = null;
-    constructor(public text: string) {}
-  }
+/** Audio de pega: apunta qué se reproduce y no termina hasta que la prueba lo ordena. */
+const FAKE_AUDIO = () => {
+  const played: string[] = [];
+  const instances: HTMLAudioElement[] = [];
+  const original = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+    if (!this.src.includes('/voces/')) return original.call(this);
+    played.push(new URL(this.src).pathname);
+    instances.push(this);
+    return Promise.resolve();
+  };
   Object.assign(window, {
-    SpeechSynthesisUtterance: Utterance,
-    __spoken: spoken,
-    __finishSpeech: () => pending?.(),
-  });
-  // `speechSynthesis` es un accesor de solo lectura: hay que redefinirlo.
-  Object.defineProperty(window, 'speechSynthesis', {
-    configurable: true,
-    value: {
-      getVoices: () => [{ name: 'Falsa', lang: 'es-ES', localService: true, default: true }],
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      speak: (u: Utterance) => {
-        spoken.push(u.text);
-        pending = () => u.onend?.();
-      },
-      cancel: () => {
-        pending = null;
-      },
-    },
+    __played: played,
+    __lastTime: () => instances.at(-1)?.currentTime,
   });
 };
 
-test('voz: narra el paso, el reloj la espera y pausar la corta', async ({ page }) => {
-  await page.addInitScript(FAKE_VOICE);
+type Spy = { __played: string[]; __lastTime: () => number };
+
+test('voz: suena el audio del paso, se recoloca al buscar y se puede silenciar', async ({
+  page,
+}) => {
+  await page.addInitScript(FAKE_AUDIO);
   await page.goto('./#/cinematica/wannacry');
   await button(page, 'Cinemática continua').click();
-  const spoken = () => page.evaluate(() => (window as never as { __spoken: string[] }).__spoken);
+  const played = () => page.evaluate(() => (window as never as Spy).__played);
 
-  await expect.poll(spoken).toHaveLength(1);
-  expect((await spoken())[0]).toContain('Hospitales, telecos, fábricas');
+  await expect.poll(played).toHaveLength(1);
+  expect((await played())[0]).toMatch(/\/voces\/wannacry\/es\/context\.mp3$/);
   await expect(button(page, 'Silenciar la voz narradora')).toHaveAttribute('aria-pressed', 'true');
 
-  // Cerca del final del paso 1 (11 s): la voz no ha terminado y el reloj se queda esperando.
-  await page.getByRole('slider').fill('10');
-  await expect.poll(spoken).toHaveLength(2);
-  await page.waitForTimeout(2600);
-  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'context');
-  await page.evaluate(() => (window as never as { __finishSpeech: () => void }).__finishSpeech());
-  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'leak');
+  // Al buscar, el audio se recoloca en el punto que toca (segundo 6 del paso, sin los 0,3 s iniciales).
+  await page.getByRole('slider').fill('6');
+  await expect.poll(played).toHaveLength(2);
+  const at = await page.evaluate(() => (window as never as Spy).__lastTime());
+  expect(at).toBeGreaterThan(5.4);
+  expect(at).toBeLessThan(6.4);
 
-  // Apagar la voz no detiene la película.
   await button(page, 'Silenciar la voz narradora').click();
   await expect(button(page, 'Activar la voz narradora')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('voz: sin voces locales el botón avisa y está desactivado', async ({ page }) => {
-  await page.goto('./#/cinematica/wannacry');
+test('voz: sigue el idioma y una cinemática sin audio avisa', async ({ page }) => {
+  await page.addInitScript(FAKE_AUDIO);
+  await page.goto('./#/cinematica/mirai');
   await button(page, 'Cinemática continua').click();
-  await expect(button(page, /No hay voz en español/)).toBeDisabled();
+  const played = () => page.evaluate(() => (window as never as Spy).__played);
+  await expect.poll(played).toHaveLength(1);
+  await page.getByRole('button', { name: /^EN —/ }).click();
+  await expect.poll(async () => (await played()).at(-1)).toMatch(/\/voces\/mirai\/en\//);
+
+  await page.goto('./#/cinematica/demo');
+  await button(page, /Cinemática continua|Continuous/).click();
+  await expect(button(page, /aún no tiene narración|no voice narration/)).toBeDisabled();
 });

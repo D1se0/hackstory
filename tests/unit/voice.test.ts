@@ -1,128 +1,77 @@
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import * as mirai from '../../src/content/attacks/mirai';
+import * as notpetya from '../../src/content/attacks/notpetya';
+import * as stuxnet from '../../src/content/attacks/stuxnet';
+import * as wannacry from '../../src/content/attacks/wannacry';
+import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
 import {
-  createNarrator,
-  fitRate,
-  MAX_RATE,
-  MIN_RATE,
-  pickVoice,
-  speechWindow,
+  audioTimeFor,
+  clipFor,
+  clipRate,
+  hasVoice,
+  MAX_FIT,
+  SPEECH_START,
+  voiceUrl,
 } from '../../src/engine/voice';
-import type { UtteranceLike } from '../../src/engine/voice';
 
-const voice = (name: string, lang: string, localService = true, isDefault = false) => ({
-  name,
-  lang,
-  localService,
-  default: isDefault,
-});
-
-describe('elección de voz', () => {
-  it('solo usa voces locales del idioma', () => {
-    const voices = [voice('Online', 'es-ES', false), voice('Local EN', 'en-US')];
-    expect(pickVoice(voices, 'es')).toBeNull();
-    expect(pickVoice(voices, 'en')?.name).toBe('Local EN');
+describe('velocidad del audio', () => {
+  it('es 1 si cabe en el paso y se acelera, con tope, si no', () => {
+    expect(clipRate(7, 12, 1)).toBe(1);
+    expect(clipRate(13, 12, 1)).toBeCloseTo(13 / 11.1, 2);
+    expect(clipRate(40, 12, 1)).toBe(MAX_FIT);
   });
 
-  it('prefiere la región del navegador y luego la predeterminada', () => {
-    const voices = [
-      voice('Mexico', 'es_MX'),
-      voice('España', 'es-ES'),
-      voice('Otra', 'es-AR', true, true),
-    ];
-    expect(pickVoice(voices, 'es', ['es-ES'])?.name).toBe('España');
-    expect(pickVoice(voices, 'es', ['fr-FR'])?.name).toBe('Otra');
-  });
-});
-
-describe('velocidad de la voz', () => {
-  it('se acelera si el texto no cabe y nunca sale de lo natural', () => {
-    const text = 'x'.repeat(140); // 10 s a velocidad 1
-    expect(fitRate(text, 20)).toBe(MIN_RATE);
-    expect(fitRate(text, 8)).toBeCloseTo(1.25, 2);
-    expect(fitRate(text, 2)).toBe(MAX_RATE);
+  it('sigue la velocidad del reproductor', () => {
+    expect(clipRate(7, 12, 2)).toBe(2);
+    expect(clipRate(7, 12, 0.5)).toBe(0.5);
   });
 
-  it('la ventana se acorta al subir la velocidad del reproductor', () => {
-    expect(speechWindow(12, 2)).toBeLessThan(speechWindow(12, 1));
-    expect(speechWindow(1, 1)).toBe(1);
+  it('coloca el audio donde toca tras buscar', () => {
+    expect(audioTimeFor(SPEECH_START, 1)).toBe(0);
+    expect(audioTimeFor(0, 1)).toBe(0);
+    expect(audioTimeFor(5.3, 1.25)).toBeCloseTo(6.25, 5);
+  });
+
+  it('forma la ruta del archivo', () => {
+    expect(voiceUrl('/hackstory/', 'mirai', 'es', 'things')).toBe(
+      '/hackstory/voces/mirai/es/things.mp3',
+    );
   });
 });
 
-class FakeUtterance implements Partial<UtteranceLike> {
-  voice: unknown = null;
-  lang = '';
-  rate = 1;
-  onend: UtteranceLike['onend'] = null;
-  onerror: UtteranceLike['onerror'] = null;
-  onboundary: UtteranceLike['onboundary'] = null;
-  constructor(public text: string) {}
-}
+const modules = [
+  ['mirai', mirai],
+  ['notpetya', notpetya],
+  ['stuxnet', stuxnet],
+  ['wannacry', wannacry],
+] as const;
 
-function setup() {
-  const spoken: FakeUtterance[] = [];
-  let cancels = 0;
-  const synth = {
-    speak: (u: FakeUtterance) => spoken.push(u),
-    cancel: () => cancels++,
-  };
-  const narrator = createNarrator(
-    synth as never,
-    (text) => new FakeUtterance(text) as unknown as UtteranceLike,
-  );
-  const job = {
-    step: 2,
-    text: 'Hola mundo, esto es una prueba',
-    voice: { lang: 'es-ES' },
-    rate: 1.1,
-  };
-  return { narrator, spoken, cancels: () => cancels, job };
-}
-
-describe('locutor', () => {
-  it('habla con la voz y velocidad pedidas y avisa al terminar', () => {
-    const { narrator, spoken, job } = setup();
-    narrator.speak(job);
-    expect(spoken[0]).toMatchObject({ text: job.text, lang: 'es-ES', rate: 1.1 });
-    expect(narrator.isSpeaking()).toBe(true);
-    expect(narrator.pending(2)).toBe(true);
-    spoken[0]!.onend!({} as never);
-    expect(narrator.isSpeaking()).toBe(false);
-    expect(narrator.finished(2)).toBe(true);
-    expect(narrator.pending(2)).toBe(false);
-  });
-
-  it('tras una pausa retoma desde la última palabra dicha', () => {
-    const { narrator, spoken, job } = setup();
-    narrator.speak(job);
-    spoken[0]!.onboundary!({ charIndex: 5 } as never);
-    narrator.stop();
-    expect(narrator.pending(2)).toBe(true);
-    narrator.speak(job);
-    expect(spoken[1]!.text).toBe(job.text.slice(5));
-  });
-
-  it('al buscar otro punto lo olvida todo y empieza desde el principio', () => {
-    const { narrator, spoken, job } = setup();
-    narrator.speak(job);
-    spoken[0]!.onboundary!({ charIndex: 5 } as never);
-    narrator.forget();
-    expect(narrator.pending(2)).toBe(false);
-    narrator.speak(job);
-    expect(spoken[1]!.text).toBe(job.text);
-  });
-
-  it('ignora el final de una voz que ya se cortó', () => {
-    const { narrator, spoken, job } = setup();
-    narrator.speak(job);
-    narrator.stop();
-    spoken[0]!.onend!({} as never);
-    expect(narrator.pending(2)).toBe(true);
+describe.each(modules)('voz de %s', (id, module) => {
+  it.each(['es', 'en'] as const)('tiene un audio al día para cada paso en %s', (language) => {
+    expect(hasVoice(id, language)).toBe(true);
+    const voice = manifest.voices[language];
+    for (const step of module.cinematic.steps) {
+      const text = (
+        module.resources[language] as never as {
+          steps: Record<string, { narration: string }>;
+        }
+      ).steps[step.id]!.narration;
+      const clip = clipFor(id, language, step.id);
+      const hash = createHash('sha1').update(`${voice}|${text}`).digest('hex').slice(0, 10);
+      // Si falla: el texto cambió; regenera con `node scripts/generar-voces.mjs`.
+      expect(clip?.h, `${id}/${language}/${step.id}`).toBe(hash);
+      expect(existsSync(`public/voces/${id}/${language}/${step.id}.mp3`)).toBe(true);
+      // El audio debe caber en el paso, aun acelerado como mucho al máximo.
+      expect(clip!.d / MAX_FIT, `${id}/${language}/${step.id}`).toBeLessThan(step.duration);
+    }
   });
 });
 
 describe('reloj con la voz', () => {
-  it('espera al final del paso mientras la voz siga hablando', () => {
+  it('espera al final del paso mientras el audio siga sonando', () => {
     const store = createPlayerStore([10, 10]);
     let busy = true;
     store.setHold(() => busy);

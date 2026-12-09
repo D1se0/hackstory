@@ -1,103 +1,110 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { PlayerStore } from '../../engine/playerStore';
-import { createNarrator, fitRate, pickVoice, SPEECH_START, speechWindow } from '../../engine/voice';
 import type { Cinematic } from '../../engine/types';
+import { audioTimeFor, clipFor, clipRate, SPEECH_START, voiceUrl } from '../../engine/voice';
 
-/** Retraso antes de hablar: al arrastrar el control de progreso no se atropellan voces. */
-const DEBOUNCE_MS = 250;
 /** Un salto mayor que esto entre dos cambios del reloj es una búsqueda, no avance normal. */
 const SEEK_JUMP = 0.6;
-
-const synth = () => (typeof window !== 'undefined' ? (window.speechSynthesis ?? null) : null);
-
-/** La voz local para el idioma, o `null` (sin voces, o solo en línea). */
-export function useSpeechVoice(language: string): SpeechSynthesisVoice | null {
-  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
-  useEffect(() => {
-    const speech = synth();
-    if (!speech) return;
-    const update = () =>
-      setVoice(
-        pickVoice(speech.getVoices(), language, navigator.languages ?? [navigator.language]),
-      );
-    update();
-    speech.addEventListener?.('voiceschanged', update);
-    return () => speech.removeEventListener?.('voiceschanged', update);
-  }, [language]);
-  return voice;
-}
+/** Desfase tolerado entre el audio y el reloj antes de recolocarlo. */
+const DRIFT = 0.5;
+/** Margen extra de espera al final del paso si el audio tarda en terminar. */
+const GRACE_MS = 5000;
 
 /**
- * Dice en voz alta la narración de cada paso. Si no termina antes del final del
- * paso, el reloj espera (`holding`); pausar y buscar cortan la voz.
+ * Reproduce el audio de cada paso sincronizado con el reloj. Pausar, buscar y
+ * cambiar la velocidad lo siguen; si el audio no termina antes del final del
+ * paso, el reloj espera (`holding`).
  */
 export function useNarrationVoice(
   store: PlayerStore,
   cinematic: Cinematic,
-  text: (key: string) => string,
-  voice: SpeechSynthesisVoice | null,
+  language: string,
+  enabled: boolean,
 ) {
   useEffect(() => {
-    const speech = synth();
-    if (!voice || !speech) return;
-    const narrator = createNarrator(speech, (value) => new SpeechSynthesisUtterance(value));
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    let startedAt = 0;
-    let budget = 0;
-    /** Paso cuya voz está a punto de empezar (en espera del retraso). */
-    let scheduled = -1;
+    if (!enabled || typeof Audio === 'undefined') return;
+    const base = import.meta.env.BASE_URL;
+    const audio = new Audio();
+    audio.preload = 'auto';
+    /** Paso que tiene cargado el audio, el que ya terminó y si está sonando. */
+    let loaded = -1;
+    let finished = -1;
+    let running = false;
+    /** Si el audio está sonando ahora (no en pausa): no se fía de `audio.paused`. */
+    let sounding = false;
+    let deadline = 0;
 
-    // También se espera si la voz aún no ha arrancado: una búsqueda cerca del final del paso
-    // no debe dejar pasar el paso sin narrarlo.
-    store.setHold(
-      (step) => scheduled === step || (narrator.pending(step) && Date.now() - startedAt < budget),
-    );
+    const pause = () => {
+      sounding = false;
+      audio.pause();
+    };
+    const play = () => {
+      sounding = true;
+      audio.play().catch(done);
+    };
+    const done = () => {
+      running = false;
+      sounding = false;
+      finished = loaded;
+    };
+    audio.addEventListener('ended', done);
+    audio.addEventListener('error', done);
 
-    const speak = () => {
-      timer = null;
-      scheduled = -1;
-      const { time, playing, speed } = store.getState();
-      const { index, local } = store.timeline.locate(time);
-      if (!playing || local < SPEECH_START || narrator.isSpeaking() || narrator.finished(index)) {
-        return;
-      }
-      const step = cinematic.steps[index]!;
-      const narration = text(`steps.${step.id}.narration`);
-      const rate = fitRate(narration, speechWindow(step.duration, speed)) * Math.min(speed, 1.5);
-      narrator.speak({ step: index, text: narration, voice, rate });
-      startedAt = Date.now();
-      // Si el navegador nunca avisa del final, no se deja el reloj parado para siempre.
-      budget = (narration.length / (14 * rate)) * 1000 * 1.5 + 4000;
+    store.setHold((step) => running && step === loaded && Date.now() < deadline);
+
+    const reset = () => {
+      pause();
+      running = false;
+      loaded = -1;
+      finished = -1;
     };
 
     const unsubscribe = store.subscribe((state, previous) => {
       const { index, local } = store.timeline.locate(state.time);
-      const jumped = state.time < previous.time || state.time - previous.time > SEEK_JUMP;
-      if (jumped) {
-        narrator.forget();
-        if (timer) clearTimeout(timer);
-        timer = null;
-        scheduled = -1;
-      }
+      if (state.time < previous.time || state.time - previous.time > SEEK_JUMP) reset();
       if (!state.playing || state.finished) {
-        narrator.stop();
-        if (timer) clearTimeout(timer);
-        timer = null;
-        scheduled = -1;
+        pause();
         return;
       }
-      const needed = local >= SPEECH_START && !narrator.isSpeaking() && !narrator.finished(index);
-      if (needed && !timer) {
-        scheduled = index;
-        timer = setTimeout(speak, DEBOUNCE_MS);
+      const step = cinematic.steps[index]!;
+      const clip = clipFor(cinematic.id, language, step.id);
+      if (!clip || local < SPEECH_START || finished === index) return;
+
+      const rate = clipRate(clip.d, step.duration, state.speed);
+      const arm = () => {
+        deadline = Date.now() + ((clip.d - audio.currentTime) / rate) * 1000 + GRACE_MS;
+      };
+      if (loaded !== index) {
+        audio.src = voiceUrl(base, cinematic.id, language, step.id);
+        audio.playbackRate = rate;
+        audio.currentTime = audioTimeFor(local, rate);
+        loaded = index;
+        finished = -1;
+        running = true;
+        arm();
+        play();
+        // El siguiente paso, al caché, para que no haya hueco.
+        const next = cinematic.steps[index + 1];
+        if (next) void fetch(voiceUrl(base, cinematic.id, language, next.id)).catch(() => {});
+      } else if (running) {
+        if (audio.playbackRate !== rate) audio.playbackRate = rate;
+        if (!sounding) {
+          arm();
+          play();
+        } else if (!state.holding) {
+          const expected = audioTimeFor(local, rate);
+          if (Math.abs(audio.currentTime - expected) > DRIFT) audio.currentTime = expected;
+        }
       }
     });
 
     return () => {
       unsubscribe();
-      if (timer) clearTimeout(timer);
-      narrator.forget();
+      audio.removeEventListener('ended', done);
+      audio.removeEventListener('error', done);
+      pause();
+      audio.removeAttribute('src');
       store.setHold(null);
     };
-  }, [store, cinematic, text, voice]);
+  }, [store, cinematic, language, enabled]);
 }

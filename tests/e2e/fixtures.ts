@@ -15,6 +15,8 @@ export const test = base.extend<{ problems: string[]; skipIntro: boolean }>({
     async ({ page }, use) => {
       const problems: string[] = [];
       page.on('console', (message) => {
+        // Firefox sin tarjeta de sonido (Actions) avisa al reproducir la voz: es del equipo, no de la web.
+        if (/Media resource .* could not be decoded/.test(message.text())) return;
         if (['error', 'warning'].includes(message.type())) problems.push(message.text());
       });
       page.on('pageerror', (error) => problems.push(error.message));

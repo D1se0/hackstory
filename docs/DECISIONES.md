@@ -136,3 +136,14 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Huella de cada texto en `voices.json` y un test que la compara                                       | Evita publicar un audio que ya no dice lo que pone en el subtítulo.                          |
 | El audio sigue el reloj; si no cabe se acelera hasta 1,25× y, si aun así no termina, el reloj espera | Que nunca se corte una frase ni se solape con el paso siguiente.                             |
 | Activada por defecto, con botón y tecla V                                                            | Es lo que se pidió; la preferencia se guarda.                                                |
+
+## Fase 8 — BlueKeep
+
+| Decisión                                                                                | Motivo                                                                                   |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Contar el gusano que no llegó, con los escenarios de contagio marcados como hipotéticos | Es lo que ocurrió: el valor está en la ventana de 172 días y en cómo se aprovechó.       |
+| Solo escenas existentes                                                                 | La red, la consola, la cronología y la defensa bastaban.                                 |
+| Aviso de la NSA y medidas (NLA) tomados de la prensa                                    | El PDF de la NSA y la página de CISA devuelven 403/404 a lectores automáticos.           |
+| Cifra de ~950.000 equipos como estimación de Errata Security                            | La propia fuente da 923.671 y 932.671 según el recuento; se advierte de señuelos.        |
+| Sin explicar cómo se explota el fallo                                                   | Contenido educativo, sin detalles reproducibles.                                         |
+| Por qué no hubo gusano: «no establecido en las fuentes»                                 | Las fuentes describen operadores humanos y un módulo inestable, no una causa demostrada. |

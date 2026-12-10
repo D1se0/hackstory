@@ -71,6 +71,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 6 — NotPetya
 - [x] Rediseño «atlas documental» (aprobado por el usuario)
 - [x] Fase 7 — Mirai
+- [x] Fase 8 — BlueKeep
 
 ## Publicación
 
@@ -98,9 +99,14 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/mirai/`: 14 pasos (3:01). Usa la escena `botnet` (`components/scenes/BotnetScene.tsx`: dispositivos alrededor de un objetivo; `progress` con clave `infect` los suma, el estado del objetivo `target` activa el ataque).
 - Rigor: cifras de Krebs/OVH vienen de CISA (620 Gbps; al menos 1,1 Tbps); las del estudio de USENIX 2017 (pico de 600.000, 107.500 direcciones contra Dyn). La autoría del ataque a Dyn **no consta**: las condenas son por la botnet. No listar contraseñas, dominios de control ni órdenes.
 
+## Contenido de BlueKeep
+
+- `content/attacks/bluekeep/`: 14 pasos (3:00), solo escenas existentes. Es la historia del gusano que **no** llegó: los escenarios de contagio masivo se marcan como hipotéticos.
+- Rigor: 950.000 expuestos (Errata Security, estimación), 172 días entre el parche (14-V-2019) y los primeros ataques masivos (2-XI-2019), mineros de criptomonedas sin autopropagación (Microsoft, BleepingComputer). La NSA y la página de CISA no se pudieron leer: su aviso (4-VI-2019) y las medidas (NLA) salen de la prensa. No explicar cómo se explota el fallo.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: BlueKeep, SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.

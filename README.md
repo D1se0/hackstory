@@ -15,7 +15,7 @@ paso a paso, como un documental animado sobre un globo en blanco y negro.
 - Globo interactivo con los casos en orden cronológico (1988 → hoy), filtros y fichas.
 - Diseño de atlas editorial: serifa, cristal esmerilado y un color propio para cada caso.
 - Motor de cinemáticas: pausa, búsqueda, velocidad, modo narrado, información por paso y pantalla final.
-- Cuatro cinemáticas con sus fuentes: [Mirai](https://d1se0.github.io/hackstory/#/cinematica/mirai), [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry), [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet) y [NotPetya](https://d1se0.github.io/hackstory/#/cinematica/notpetya). Los demás casos aparecen como «Próximamente».
+- Cinco cinemáticas con sus fuentes: [BlueKeep](https://d1se0.github.io/hackstory/#/cinematica/bluekeep), [Mirai](https://d1se0.github.io/hackstory/#/cinematica/mirai), [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry), [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet) y [NotPetya](https://d1se0.github.io/hackstory/#/cinematica/notpetya). Los demás casos aparecen como «Próximamente».
 - Español e inglés, uso con teclado, movimiento reducido, sonido opcional (apagado por defecto) y voz narradora con voces neuronales ya generadas (no hay que instalar nada; ver `docs/VOCES.md`).
 - Sin cookies, sin analítica y sin peticiones a terceros.
 

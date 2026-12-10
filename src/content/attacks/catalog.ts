@@ -60,6 +60,7 @@ const entries = [
     year: 2019,
     category: 'vulnerability',
     location: [-122.12, 47.67],
+    load: () => import('./bluekeep'),
   },
   {
     id: 'solarwinds',

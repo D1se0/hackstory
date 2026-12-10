@@ -70,6 +70,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/stuxnet',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
+    './#/cinematica/bluekeep',
     './#/acerca',
     './#/diseno',
   ]) {

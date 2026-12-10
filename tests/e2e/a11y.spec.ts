@@ -125,3 +125,13 @@ test('botnet y red de nombres (Mirai)', async ({ page }) => {
     await audit(page, `paso ${step}`);
   }
 });
+
+test('red con contador y cronología (BlueKeep)', async ({ page }) => {
+  await page.goto('./#/cinematica/bluekeep');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [3, 5, 12]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});

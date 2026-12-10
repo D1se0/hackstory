@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import * as bluekeep from '../../src/content/attacks/bluekeep';
 import * as mirai from '../../src/content/attacks/mirai';
 import * as notpetya from '../../src/content/attacks/notpetya';
 import * as stuxnet from '../../src/content/attacks/stuxnet';
@@ -43,6 +44,7 @@ describe('velocidad del audio', () => {
 });
 
 const modules = [
+  ['bluekeep', bluekeep],
   ['mirai', mirai],
   ['notpetya', notpetya],
   ['stuxnet', stuxnet],

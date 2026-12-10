@@ -1,6 +1,6 @@
 import { expect, mapReady, marker, test } from './fixtures';
 
-const FASE = 'fase7';
+const FASE = 'fase8';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },

@@ -6,6 +6,7 @@ import type { CinematicModule } from '../engine/types';
  */
 export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>> = {
   notpetya: () => import('./attacks/notpetya'),
+  bluekeep: () => import('./attacks/bluekeep'),
   mirai: () => import('./attacks/mirai'),
   stuxnet: () => import('./attacks/stuxnet'),
   wannacry: () => import('./attacks/wannacry'),

@@ -8,6 +8,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   notpetya: () => import('./attacks/notpetya'),
   colonial: () => import('./attacks/colonial'),
   log4shell: () => import('./attacks/log4shell'),
+  iloveyou: () => import('./attacks/iloveyou'),
   morris: () => import('./attacks/morris'),
   heartbleed: () => import('./attacks/heartbleed'),
   solarwinds: () => import('./attacks/solarwinds'),

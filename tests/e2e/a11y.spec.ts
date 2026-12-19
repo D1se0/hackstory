@@ -185,3 +185,13 @@ test('red, consola y cronología (Log4Shell)', async ({ page }) => {
     await audit(page, `paso ${step}`);
   }
 });
+
+test('correo, consola y cronología (ILOVEYOU)', async ({ page }) => {
+  await page.goto('./#/cinematica/iloveyou');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [6, 7, 12]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});

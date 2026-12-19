@@ -77,6 +77,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 11 — Gusano Morris
 - [x] Fase 12 — Colonial Pipeline
 - [x] Fase 13 — Log4Shell
+- [x] Fase 14 — ILOVEYOU
 
 ## Publicación
 
@@ -134,9 +135,14 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/log4shell/`: 14 pasos (3:02), solo escenas existentes.
 - Rigor: leídos CISA (ED 22-02, AA21-356A), el blog de Apache (14-XII-2021) y el resumen del CSRB (11-VII-2022: «endémica», década o más, 19 recomendaciones, casi 80 organizaciones). Aviso de Alibaba Cloud a Apache el 24-XI-2021 y publicación hacia el 9-XII (CISA dice 10) vienen de prensa (InfoWorld); la versión 2.17.0 para el tercer CVE es de fuentes secundarias; que el CSRB no vio ataques significativos a infraestructuras críticas es de prensa (informe completo no leído). No hay recuento fiable de víctimas. No explicar el mecanismo ni mostrar cadenas aprovechables.
 
+## Contenido de ILOVEYOU
+
+- `content/attacks/iloveyou/`: 14 pasos (3:02), solo escenas existentes.
+- Rigor: leídos CERT/CC (CA-2000-04, copia en Attrition), dos testimonios del GAO (10 y 18-V-2000), CBS/AP y Computerworld. Cifras de CERT/CC (>300.000 sistemas, 14:00) y GAO (>420.000 equipos, 18:00) miden cosas distintas; daños de 100 M a >10.000 M$ sin base fiable (GAO); las «14 agencias» son «según informes». El sospechoso **no se nombra** (nunca condenado; cargos retirados el 21-VIII-2000). No mostrar código del gusano.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: ver `docs/PROXIMAS.md` (16 casos ya presentes como «Próximamente»).
+- Candidatos: ver `docs/PROXIMAS.md` (15 casos ya presentes como «Próximamente»).
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.

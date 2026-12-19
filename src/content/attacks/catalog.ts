@@ -100,6 +100,7 @@ const entries = [
     year: 2000,
     category: 'worm',
     location: [120.98, 14.6],
+    load: () => import('./iloveyou'),
   },
   {
     id: 'slammer',

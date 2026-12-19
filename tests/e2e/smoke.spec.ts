@@ -76,6 +76,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/morris',
     './#/cinematica/colonial',
     './#/cinematica/log4shell',
+    './#/cinematica/iloveyou',
     './#/acerca',
     './#/diseno',
   ]) {

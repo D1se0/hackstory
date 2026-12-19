@@ -1,8 +1,8 @@
-import { steps } from '../../src/content/attacks/log4shell/cinematic';
+import { steps } from '../../src/content/attacks/iloveyou/cinematic';
 import { expect, test } from './fixtures';
 
-const FASE = 'fase13';
-const ATTACK = 'log4shell';
+const FASE = 'fase14';
+const ATTACK = 'iloveyou';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },
@@ -11,7 +11,7 @@ const viewports = {
 };
 
 /** Un instante avanzado de cada paso; algunos piden otro para enseñar lo esencial. */
-const AT: Record<string, number> = { library: 0.9, review: 0.9 };
+const AT: Record<string, number> = { mail: 0.9, hours: 0.9 };
 let start = 0;
 const moments = steps.map((step, index) => {
   const time = start + step.duration * (AT[step.id] ?? 0.86);

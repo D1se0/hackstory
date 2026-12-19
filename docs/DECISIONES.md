@@ -171,3 +171,14 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Financiación tras el fallo sin cifra de dólares                       | Las cifras varían según el medio; no se pudo leer la nota de la Linux Foundation (404).      |
 | CRA y NVD no leídos directamente                                      | La página de la agencia daba 404 y NVD no cargaba contenido.                                 |
 | Caso «Próximamente» de las pruebas: ahora Log4Shell                   | Heartbleed ya tiene cinemática.                                                              |
+
+## Fase 11 — Gusano Morris
+
+| Decisión                                                                                                  | Motivo                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Informe de la GAO (1989) como fuente principal                                                            | Se pudo leer (PDF escaneado): cifras de equipos, plazos, ausencia de daño permanente y conclusiones.                              |
+| Sentencia, lanzamiento desde el MIT, error de replicación y costes por instalación tomados de Kehoe (MIT) | El análisis de Spafford, la sentencia judicial (Justia, 403) y el FBI (403) no se pudieron leer; se marca como fuente secundaria. |
+| Sin afirmar «primera condena por la ley de fraude informático»                                            | Solo constaba en fuentes secundarias de búsqueda, no en las leídas.                                                               |
+| Fallos descritos a alto nivel (dos fallos de programas del sistema, contraseñas débiles)                  | Contenido educativo, sin detalles reproducibles.                                                                                  |
+| CERT/CC «activo desde 1988»                                                                               | La página del SEI lo sitúa con director desde 1988; no se afirma una fecha de creación.                                           |
+| Recomendación de la GAO «cerrada sin aplicar»                                                             | Es el estado que figura en la ficha de la GAO.                                                                                    |

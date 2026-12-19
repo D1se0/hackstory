@@ -74,6 +74,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 8 — BlueKeep
 - [x] Fase 9 — SolarWinds
 - [x] Fase 10 — Heartbleed
+- [x] Fase 11 — Gusano Morris
 
 ## Publicación
 
@@ -116,9 +117,14 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/heartbleed/`: 14 pasos (3:04), solo escenas existentes (la de memoria está pensada para desbordamientos y no encaja con una lectura de más).
 - Rigor: aviso de OpenSSL de 7-IV-2014 (1.0.1–1.0.1f y 1.0.2-beta; corregido en 1.0.1g); 64 KB por consulta; 17 % / ~500.000 certificados (Netcraft); ~900 números de la seguridad social en Canadá (prensa; el detenido es un acusado, sin desenlace en las fuentes); Community Health Systems (4,5 M de pacientes): el vector Heartbleed lo cuenta un investigador con fuentes anónimas y **no** lo confirmó la empresa. No explicar cómo se explota el fallo ni mostrar código.
 
+## Contenido del Gusano Morris
+
+- `content/attacks/morris/`: 14 pasos (3:03), solo escenas existentes. Fuente primaria: informe de la GAO (junio de 1989): ~60.000 ordenadores, hasta 6.000 infectados, erradicado en dos días, sin daño permanente.
+- Rigor: la sentencia (3 años de libertad vigilada, 400 horas, 10.050 $), el lanzamiento desde el MIT, el error de replicación, las doce horas de Berkeley y los costes por instalación (200–53.000 $) vienen del texto de Kehoe alojado por el MIT (**fuente secundaria**; el análisis de Spafford, la sentencia judicial y el FBI no se pudieron leer). El CERT/CC figura activo desde 1988 (SEI). No explicar cómo se explotaron los fallos ni mostrar código.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.

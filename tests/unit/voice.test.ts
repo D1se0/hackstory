@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as colonial from '../../src/content/attacks/colonial';
+import * as log4shell from '../../src/content/attacks/log4shell';
 import * as morris from '../../src/content/attacks/morris';
 import * as heartbleed from '../../src/content/attacks/heartbleed';
 import * as solarwinds from '../../src/content/attacks/solarwinds';
@@ -48,6 +49,7 @@ describe('velocidad del audio', () => {
 });
 
 const modules = [
+  ['log4shell', log4shell],
   ['colonial', colonial],
   ['morris', morris],
   ['heartbleed', heartbleed],

@@ -92,6 +92,7 @@ const entries = [
     year: 2021,
     category: 'vulnerability',
     location: [120.15, 30.27],
+    load: () => import('./log4shell'),
   },
   {
     id: 'iloveyou',

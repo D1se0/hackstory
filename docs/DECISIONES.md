@@ -203,3 +203,15 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Capital One en lugar de Equifax                                           | El marcador de Equifax (Atlanta) quedaba pegado al de Colonial (Alpharetta).                      |
 | Resúmenes de conocimiento general                                         | Hay que verificar cada dato al convertirlos en fase.                                              |
 | Separador de millar siempre (también cifras de cuatro dígitos en español) | «6000» junto a «60.000» se veía inconsistente.                                                    |
+
+## Fase 13 — Log4Shell
+
+| Decisión                                                                       | Motivo                                                                                       |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| 14 pasos (3:02), sin mostrar el mecanismo ni cadenas                           | Es contenido educativo: se explica el efecto («un diario que obedecía»), no cómo provocarlo. |
+| Fuentes leídas: CISA (ED 22-02, AA21-356A), blog de Apache, resumen del CSRB   | El PDF del CSRB llegaba comprimido; se extrajo el texto en local.                            |
+| Aviso de Alibaba (24-XI) y publicación (9-XII) según prensa                    | El aviso original no se pudo leer; CISA da el 10-XII, se señala la discrepancia.             |
+| Tercera corrección (2.17.0) de fuentes secundarias                             | La página de seguridad de Apache solo estaba en réplicas.                                    |
+| «Sin ataques significativos a infraestructuras críticas» atribuido a la prensa | El informe completo del CSRB no se leyó; se menciona la crítica a esa conclusión.            |
+| Sin cifras de víctimas ni de dispositivos                                      | No hay recuento fiable; se dice expresamente.                                                |
+| Kaseya pasa a ser el caso «Próximamente» de las pruebas                        | Log4Shell ya está publicado.                                                                 |

@@ -76,6 +76,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 10 — Heartbleed
 - [x] Fase 11 — Gusano Morris
 - [x] Fase 12 — Colonial Pipeline
+- [x] Fase 13 — Log4Shell
 
 ## Publicación
 
@@ -128,12 +129,17 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/colonial/`: 13 pasos (2:48), solo escenas existentes (usa la nota de rescate sin cuenta atrás).
 - Rigor: CISA (AA21-131A) para TI frente a TO y la desconexión preventiva; la cuenta de VPN antigua sin MFA es lo que dijo el director ejecutivo ante el Senado (8-VI-2021), recogido por la prensa (el texto del testimonio no se pudo leer); ~75 bitcoin (~4,4 M$) pagados; el DOJ recuperó 63,7 BTC (~2,3 M$) el 7-VI-2021; directiva de la TSA del 27-V-2021 según S&P Global. Las cifras de 5.500 millas y ~45 % son de prensa. El comunicado del FBI, Colonial y el DOJ (cuerpo) no se pudieron leer. No afirmar autoría más allá de «DarkSide» (nombre del ransomware en CISA).
 
+## Contenido de Log4Shell
+
+- `content/attacks/log4shell/`: 14 pasos (3:02), solo escenas existentes.
+- Rigor: leídos CISA (ED 22-02, AA21-356A), el blog de Apache (14-XII-2021) y el resumen del CSRB (11-VII-2022: «endémica», década o más, 19 recomendaciones, casi 80 organizaciones). Aviso de Alibaba Cloud a Apache el 24-XI-2021 y publicación hacia el 9-XII (CISA dice 10) vienen de prensa (InfoWorld); la versión 2.17.0 para el tercer CVE es de fuentes secundarias; que el CSRB no vio ataques significativos a infraestructuras críticas es de prensa (informe completo no leído). No hay recuento fiable de víctimas. No explicar el mecanismo ni mostrar cadenas aprovechables.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: ver `docs/PROXIMAS.md` (Log4Shell y 16 casos más ya presentes como «Próximamente»).
+- Candidatos: ver `docs/PROXIMAS.md` (16 casos ya presentes como «Próximamente»).
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
 - Las categorías son `worm`, `ransomware`, `sabotage`, `botnet`, `espionage`, `vulnerability`, `breach` y `fraud`.
-- Las pruebas usan Log4Shell como caso "Próximamente"; cambiarlo cuando se publique.
+- Las pruebas usan Kaseya como caso "Próximamente"; cambiarlo cuando se publique.
 - Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

@@ -48,7 +48,7 @@ test('mapa, ficha, lista y aviso', async ({ page }) => {
   await page.goto('./#/ataque/wannacry');
   await page.getByRole('complementary').locator('dd').first().waitFor();
   await audit(page, 'ficha');
-  await page.goto('./#/ataque/log4shell');
+  await page.goto('./#/ataque/kaseya');
   await audit(page, 'ficha bloqueada');
   await page.goto('./');
   await button(page, 'Lista de ataques').click();
@@ -171,6 +171,16 @@ test('red con contador y cronología (Colonial Pipeline)', async ({ page }) => {
   await button(page, 'Cinemática continua').click();
   await button(page, 'Pausar').click();
   for (const step of [5, 9, 10]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});
+
+test('red, consola y cronología (Log4Shell)', async ({ page }) => {
+  await page.goto('./#/cinematica/log4shell');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [5, 8, 11]) {
     await button(page, new RegExp(`Ir al paso ${step}:`)).click();
     await audit(page, `paso ${step}`);
   }

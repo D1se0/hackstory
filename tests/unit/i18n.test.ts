@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
+import * as colonial from '../../src/content/attacks/colonial';
 import * as morris from '../../src/content/attacks/morris';
 import * as heartbleed from '../../src/content/attacks/heartbleed';
 import * as solarwinds from '../../src/content/attacks/solarwinds';
@@ -47,6 +48,8 @@ const SAME_IN_BOTH = new Set([
   // Nombres propios de los ataques.
   ...ATTACKS.filter((a) => a.id !== 'morris').map((a) => `attacks.${a.id}.name`),
   'attacks.log4shell.place',
+  'attacks.pegasus.place',
+  'attacks.spectre.place',
 ]);
 
 /** Claves de texto que el motor pedirá al reproducir una cinemática. */
@@ -103,6 +106,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 }
 
 const contentModules = [
+  ['colonial', colonial, colonial.cinematic],
   ['morris', morris, morris.cinematic],
   ['heartbleed', heartbleed, heartbleed.cinematic],
   ['solarwinds', solarwinds, solarwinds.cinematic],

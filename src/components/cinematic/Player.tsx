@@ -180,7 +180,7 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
     ? 1
     : typingProgress(local, { start: 0.3, duration: Math.min(5, step.duration * 0.55) });
   const accent = findAttack(cinematic.id)?.accent ?? '#b9a3ff';
-  const number = new Intl.NumberFormat(i18n.language);
+  const number = new Intl.NumberFormat(i18n.language, { useGrouping: 'always' });
 
   return (
     <div

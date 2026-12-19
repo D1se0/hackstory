@@ -30,6 +30,11 @@ void i18n.use(initReactI18next).init({
   initAsync: false,
 });
 
+/** Separador de millar también en cifras de cuatro dígitos (en español, «5.500»). */
+i18n.services.formatter?.add('number', (value, lng, options) =>
+  new Intl.NumberFormat(lng, { ...options, useGrouping: 'always' }).format(Number(value)),
+);
+
 /**
  * Cambia el idioma en caliente. No remonta ningún componente (el estado se conserva);
  * la suavidad la aporta la View Transitions API cuando el navegador la soporta.

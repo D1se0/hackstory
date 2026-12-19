@@ -72,6 +72,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Rediseño «atlas documental» (aprobado por el usuario)
 - [x] Fase 7 — Mirai
 - [x] Fase 8 — BlueKeep
+- [x] Fase 9 — SolarWinds
 
 ## Publicación
 
@@ -104,9 +105,14 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/bluekeep/`: 14 pasos (3:00), solo escenas existentes. Es la historia del gusano que **no** llegó: los escenarios de contagio masivo se marcan como hipotéticos.
 - Rigor: 950.000 expuestos (Errata Security, estimación), 172 días entre el parche (14-V-2019) y los primeros ataques masivos (2-XI-2019), mineros de criptomonedas sin autopropagación (Microsoft, BleepingComputer). La NSA y la página de CISA no se pudieron leer: su aviso (4-VI-2019) y las medidas (NLA) salen de la prensa. No explicar cómo se explota el fallo.
 
+## Contenido de SolarWinds
+
+- `content/attacks/solarwinds/`: 14 pasos (3:02), solo escenas existentes. Ataque a la cadena de suministro (SUNBURST).
+- Rigor: 18.000 es el máximo de descargas, no de víctimas; SolarWinds estima menos de 100 clientes comprometidos. Primera entrada desconocida (≥9 meses antes de la prueba de octubre de 2019); versiones modificadas de marzo a junio de 2020; retardo de 12-14 días (CISA). Las cifras de 9 agencias y ~100 empresas (Casa Blanca, 17-II-2021) salen de la prensa. Autoría: atribuida al SVR por EE. UU. (CISA, 15-IV-2021), Rusia lo niega, sin juicio. No mostrar código ni detalles reproducibles.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: SolarWinds, Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: Heartbleed, Morris, Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.

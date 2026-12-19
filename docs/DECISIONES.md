@@ -147,3 +147,15 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Cifra de ~950.000 equipos como estimación de Errata Security                            | La propia fuente da 923.671 y 932.671 según el recuento; se advierte de señuelos.        |
 | Sin explicar cómo se explota el fallo                                                   | Contenido educativo, sin detalles reproducibles.                                         |
 | Por qué no hubo gusano: «no establecido en las fuentes»                                 | Las fuentes describen operadores humanos y un módulo inestable, no una causa demostrada. |
+
+## Fase 9 — SolarWinds
+
+| Decisión                                                                  | Motivo                                                                                                                                         |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Solo escenas existentes                                                   | Red, consola, cronología y defensa bastaban.                                                                                                   |
+| 18.000 como «descargas posibles», <100 como comprometidos                 | SolarWinds corrige el uso de 18.000 como cifra de víctimas.                                                                                    |
+| Cifra de 9 agencias y ~100 empresas tomada de la prensa                   | El briefing de la Casa Blanca (17-II-2021) y su ficha de abril de 2021 no se pudieron leer; la cifra la repiten AP, TechTarget y Dark Reading. |
+| Mandiant y el 8-K de SolarWinds no se pudieron leer                       | Redirección a una página genérica y visor XBRL; se usan SolarWinds (mayo de 2021), CISA, CrowdStrike y FireEye (8-K).                          |
+| Detalle de SUNSPOT (cambio solo durante la compilación) según CrowdStrike | La parte final del artículo estaba truncada; se describe a alto nivel y se atribuye.                                                           |
+| Negativa de Rusia sin fuente primaria                                     | Solo constaba una noticia (The Moscow Times) con fechas dudosas; se dice que Rusia lo niega sin más detalle.                                   |
+| Sin explicar cómo se implantó el código ni mostrar nombres de archivos    | Contenido educativo, nada reproducible.                                                                                                        |

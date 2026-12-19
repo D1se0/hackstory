@@ -135,3 +135,13 @@ test('red con contador y cronología (BlueKeep)', async ({ page }) => {
     await audit(page, `paso ${step}`);
   }
 });
+
+test('red con contador y cronología (SolarWinds)', async ({ page }) => {
+  await page.goto('./#/cinematica/solarwinds');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [5, 8, 10]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});

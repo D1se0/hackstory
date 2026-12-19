@@ -71,6 +71,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',
+    './#/cinematica/solarwinds',
     './#/acerca',
     './#/diseno',
   ]) {

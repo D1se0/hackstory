@@ -68,6 +68,7 @@ const entries = [
     year: 2020,
     category: 'espionage',
     location: [-97.74, 30.27],
+    load: () => import('./solarwinds'),
   },
   {
     id: 'colonial',

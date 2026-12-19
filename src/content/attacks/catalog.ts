@@ -14,7 +14,14 @@ interface Entry {
 
 /** Datos mínimos para pintar el mapa. Textos: `attacks.<id>.*` en los locales. */
 const entries = [
-  { id: 'morris', accent: '#d8ae7e', year: 1988, category: 'worm', location: [-71.09, 42.36] },
+  {
+    id: 'morris',
+    accent: '#d8ae7e',
+    year: 1988,
+    category: 'worm',
+    location: [-71.09, 42.36],
+    load: () => import('./morris'),
+  },
   {
     id: 'stuxnet',
     accent: '#e9c53b',

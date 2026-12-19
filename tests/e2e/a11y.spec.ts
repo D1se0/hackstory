@@ -155,3 +155,13 @@ test('red con contador y cronología (Heartbleed)', async ({ page }) => {
     await audit(page, `paso ${step}`);
   }
 });
+
+test('red con contador y cronología (Gusano Morris)', async ({ page }) => {
+  await page.goto('./#/cinematica/morris');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [5, 7, 11]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});

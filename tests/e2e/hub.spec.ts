@@ -105,11 +105,11 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await mapReady(page);
 
   await page.getByRole('group', { name: 'Filtrar por categoría' }).getByText('Botnet').click();
-  await expect(page.locator('[data-marker]')).toHaveCount(1);
+  await expect(page.locator('[data-marker]')).toHaveCount(2);
   await page.getByRole('button', { name: 'Todos' }).click();
 
   await page.getByRole('slider', { name: 'Año inicial' }).fill('2019');
-  await expect(page.locator('[data-marker]')).toHaveCount(4);
+  await expect(page.locator('[data-marker]')).toHaveCount(7);
   await page.getByRole('slider', { name: 'Año inicial' }).fill('1988');
 
   await page.getByRole('button', { name: /^Mirai 2016/ }).click();

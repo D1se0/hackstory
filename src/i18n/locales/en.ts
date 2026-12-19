@@ -31,6 +31,8 @@ export const en: Translation = {
     botnet: 'Botnet',
     espionage: 'Espionage',
     vulnerability: 'Vulnerability',
+    breach: 'Data breach',
+    fraud: 'Fraud',
   },
   intro: {
     label: 'Introduction',
@@ -209,6 +211,101 @@ export const en: Translation = {
       name: 'Log4Shell',
       place: 'Hangzhou, China',
       summary: 'A flaw in a logging library embedded in countless Java applications.',
+    },
+    iloveyou: {
+      name: 'ILOVEYOU',
+      place: 'Manila, Philippines',
+      summary:
+        'An email titled “ILOVEYOU” infected millions of computers within hours and forced mail systems around the world offline.',
+    },
+    slammer: {
+      name: 'SQL Slammer',
+      place: 'Seoul, South Korea',
+      summary:
+        'A tiny worm spread across the internet in minutes and knocked banks, ATMs and much of South Korea offline.',
+    },
+    estonia: {
+      name: 'Estonia cyberattacks',
+      place: 'Tallinn, Estonia',
+      summary:
+        'After a political dispute, Estonian government, bank and media sites were overwhelmed for weeks by denial-of-service attacks.',
+    },
+    aurora: {
+      name: 'Operation Aurora',
+      place: 'Mountain View, USA',
+      summary:
+        'Google and other companies suffered targeted intrusions aimed at intellectual property and activists’ accounts.',
+    },
+    shamoon: {
+      name: 'Shamoon',
+      place: 'Dhahran, Saudi Arabia',
+      summary:
+        'A program wiped the data on tens of thousands of computers at Saudi oil company Aramco.',
+    },
+    target: {
+      name: 'Target',
+      place: 'Minneapolis, USA',
+      summary:
+        'Attackers got into a major retail chain with a supplier’s credentials and took data on millions of cards.',
+    },
+    sony: {
+      name: 'Sony Pictures',
+      place: 'Culver City, USA',
+      summary:
+        'A destructive attack and massive leaks crippled Sony Pictures; the US attributed it to North Korea.',
+    },
+    mtgox: {
+      name: 'Mt. Gox',
+      place: 'Tokyo, Japan',
+      summary:
+        'The world’s largest bitcoin exchange collapsed after losing hundreds of thousands of bitcoin.',
+    },
+    ukrainegrid: {
+      name: 'Ukraine power grid',
+      place: 'Ivano-Frankivsk, Ukraine',
+      summary:
+        'One of the first blackouts caused by a cyberattack left hundreds of thousands of customers in Ukraine without power.',
+    },
+    bangladeshbank: {
+      name: 'Bangladesh Bank',
+      place: 'Dhaka, Bangladesh',
+      summary:
+        'Attackers used the SWIFT network to order fraudulent transfers from the central bank and got away with about 81 million dollars.',
+    },
+    pegasus: {
+      name: 'Pegasus',
+      place: 'Herzliya, Israel',
+      summary:
+        'A commercial spyware program was installed on journalists’ and activists’ phones, sometimes without the victim clicking anything.',
+    },
+    triton: {
+      name: 'Triton',
+      place: 'Saudi Arabia',
+      summary:
+        'Attackers reached the safety systems of a petrochemical plant, which are designed to prevent explosions.',
+    },
+    capitalone: {
+      name: 'Capital One',
+      place: 'McLean, USA',
+      summary:
+        'A cloud misconfiguration let a former employee of a cloud provider take data on over a hundred million people.',
+    },
+    spectre: {
+      name: 'Spectre and Meltdown',
+      place: 'Graz, Austria',
+      summary: 'Two flaws in processor design affected most modern computers and phones.',
+    },
+    kaseya: {
+      name: 'Kaseya',
+      place: 'Miami, USA',
+      summary:
+        'An update to remote-management software pushed ransomware to more than a thousand companies through their providers.',
+    },
+    xz: {
+      name: 'XZ Utils',
+      place: 'San Francisco, USA',
+      summary:
+        'A backdoor hidden in a Linux compression library was discovered by chance just in time.',
     },
   },
   notice: {

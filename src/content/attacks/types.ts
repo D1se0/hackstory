@@ -8,6 +8,8 @@ export const CATEGORIES = [
   'botnet',
   'espionage',
   'vulnerability',
+  'breach',
+  'fraud',
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 

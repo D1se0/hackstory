@@ -182,3 +182,24 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Fallos descritos a alto nivel (dos fallos de programas del sistema, contraseñas débiles)                  | Contenido educativo, sin detalles reproducibles.                                                                                  |
 | CERT/CC «activo desde 1988»                                                                               | La página del SEI lo sitúa con director desde 1988; no se afirma una fecha de creación.                                           |
 | Recomendación de la GAO «cerrada sin aplicar»                                                             | Es el estado que figura en la ficha de la GAO.                                                                                    |
+
+## Fase 12 — Colonial Pipeline
+
+| Decisión                                                                                       | Motivo                                                                                                                  |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 13 pasos (2:48) en vez de 14                                                                   | La historia se cuenta completa sin alargarla.                                                                           |
+| Entrada por una VPN antigua sin segundo factor, atribuida al testimonio del director ejecutivo | El texto del Senado no se pudo leer (403); lo recoge la prensa (Dark Reading, Bank Info Security).                      |
+| TI frente a TO según CISA                                                                      | Fuente primaria leída: «sin indicios de afectación a la TO» y desconexión preventiva.                                   |
+| Rescate: ~75 bitcoin (~4,4 M$); recuperados 63,7 bitcoin (~2,3 M$)                             | Cifras del DOJ vía prensa (la nota de prensa del DOJ llegó vacía); la fecha de pago varía entre fuentes y no se afirma. |
+| Directiva de la TSA vía S&P Global                                                             | La página de la TSA solo lista versiones posteriores.                                                                   |
+| Sin afirmar autoría ni país                                                                    | Solo consta el nombre del ransomware (DarkSide) en CISA.                                                                |
+| Colonial, FBI y comunicado conjunto no leídos                                                  | Colonial devolvía 403 y el comunicado de CISA y FBI, 503.                                                               |
+
+## Catálogo ampliado
+
+| Decisión                                                                  | Motivo                                                                                            |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 16 casos nuevos «Próximamente» más dos categorías (`breach`, `fraud`)     | Dejar documentada la hoja de ruta (`docs/PROXIMAS.md`) con casos variados en época, lugar y tipo. |
+| Capital One en lugar de Equifax                                           | El marcador de Equifax (Atlanta) quedaba pegado al de Colonial (Alpharetta).                      |
+| Resúmenes de conocimiento general                                         | Hay que verificar cada dato al convertirlos en fase.                                              |
+| Separador de millar siempre (también cifras de cuatro dígitos en español) | «6000» junto a «60.000» se veía inconsistente.                                                    |

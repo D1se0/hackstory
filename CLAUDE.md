@@ -75,6 +75,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 9 — SolarWinds
 - [x] Fase 10 — Heartbleed
 - [x] Fase 11 — Gusano Morris
+- [x] Fase 12 — Colonial Pipeline
 
 ## Publicación
 
@@ -122,11 +123,17 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/morris/`: 14 pasos (3:03), solo escenas existentes. Fuente primaria: informe de la GAO (junio de 1989): ~60.000 ordenadores, hasta 6.000 infectados, erradicado en dos días, sin daño permanente.
 - Rigor: la sentencia (3 años de libertad vigilada, 400 horas, 10.050 $), el lanzamiento desde el MIT, el error de replicación, las doce horas de Berkeley y los costes por instalación (200–53.000 $) vienen del texto de Kehoe alojado por el MIT (**fuente secundaria**; el análisis de Spafford, la sentencia judicial y el FBI no se pudieron leer). El CERT/CC figura activo desde 1988 (SEI). No explicar cómo se explotaron los fallos ni mostrar código.
 
+## Contenido de Colonial Pipeline
+
+- `content/attacks/colonial/`: 13 pasos (2:48), solo escenas existentes (usa la nota de rescate sin cuenta atrás).
+- Rigor: CISA (AA21-131A) para TI frente a TO y la desconexión preventiva; la cuenta de VPN antigua sin MFA es lo que dijo el director ejecutivo ante el Senado (8-VI-2021), recogido por la prensa (el texto del testimonio no se pudo leer); ~75 bitcoin (~4,4 M$) pagados; el DOJ recuperó 63,7 BTC (~2,3 M$) el 7-VI-2021; directiva de la TSA del 27-V-2021 según S&P Global. Las cifras de 5.500 millas y ~45 % son de prensa. El comunicado del FBI, Colonial y el DOJ (cuerpo) no se pudieron leer. No afirmar autoría más allá de «DarkSide» (nombre del ransomware en CISA).
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: Colonial Pipeline, Log4Shell.
+- Candidatos: ver `docs/PROXIMAS.md` (Log4Shell y 16 casos más ya presentes como «Próximamente»).
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
+- Las categorías son `worm`, `ransomware`, `sabotage`, `botnet`, `espionage`, `vulnerability`, `breach` y `fraud`.
 - Las pruebas usan Log4Shell como caso "Próximamente"; cambiarlo cuando se publique.
 - Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

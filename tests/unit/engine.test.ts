@@ -53,9 +53,12 @@ describe('filtros', () => {
     const ids = (list: typeof ATTACKS) => list.map((a) => a.id);
     expect(filterAttacks(ATTACKS, [], [1988, 2026])).toHaveLength(ATTACKS.length);
     expect(ids(filterAttacks(ATTACKS, ['ransomware'], [1988, 2018]))).toEqual(['wannacry']);
-    expect(ids(filterAttacks(ATTACKS, ['worm', 'botnet'], [1988, 2026]))).toEqual([
+    expect(ids(filterAttacks(ATTACKS, ['worm', 'botnet'], [1988, 2008]))).toEqual([
       'morris',
-      'mirai',
+      'iloveyou',
+      'slammer',
+      'estonia',
     ]);
+    expect(ids(filterAttacks(ATTACKS, ['worm', 'botnet'], [2010, 2026]))).toEqual(['mirai']);
   });
 });

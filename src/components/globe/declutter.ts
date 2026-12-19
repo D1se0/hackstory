@@ -4,7 +4,11 @@ export interface Point {
 }
 
 /** Separa marcadores que se solaparían en pantalla, moviéndolos lo mínimo. */
-export function declutter(points: readonly Point[], minDistance: number, iterations = 40): Point[] {
+export function declutter(
+  points: readonly Point[],
+  minDistance: number,
+  iterations = 120,
+): Point[] {
   const result = points.map((p) => ({ ...p }));
   for (let pass = 0; pass < iterations; pass++) {
     let moved = false;

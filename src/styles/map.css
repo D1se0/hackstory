@@ -147,6 +147,7 @@
   inset: 3px;
   border: 1px solid var(--color-accent);
   border-radius: 999px;
+  pointer-events: none;
   animation: marker-ping 2.8s var(--ease-out-expo) infinite;
 }
 

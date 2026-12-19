@@ -74,7 +74,8 @@ describe('mapa', () => {
 
     expect(marker('mirai')).toBeInTheDocument();
     expect(marker('wannacry')).not.toBeInTheDocument();
-    expect(screen.getByText('1 de 10 casos')).toBeInTheDocument();
+    const botnets = ATTACKS.filter((a) => a.category === 'botnet').length;
+    expect(screen.getByText(`${botnets} de ${ATTACKS.length} casos`)).toBeInTheDocument();
 
     act(() => useHubStore.getState().setYears(1988, 1990));
     await user.click(screen.getByRole('button', { name: es.filters.reset }));

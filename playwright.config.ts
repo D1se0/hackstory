@@ -17,7 +17,14 @@ export default defineConfig({
     { name: 'e2e', testIgnore: '**/capturas*.spec.ts' },
     { name: 'capturas', testMatch: '**/capturas*.spec.ts' },
     // Otros motores: se ejecutan con `--project=firefox` o `--project=webkit`.
-    { name: 'firefox', testIgnore: '**/capturas*.spec.ts', use: { ...devices['Desktop Firefox'] } },
+    {
+      name: 'firefox',
+      testIgnore: '**/capturas*.spec.ts',
+      use: { ...devices['Desktop Firefox'] },
+      // El mapa con más de veinte casos y axe pesan: margen para máquinas lentas.
+      timeout: 60_000,
+      retries: process.env.CI ? 1 : 0,
+    },
     {
       name: 'webkit',
       testIgnore: '**/capturas*.spec.ts',

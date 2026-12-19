@@ -29,6 +29,8 @@ export const es = {
     botnet: 'Botnet',
     espionage: 'Espionaje',
     vulnerability: 'Vulnerabilidad',
+    breach: 'Filtración de datos',
+    fraud: 'Fraude',
   },
   intro: {
     label: 'Introducción',
@@ -210,6 +212,102 @@ export const es = {
       name: 'Log4Shell',
       place: 'Hangzhou, China',
       summary: 'Un fallo en una librería de registro presente en infinidad de aplicaciones Java.',
+    },
+    iloveyou: {
+      name: 'ILOVEYOU',
+      place: 'Manila, Filipinas',
+      summary:
+        'Un correo con asunto «ILOVEYOU» infectó millones de ordenadores en pocas horas y obligó a apagar sistemas de correo en medio mundo.',
+    },
+    slammer: {
+      name: 'SQL Slammer',
+      place: 'Seúl, Corea del Sur',
+      summary:
+        'Un gusano diminuto se propagó por internet en minutos y dejó sin conexión a bancos, cajeros y buena parte de Corea del Sur.',
+    },
+    estonia: {
+      name: 'Ciberataques a Estonia',
+      place: 'Tallin, Estonia',
+      summary:
+        'Tras una disputa política, webs del gobierno, bancos y medios estonios quedaron saturados durante semanas por ataques de denegación de servicio.',
+    },
+    aurora: {
+      name: 'Operación Aurora',
+      place: 'Mountain View, EE. UU.',
+      summary:
+        'Google y otras empresas sufrieron intrusiones dirigidas que buscaban propiedad intelectual y cuentas de activistas.',
+    },
+    shamoon: {
+      name: 'Shamoon',
+      place: 'Dahrán, Arabia Saudí',
+      summary:
+        'Un programa borró los datos de decenas de miles de ordenadores de la petrolera saudí Aramco.',
+    },
+    target: {
+      name: 'Target',
+      place: 'Minneapolis, EE. UU.',
+      summary:
+        'Los atacantes entraron en una gran cadena de tiendas con credenciales de un proveedor y se llevaron datos de millones de tarjetas.',
+    },
+    sony: {
+      name: 'Sony Pictures',
+      place: 'Culver City, EE. UU.',
+      summary:
+        'Un ataque destructivo y filtraciones masivas paralizaron a Sony Pictures; EE. UU. lo atribuyó a Corea del Norte.',
+    },
+    mtgox: {
+      name: 'Mt. Gox',
+      place: 'Tokio, Japón',
+      summary:
+        'La mayor casa de cambio de bitcoin del mundo quebró tras perder cientos de miles de bitcoin.',
+    },
+    ukrainegrid: {
+      name: 'Red eléctrica de Ucrania',
+      place: 'Ivano-Frankivsk, Ucrania',
+      summary:
+        'Uno de los primeros apagones causados por un ciberataque dejó sin luz a cientos de miles de clientes en Ucrania.',
+    },
+    bangladeshbank: {
+      name: 'Banco de Bangladés',
+      place: 'Daca, Bangladés',
+      summary:
+        'Los atacantes usaron la red SWIFT para ordenar transferencias fraudulentas del banco central y se llevaron unos 81 millones de dólares.',
+    },
+    pegasus: {
+      name: 'Pegasus',
+      place: 'Herzliya, Israel',
+      summary:
+        'Un programa espía comercial se instaló en teléfonos de periodistas y activistas, a veces sin que la víctima hiciera clic.',
+    },
+    triton: {
+      name: 'Triton',
+      place: 'Arabia Saudí',
+      summary:
+        'Los atacantes llegaron a los sistemas de seguridad de una planta petroquímica, diseñados para evitar explosiones.',
+    },
+    capitalone: {
+      name: 'Capital One',
+      place: 'McLean, EE. UU.',
+      summary:
+        'Una mala configuración en la nube permitió a alguien que había trabajado en un proveedor de nube llevarse datos de más de cien millones de personas.',
+    },
+    spectre: {
+      name: 'Spectre y Meltdown',
+      place: 'Graz, Austria',
+      summary:
+        'Dos fallos en el diseño de los procesadores afectaron a la mayoría de los ordenadores y móviles modernos.',
+    },
+    kaseya: {
+      name: 'Kaseya',
+      place: 'Miami, EE. UU.',
+      summary:
+        'Una actualización de software de gestión remota llevó el ransomware a más de mil empresas a través de sus proveedores.',
+    },
+    xz: {
+      name: 'XZ Utils',
+      place: 'San Francisco, EE. UU.',
+      summary:
+        'Una puerta trasera escondida en una librería de compresión de Linux se descubrió por casualidad a tiempo.',
     },
   },
   notice: {

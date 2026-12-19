@@ -48,7 +48,7 @@ test('mapa, ficha, lista y aviso', async ({ page }) => {
   await page.goto('./#/ataque/wannacry');
   await page.getByRole('complementary').locator('dd').first().waitFor();
   await audit(page, 'ficha');
-  await page.goto('./#/ataque/heartbleed');
+  await page.goto('./#/ataque/log4shell');
   await audit(page, 'ficha bloqueada');
   await page.goto('./');
   await button(page, 'Lista de ataques').click();
@@ -141,6 +141,16 @@ test('red con contador y cronología (SolarWinds)', async ({ page }) => {
   await button(page, 'Cinemática continua').click();
   await button(page, 'Pausar').click();
   for (const step of [5, 8, 10]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `paso ${step}`);
+  }
+});
+
+test('red con contador y cronología (Heartbleed)', async ({ page }) => {
+  await page.goto('./#/cinematica/heartbleed');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [3, 5, 11]) {
     await button(page, new RegExp(`Ir al paso ${step}:`)).click();
     await audit(page, `paso ${step}`);
   }

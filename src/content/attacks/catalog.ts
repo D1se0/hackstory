@@ -29,6 +29,7 @@ const entries = [
     year: 2014,
     category: 'vulnerability',
     location: [25.47, 65.01],
+    load: () => import('./heartbleed'),
   },
   {
     id: 'mirai',

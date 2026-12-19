@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
+import * as heartbleed from '../../src/content/attacks/heartbleed';
 import * as solarwinds from '../../src/content/attacks/solarwinds';
 import * as bluekeep from '../../src/content/attacks/bluekeep';
 import * as mirai from '../../src/content/attacks/mirai';
@@ -101,6 +102,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 }
 
 const contentModules = [
+  ['heartbleed', heartbleed, heartbleed.cinematic],
   ['solarwinds', solarwinds, solarwinds.cinematic],
   ['bluekeep', bluekeep, bluekeep.cinematic],
   ['mirai', mirai, mirai.cinematic],

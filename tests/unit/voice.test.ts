@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import * as heartbleed from '../../src/content/attacks/heartbleed';
 import * as solarwinds from '../../src/content/attacks/solarwinds';
 import * as bluekeep from '../../src/content/attacks/bluekeep';
 import * as mirai from '../../src/content/attacks/mirai';
@@ -45,6 +46,7 @@ describe('velocidad del audio', () => {
 });
 
 const modules = [
+  ['heartbleed', heartbleed],
   ['solarwinds', solarwinds],
   ['bluekeep', bluekeep],
   ['mirai', mirai],

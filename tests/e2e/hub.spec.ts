@@ -121,7 +121,7 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await page.getByRole('button', { name: 'Lista de ataques' }).click();
   await page
     .getByRole('dialog')
-    .getByRole('button', { name: /Heartbleed/ })
+    .getByRole('button', { name: /Log4Shell/ })
     .click();
   await expect(page.getByRole('complementary').getByRole('heading', { level: 2 })).toBeFocused();
 

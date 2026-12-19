@@ -73,6 +73,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 7 — Mirai
 - [x] Fase 8 — BlueKeep
 - [x] Fase 9 — SolarWinds
+- [x] Fase 10 — Heartbleed
 
 ## Publicación
 
@@ -110,11 +111,16 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/solarwinds/`: 14 pasos (3:02), solo escenas existentes. Ataque a la cadena de suministro (SUNBURST).
 - Rigor: 18.000 es el máximo de descargas, no de víctimas; SolarWinds estima menos de 100 clientes comprometidos. Primera entrada desconocida (≥9 meses antes de la prueba de octubre de 2019); versiones modificadas de marzo a junio de 2020; retardo de 12-14 días (CISA). Las cifras de 9 agencias y ~100 empresas (Casa Blanca, 17-II-2021) salen de la prensa. Autoría: atribuida al SVR por EE. UU. (CISA, 15-IV-2021), Rusia lo niega, sin juicio. No mostrar código ni detalles reproducibles.
 
+## Contenido de Heartbleed
+
+- `content/attacks/heartbleed/`: 14 pasos (3:04), solo escenas existentes (la de memoria está pensada para desbordamientos y no encaja con una lectura de más).
+- Rigor: aviso de OpenSSL de 7-IV-2014 (1.0.1–1.0.1f y 1.0.2-beta; corregido en 1.0.1g); 64 KB por consulta; 17 % / ~500.000 certificados (Netcraft); ~900 números de la seguridad social en Canadá (prensa; el detenido es un acusado, sin desenlace en las fuentes); Community Health Systems (4,5 M de pacientes): el vector Heartbleed lo cuenta un investigador con fuentes anónimas y **no** lo confirmó la empresa. No explicar cómo se explota el fallo ni mostrar código.
+
 ## Siguientes fases (una por ataque)
 
-- Candidatos: Heartbleed, Morris, Colonial Pipeline, Log4Shell.
+- Candidatos: Morris, Colonial Pipeline, Log4Shell.
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
-- Las pruebas usan Heartbleed como caso "Próximamente"; cambiarlo cuando se publique.
+- Las pruebas usan Log4Shell como caso "Próximamente"; cambiarlo cuando se publique.
 - Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

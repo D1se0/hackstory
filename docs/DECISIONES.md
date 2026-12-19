@@ -159,3 +159,15 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Detalle de SUNSPOT (cambio solo durante la compilación) según CrowdStrike | La parte final del artículo estaba truncada; se describe a alto nivel y se atribuye.                                                           |
 | Negativa de Rusia sin fuente primaria                                     | Solo constaba una noticia (The Moscow Times) con fechas dudosas; se dice que Rusia lo niega sin más detalle.                                   |
 | Sin explicar cómo se implantó el código ni mostrar nombres de archivos    | Contenido educativo, nada reproducible.                                                                                                        |
+
+## Fase 10 — Heartbleed
+
+| Decisión                                                              | Motivo                                                                                       |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Solo escenas existentes; no se usa la de memoria                      | Sus textos hablan de desbordamiento y ejecución de código; Heartbleed es una lectura de más. |
+| Explicar el fallo solo con una analogía (el servidor devuelve de más) | Contenido educativo, sin detalles reproducibles.                                             |
+| Vector de Community Health Systems marcado como discutido             | Solo lo cuenta TrustedSec con fuentes anónimas; la empresa no lo confirmó.                   |
+| Canadá: ~900 números, detenido sin nombre ni desenlace                | Cifra de la agencia vía prensa; es una acusación y no consta sentencia en las fuentes.       |
+| Financiación tras el fallo sin cifra de dólares                       | Las cifras varían según el medio; no se pudo leer la nota de la Linux Foundation (404).      |
+| CRA y NVD no leídos directamente                                      | La página de la agencia daba 404 y NVD no cargaba contenido.                                 |
+| Caso «Próximamente» de las pruebas: ahora Log4Shell                   | Heartbleed ya tiene cinemática.                                                              |

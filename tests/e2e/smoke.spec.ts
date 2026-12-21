@@ -74,6 +74,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/mirai-extended',
     './#/cinematica/bluekeep-extended',
     './#/cinematica/solarwinds-extended',
+    './#/cinematica/heartbleed-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

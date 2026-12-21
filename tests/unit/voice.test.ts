@@ -17,6 +17,7 @@ import * as notpetyaExtended from '../../src/content/attacks/notpetya/extended';
 import * as miraiExtended from '../../src/content/attacks/mirai/extended';
 import * as bluekeepExtended from '../../src/content/attacks/bluekeep/extended';
 import * as solarwindsExtended from '../../src/content/attacks/solarwinds/extended';
+import * as heartbleedExtended from '../../src/content/attacks/heartbleed/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -72,6 +73,7 @@ const modules = [
   ['mirai-extended', miraiExtended],
   ['bluekeep-extended', bluekeepExtended],
   ['solarwinds-extended', solarwindsExtended],
+  ['heartbleed-extended', heartbleedExtended],
   ['wannacry', wannacry],
 ] as const;
 

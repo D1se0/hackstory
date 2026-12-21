@@ -264,3 +264,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de solarwinds
 
 - 19 pasos (9:38). Sin fuentes nuevas; 18.000 es máximo de descargas, no víctimas; la atribución al SVR figura como atribución sin juicio. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de heartbleed
+
+- 18 pasos (9:18). Sin fuentes nuevas; El vector de Community Health Systems queda como no confirmado; el detenido en Canadá es un acusado sin desenlace conocido. Pendiente: QA visual paso a paso en móvil.

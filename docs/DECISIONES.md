@@ -256,3 +256,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de Mirai
 
 - 25 pasos (12:40). Sin fuentes nuevas; la autoría del ataque a Dyn sigue sin atribuir. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de bluekeep
+
+- 22 pasos (10:58). Sin fuentes nuevas; Los escenarios de contagio masivo se marcan como hipotéticos; la cifra de 950.000 es una estimación. Pendiente: QA visual paso a paso en móvil.

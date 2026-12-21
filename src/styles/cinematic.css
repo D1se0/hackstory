@@ -1851,23 +1851,16 @@ select.cine-control option {
 .cine-notice {
   width: min(40rem, 92%);
   overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
   border-radius: var(--radius-sm);
-  background: #f1ede3;
-  color: #17161a;
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+  color: var(--color-text);
   box-shadow: var(--shadow-panel);
 }
 
 .cine-notice header {
-  height: 2rem;
-  padding: 0.7rem 1.2rem;
-  background: #17161a;
-  color: #f1ede3;
-}
-
-.cine-notice header strong {
-  font: 700 0.72rem var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  height: 0.6rem;
+  background: var(--color-accent);
 }
 
 .cine-notice > div {
@@ -1880,21 +1873,21 @@ select.cine-control option {
 
 .cine-notice p {
   padding-bottom: 0.7rem;
-  border-bottom: 1px solid rgb(23 22 26 / 0.16);
+  border-bottom: 1px solid var(--color-line);
   font: clamp(0.9rem, 1.9vw, 1.15rem) / 1.4 var(--font-body);
-  color: #17161a;
+  color: var(--color-text);
 }
 
 .cine-notice p[data-tone='danger'] {
-  color: #a3281a;
+  color: var(--color-red);
 }
 
 .cine-notice p[data-tone='warn'] {
-  color: #8a5a00;
+  color: var(--color-amber);
 }
 
 .cine-notice p[data-tone='ok'] {
-  color: #1d6b43;
+  color: var(--color-green);
 }
 
 .cine-memo {

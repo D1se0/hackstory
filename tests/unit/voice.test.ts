@@ -14,6 +14,7 @@ import * as stuxnet from '../../src/content/attacks/stuxnet';
 import * as stuxnetExtended from '../../src/content/attacks/stuxnet/extended';
 import * as wannacryExtended from '../../src/content/attacks/wannacry/extended';
 import * as notpetyaExtended from '../../src/content/attacks/notpetya/extended';
+import * as miraiExtended from '../../src/content/attacks/mirai/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -66,6 +67,7 @@ const modules = [
   ['stuxnet-extended', stuxnetExtended],
   ['wannacry-extended', wannacryExtended],
   ['notpetya-extended', notpetyaExtended],
+  ['mirai-extended', miraiExtended],
   ['wannacry', wannacry],
 ] as const;
 

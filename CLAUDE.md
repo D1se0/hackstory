@@ -147,6 +147,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `scripts/generar-voces.mjs stuxnet-extended` (resuelve `<id>/extended`). Tras el piloto, replicar historia a historia **solo con aprobación del usuario**.
 - `content/attacks/wannacry/extended/` (id `wannacry-extended`, 26 pasos, 13:04, voz ES/EN). Fuentes leídas: NAO, Talos, SecureWorks (vía Sophos), Casa Blanca (19-XII-2017), Microsoft, CISA. No leídas: MalwareTech, nota del DOJ (cargos de 2018), Europol; lo que depende de ellas se marca como informado. Cifras de trusts del NHS (81/236, 37 infectados, 6.912 citas) son de la NAO.
 - `content/attacks/notpetya/extended/` (id `notpetya-extended`, 24 pasos, 12:06, voz ES/EN). Sin fuentes nuevas: reutiliza las ya leídas de la versión corta (CISA, Microsoft, Talos, ESET, SIPA/Columbia, Casa Blanca, UK, Merck). Cifras de Maersk (4.000 servidores, 45.000 PC, ~10 días / ~2 meses) vienen de SIPA.
+- `content/attacks/mirai/extended/` (id `mirai-extended`, 25 pasos, 12:40, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta (CISA, USENIX 2017, Computerworld, CSMonitor, SEI, SC Media). Las 380.000 máquinas de Krebs son una presunción del autor y la hipótesis del juego en línea es de USENIX: ambas marcadas como no verificadas.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

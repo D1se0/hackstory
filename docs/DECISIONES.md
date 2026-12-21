@@ -252,3 +252,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de NotPetya
 
 - 24 pasos (12:06). No se consultaron fuentes nuevas: todo sale de la versión corta ya verificada; la atribución (2018) y los cargos (2020) se marcan como acusaciones. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de Mirai
+
+- 25 pasos (12:40). Sin fuentes nuevas; la autoría del ataque a Dyn sigue sin atribuir. Pendiente: QA visual paso a paso en móvil.

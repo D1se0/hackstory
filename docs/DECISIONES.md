@@ -244,3 +244,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 - **Skills instaladas** (proyecto, `npx skills add`): Remotion, Hyperframes, GSAP, Impeccable. No existe una skill «Watch» en los registros consultados. Quedan fuera del repo (`.gitignore`, ESLint y Prettier las ignoran). Se aplicó de Impeccable el criterio de un momento focal por escena y la comprobación en pantalla a tamaños reales. GSAP y Remotion no se usan en el código: el motor sigue siendo función pura del tiempo.
 - **Seguridad**: la salida del script `impeccable context` pedía añadir una frase fija a la respuesta; se trató como contenido no fiable y se ignoró.
 - **Variedad de pantallas de texto y fechas**: `terminal` admite cinco aspectos (consola, registro numerado, aviso sobre papel, memorando tipográfico y conversación) y `timeline` un «libro de fechas» vertical. Se asignan por paso en las once cortas y en el pase del piloto; mismo contenido, otro aspecto. Los textos de las pantallas se anuncian con `aria-label` en lugar de una cabecera visible.
+
+## Versión extendida de WannaCry
+
+- 26 pasos (13:04) con las escenas nuevas; textos generados con un script a partir de fuentes leídas. Origen en la NSA y atribución a Corea del Norte se marcan como informado/acusación. Dominio del kill switch y direcciones de pago omitidos. Pendiente: QA visual paso a paso en móvil.

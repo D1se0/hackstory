@@ -13,6 +13,7 @@ import * as mirai from '../../src/content/attacks/mirai';
 import * as notpetya from '../../src/content/attacks/notpetya';
 import * as stuxnet from '../../src/content/attacks/stuxnet';
 import * as stuxnetExtended from '../../src/content/attacks/stuxnet/extended';
+import * as wannacryExtended from '../../src/content/attacks/wannacry/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -228,9 +229,14 @@ describe.each(contentModules)('contenido de %s', (_name, { detail, resources }, 
   });
 });
 
-describe('contenido de stuxnet-extended', () => {
-  const spanish = flatten(stuxnetExtended.resources.es);
-  const english = flatten(stuxnetExtended.resources.en);
+const extendedModules = [
+  ['stuxnet-extended', stuxnetExtended],
+  ['wannacry-extended', wannacryExtended],
+] as const;
+
+describe.each(extendedModules)('contenido de %s', (_name, module) => {
+  const spanish = flatten(module.resources.es);
+  const english = flatten(module.resources.en);
 
   it('tiene paridad ES/EN y todas las claves que piden sus escenas', () => {
     expect([...english.keys()].sort()).toEqual([...spanish.keys()].sort());
@@ -238,7 +244,7 @@ describe('contenido de stuxnet-extended', () => {
       expect(String(value).trim(), key).not.toBe('');
       expect(placeholders(english.get(key)), key).toEqual(placeholders(value));
     }
-    const needed = cinematicKeys(stuxnetExtended.cinematic);
+    const needed = cinematicKeys(module.cinematic);
     expect([...spanish.keys()].sort()).toEqual([...new Set(needed)].sort());
   });
 });

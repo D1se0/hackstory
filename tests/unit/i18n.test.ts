@@ -12,6 +12,7 @@ import * as bluekeep from '../../src/content/attacks/bluekeep';
 import * as mirai from '../../src/content/attacks/mirai';
 import * as notpetya from '../../src/content/attacks/notpetya';
 import * as stuxnet from '../../src/content/attacks/stuxnet';
+import * as stuxnetExtended from '../../src/content/attacks/stuxnet/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -68,7 +69,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
     if (info?.defense) keys.push(`steps.${id}.defense`);
     for (const action of actions) {
       if (action.type === 'line') keys.push(`lines.${action.key}`);
-      if (action.type === 'progress') keys.push(`progress.${action.key}`);
+      if (action.type === 'progress' && scene.type !== 'grid') keys.push(`progress.${action.key}`);
       if (action.type === 'counter') keys.push(`counters.${action.key}`);
     }
     if (scene.type === 'map') keys.push(...scene.places.map((p) => `places.${p.id}`));
@@ -91,6 +92,21 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
       keys.push(...['target', 'normal', 'saturated', 'recovered'].map((k) => `botnet.${k}`));
     if (scene.type === 'timeline') keys.push(...scene.milestones.map((m) => `milestones.${m.id}`));
     if (scene.type === 'defense') keys.push(...scene.measures.map((m) => `measures.${m}`));
+    if (scene.type === 'layers') {
+      for (const id of scene.layers) keys.push(`layers.${id}.name`, `layers.${id}.desc`);
+    }
+    if (scene.type === 'grid') {
+      keys.push(`grid.${scene.id}.title`, ...scene.legend.map((l) => `grid.${scene.id}.${l}`));
+    }
+    if (scene.type === 'dossier') {
+      for (const page of scene.pages) {
+        keys.push(`docs.${page.id}.title`, `docs.${page.id}.stamp`);
+        for (let n = 1; n <= page.lines; n++) keys.push(`docs.${page.id}.l${n}`);
+      }
+    }
+    if (scene.type === 'card') {
+      keys.push(...['kicker', 'main', 'caption'].map((k) => `cards.${scene.id}.${k}`));
+    }
     if (scene.type === 'control') {
       keys.push('control.real', `control.${scene.metric}.label`, `control.${scene.metric}.unit`);
       if (scene.replayFrom !== undefined) {
@@ -196,6 +212,21 @@ describe.each(contentModules)('contenido de %s', (_name, { detail, resources }, 
     // El mapa y la cinemática comparten claves (las fuentes).
     expect([...spanish.keys()].sort()).toEqual([...new Set(needed)].sort());
     for (const source of detail.sources) expect(source.url).toMatch(/^https:/);
+  });
+});
+
+describe('contenido de stuxnet-extended', () => {
+  const spanish = flatten(stuxnetExtended.resources.es);
+  const english = flatten(stuxnetExtended.resources.en);
+
+  it('tiene paridad ES/EN y todas las claves que piden sus escenas', () => {
+    expect([...english.keys()].sort()).toEqual([...spanish.keys()].sort());
+    for (const [key, value] of spanish) {
+      expect(String(value).trim(), key).not.toBe('');
+      expect(placeholders(english.get(key)), key).toEqual(placeholders(value));
+    }
+    const needed = cinematicKeys(stuxnetExtended.cinematic);
+    expect([...spanish.keys()].sort()).toEqual([...new Set(needed)].sort());
   });
 });
 

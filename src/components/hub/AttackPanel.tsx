@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { AttackMeta } from '../../content/attacks/catalog';
 import type { AttackDetail } from '../../content/attacks/types';
+import { CINEMATICS } from '../../content/cinematics';
+import { extendedId } from '../../content/extended';
 import { formatNumber } from '../../utils/format';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
@@ -161,11 +163,19 @@ export function AttackPanel({ attack, detail, failed, onClose }: AttackPanelProp
       </div>
 
       {attack.load && (
-        <footer className="border-t border-line p-4">
+        <footer className="grid gap-2 border-t border-line p-4">
           <Link to={`/cinematica/${attack.id}`} className={buttonStyles('primary', 'w-full')}>
             <span aria-hidden="true">{'▶'}</span>
             {t('panel.watch')}
           </Link>
+          {CINEMATICS[extendedId(attack.id)] && (
+            <Link
+              to={`/cinematica/${extendedId(attack.id)}`}
+              className={buttonStyles('ghost', 'w-full')}
+            >
+              {t('panel.watchExtended')}
+            </Link>
+          )}
         </footer>
       )}
     </m.aside>

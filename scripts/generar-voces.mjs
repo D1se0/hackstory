@@ -40,7 +40,7 @@ try {
   for (const id of Object.keys(CINEMATICS).filter((i) => i !== 'demo')) {
     if (only.length && !only.includes(id)) continue;
     const { cinematic, resources } = await server.ssrLoadModule(
-      `/src/content/attacks/${id}/index.ts`,
+      `/src/content/attacks/${id.replace(/-extended$/, '/extended')}/index.ts`,
     );
     for (const lang of Object.keys(VOICES)) {
       const clips = ((manifest.clips[id] ??= {})[lang] = {});

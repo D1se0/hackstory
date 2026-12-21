@@ -9,6 +9,7 @@ import { Logo } from '../components/ui/Logo';
 import { Panel } from '../components/ui/Panel';
 import { findAttack } from '../content/attacks/catalog';
 import { CINEMATICS } from '../content/cinematics';
+import { baseAttackId } from '../content/extended';
 import type { Cinematic } from '../engine/types';
 import i18n from '../i18n';
 
@@ -61,7 +62,7 @@ function Loader({ id, exitTo }: { id: string; exitTo: string }) {
 export default function CinematicPage() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
-  const attack = findAttack(id);
+  const attack = findAttack(baseAttackId(id));
   const exitTo = attack ? `/ataque/${attack.id}` : '/';
 
   if (CINEMATICS[id]) return <Loader key={id} id={id} exitTo={exitTo} />;

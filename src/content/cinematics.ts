@@ -15,6 +15,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   bluekeep: () => import('./attacks/bluekeep'),
   mirai: () => import('./attacks/mirai'),
   stuxnet: () => import('./attacks/stuxnet'),
+  'stuxnet-extended': () => import('./attacks/stuxnet/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

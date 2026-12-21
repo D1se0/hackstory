@@ -112,6 +112,20 @@ test('Stuxnet: la pantalla del operador miente mientras sube la presión', async
   await expect(page.getByRole('link', { name: /Langner/ })).toBeVisible();
 });
 
+test('Stuxnet: la versión extendida se enlaza desde la ficha y recorre 32 pasos', async ({
+  page,
+}) => {
+  await page.goto('./#/ataque/stuxnet');
+  await page.getByRole('link', { name: 'Versión extendida' }).click();
+  await expect(page).toHaveURL(/cinematica\/stuxnet-extended/);
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  await button(page, /Ir al paso 32:/).click();
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-step', 'defense');
+  await page.getByRole('slider').fill((await page.getByRole('slider').getAttribute('max')) ?? '');
+  await expect(page.getByTestId('ending')).toBeVisible();
+});
+
 test('NotPetya: el disco se pierde y la nota de rescate no tiene cuenta atrás', async ({
   page,
 }) => {

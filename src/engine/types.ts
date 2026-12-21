@@ -24,7 +24,8 @@ export type Action =
   /** Línea de terminal (`lines.<key>`). Con `duration` se teclea; sin ella, aparece. */
   | { type: 'line'; at: number; duration?: number; key: string; tone?: Tone; prompt?: boolean }
   /** Barra de progreso (`progress.<key>`). */
-  | { type: 'progress'; at: number; duration: number; key: string }
+  /** `to`: valor final (0..1) en las cuadrículas; por defecto 1. */
+  | { type: 'progress'; at: number; duration: number; key: string; to?: number }
   /** Paquete que viaja entre dos nodos o lugares. */
   | { type: 'packet'; at: number; duration: number; from: string; to: string; tone?: Tone }
   /** Cambio de estado de un nodo, lugar, archivo, proceso, hito o medida. */
@@ -90,7 +91,37 @@ export type Scene =
    * `progress` con clave `infect` los va sumando; el estado del objetivo `target`
    * (`compromised` = saturado, `protected` = recuperado) activa o corta el ataque.
    */
-  | { type: 'botnet'; bots: number };
+  | { type: 'botnet'; bots: number }
+  /**
+   * Capas apiladas (p. ej. informática, control, físico): `layers.<id>.{name,desc}`.
+   * El estado de cada capa se pinta con `state`; los `packet` entre capas son pulsos
+   * que recorren el raíl.
+   */
+  | { type: 'layers'; layers: readonly string[] }
+  /**
+   * Cuadrícula de máquinas o equipos: `grid.<id>.title` y `grid.<id>.<leyenda>`.
+   * Las acciones `progress` con claves `isolated`, `damaged` e `infected` (0..1) van
+   * cambiando celdas en un orden fijo; `stress` hace vibrar las demás. Con `split`,
+   * esa fracción de las celdas infectadas se pinta como `damaged` y el resto como `infected`.
+   */
+  | {
+      type: 'grid';
+      id: string;
+      cols: number;
+      rows: number;
+      /** Proporción alto/ancho de cada celda (por defecto 1). */
+      ratio?: number;
+      legend: readonly ('ok' | 'isolated' | 'damaged' | 'infected')[];
+      split?: number;
+    }
+  /**
+   * Expedientes que se escriben solos: `docs.<id>.{title,stamp,l1..lN}`. El estado de
+   * cada página (`state`) colorea su sello: azul = informado, ámbar = discutido,
+   * verde = confirmado, rojo = grave.
+   */
+  | { type: 'dossier'; pages: readonly { id: string; lines: number }[] }
+  /** Tarjeta tipográfica a pantalla completa: `cards.<id>.{kicker,main,caption}`. */
+  | { type: 'card'; id: string; style: 'date' | 'number' | 'quote' };
 
 export interface CameraKeyframe {
   at: number;

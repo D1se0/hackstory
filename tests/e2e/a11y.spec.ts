@@ -106,6 +106,16 @@ test('sala de control (Stuxnet)', async ({ page }) => {
   }
 });
 
+test('formato extendido: capas, cuadrícula, expedientes y tarjetas (Stuxnet)', async ({ page }) => {
+  await page.goto('./#/cinematica/stuxnet-extended');
+  await button(page, 'Cinemática continua').click();
+  await button(page, 'Pausar').click();
+  for (const step of [3, 5, 6, 19, 30]) {
+    await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+    await audit(page, `extendido ${step}`);
+  }
+});
+
 test('disco y rescate (NotPetya)', async ({ page }) => {
   await page.goto('./#/cinematica/notpetya');
   await button(page, 'Cinemática continua').click();

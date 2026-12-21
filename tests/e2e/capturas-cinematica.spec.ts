@@ -1,8 +1,8 @@
-import { steps } from '../../src/content/attacks/iloveyou/cinematic';
+import { steps } from '../../src/content/attacks/stuxnet/extended/cinematic';
 import { expect, test } from './fixtures';
 
-const FASE = 'fase14';
-const ATTACK = 'iloveyou';
+const FASE = 'fase15';
+const ATTACK = 'stuxnet-extended';
 const viewports = {
   '1920x1080': { width: 1920, height: 1080 },
   '1366x768': { width: 1366, height: 768 },
@@ -11,7 +11,7 @@ const viewports = {
 };
 
 /** Un instante avanzado de cada paso; algunos piden otro para enseñar lo esencial. */
-const AT: Record<string, number> = { mail: 0.9, hours: 0.9 };
+const AT: Record<string, number> = {};
 let start = 0;
 const moments = steps.map((step, index) => {
   const time = start + step.duration * (AT[step.id] ?? 0.86);
@@ -33,7 +33,7 @@ for (const language of ['es', 'en']) {
           quality: 80,
         });
 
-      await page.goto(`./#/ataque/${ATTACK}`);
+      await page.goto(`./#/ataque/${ATTACK.replace('-extended', '')}`);
       await page.getByRole('complementary').locator('dd').first().waitFor();
       await page.waitForTimeout(1800);
       await shot('00-ficha');

@@ -1,10 +1,14 @@
 import { cameraAt, IMPACT_SECONDS, impactAt } from '../../engine/timeline';
 import type { Scene, Step } from '../../engine/types';
 import { BotnetScene } from './BotnetScene';
+import { CardScene } from './CardScene';
 import { ControlScene } from './ControlScene';
 import { DefenseScene } from './DefenseScene';
 import { DiskScene } from './DiskScene';
+import { DossierScene } from './DossierScene';
 import { GlobalMapScene } from './GlobalMapScene';
+import { GridScene } from './GridScene';
+import { LayersScene } from './LayersScene';
 import { MachineScene } from './MachineScene';
 import { MemoryScene } from './MemoryScene';
 import { NetworkScene } from './NetworkScene';
@@ -40,6 +44,14 @@ function renderScene(scene: Scene, props: Common) {
       return <DiskScene {...props} scene={scene} />;
     case 'botnet':
       return <BotnetScene {...props} scene={scene} />;
+    case 'layers':
+      return <LayersScene {...props} scene={scene} />;
+    case 'grid':
+      return <GridScene {...props} scene={scene} />;
+    case 'dossier':
+      return <DossierScene {...props} scene={scene} />;
+    case 'card':
+      return <CardScene {...props} scene={scene} />;
   }
 }
 

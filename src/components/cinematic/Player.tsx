@@ -2,6 +2,7 @@ import { useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useStore } from 'zustand';
 import { createPlayerStore } from '../../engine/playerStore';
 import type { Mode, PlayerStore } from '../../engine/playerStore';
@@ -10,6 +11,8 @@ import { hasVoice } from '../../engine/voice';
 import type { Cue } from '../../engine/sound';
 import { actionsOf, counterValue, impactAt } from '../../engine/timeline';
 import { findAttack } from '../../content/attacks/catalog';
+import { CINEMATICS } from '../../content/cinematics';
+import { baseAttackId, extendedId, isExtended } from '../../content/extended';
 import type { Action, Cinematic } from '../../engine/types';
 import { typingProgress } from '../../engine/typewriter';
 import { useClock } from '../../engine/useClock';
@@ -179,7 +182,7 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
   const spoken = reduced
     ? 1
     : typingProgress(local, { start: 0.3, duration: Math.min(5, step.duration * 0.55) });
-  const accent = findAttack(cinematic.id)?.accent ?? '#b9a3ff';
+  const accent = findAttack(baseAttackId(cinematic.id))?.accent ?? '#b9a3ff';
   const number = new Intl.NumberFormat(i18n.language, { useGrouping: 'always' });
 
   return (
@@ -296,6 +299,16 @@ export function Player({ cinematic, exitTo }: PlayerProps) {
                   {t('player.narrated')}
                 </Button>
               </div>
+              {(isExtended(cinematic.id) || CINEMATICS[extendedId(cinematic.id)]) && (
+                <Link
+                  className="reveal text-sm text-muted underline decoration-accent/50 underline-offset-4 hover:text-accent [--i:11]"
+                  to={`/cinematica/${
+                    isExtended(cinematic.id) ? baseAttackId(cinematic.id) : extendedId(cinematic.id)
+                  }`}
+                >
+                  {t(isExtended(cinematic.id) ? 'player.short' : 'player.extended')}
+                </Link>
+              )}
               <p className="eyebrow text-muted max-sm:hidden">{t('player.keys')}</p>
             </div>
           </div>

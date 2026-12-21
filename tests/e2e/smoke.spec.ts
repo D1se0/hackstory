@@ -68,6 +68,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/ataque/wannacry',
     './#/cinematica/wannacry',
     './#/cinematica/stuxnet',
+    './#/cinematica/stuxnet-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

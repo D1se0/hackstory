@@ -149,6 +149,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/notpetya/extended/` (id `notpetya-extended`, 24 pasos, 12:06, voz ES/EN). Sin fuentes nuevas: reutiliza las ya leídas de la versión corta (CISA, Microsoft, Talos, ESET, SIPA/Columbia, Casa Blanca, UK, Merck). Cifras de Maersk (4.000 servidores, 45.000 PC, ~10 días / ~2 meses) vienen de SIPA.
 - `content/attacks/mirai/extended/` (id `mirai-extended`, 25 pasos, 12:40, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta (CISA, USENIX 2017, Computerworld, CSMonitor, SEI, SC Media). Las 380.000 máquinas de Krebs son una presunción del autor y la hipótesis del juego en línea es de USENIX: ambas marcadas como no verificadas.
 - `content/attacks/bluekeep/extended/` (id `bluekeep-extended`, 22 pasos, 10:58, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Los escenarios de contagio masivo se marcan como hipotéticos; la cifra de 950.000 es una estimación.
+- `content/attacks/solarwinds/extended/` (id `solarwinds-extended`, 19 pasos, 9:38, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. 18.000 es máximo de descargas, no víctimas; la atribución al SVR figura como atribución sin juicio.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

@@ -73,6 +73,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/notpetya-extended',
     './#/cinematica/mirai-extended',
     './#/cinematica/bluekeep-extended',
+    './#/cinematica/solarwinds-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

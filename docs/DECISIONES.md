@@ -260,3 +260,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de bluekeep
 
 - 22 pasos (10:58). Sin fuentes nuevas; Los escenarios de contagio masivo se marcan como hipotéticos; la cifra de 950.000 es una estimación. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de solarwinds
+
+- 19 pasos (9:38). Sin fuentes nuevas; 18.000 es máximo de descargas, no víctimas; la atribución al SVR figura como atribución sin juicio. Pendiente: QA visual paso a paso en móvil.

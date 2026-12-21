@@ -20,6 +20,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'notpetya-extended': () => import('./attacks/notpetya/extended'),
   'mirai-extended': () => import('./attacks/mirai/extended'),
   'bluekeep-extended': () => import('./attacks/bluekeep/extended'),
+  'solarwinds-extended': () => import('./attacks/solarwinds/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

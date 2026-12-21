@@ -17,6 +17,7 @@ import * as wannacryExtended from '../../src/content/attacks/wannacry/extended';
 import * as notpetyaExtended from '../../src/content/attacks/notpetya/extended';
 import * as miraiExtended from '../../src/content/attacks/mirai/extended';
 import * as bluekeepExtended from '../../src/content/attacks/bluekeep/extended';
+import * as solarwindsExtended from '../../src/content/attacks/solarwinds/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -238,6 +239,7 @@ const extendedModules = [
   ['notpetya-extended', notpetyaExtended],
   ['mirai-extended', miraiExtended],
   ['bluekeep-extended', bluekeepExtended],
+  ['solarwinds-extended', solarwindsExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

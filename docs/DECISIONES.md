@@ -268,3 +268,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de heartbleed
 
 - 18 pasos (9:18). Sin fuentes nuevas; El vector de Community Health Systems queda como no confirmado; el detenido en Canadá es un acusado sin desenlace conocido. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de morris
+
+- 20 pasos (10:02). Sin fuentes nuevas; La sentencia, el recurso y los costes por instalación vienen de Kehoe (fuente secundaria) y se marcan así. Pendiente: QA visual paso a paso en móvil.

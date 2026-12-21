@@ -96,7 +96,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'build',
     duration: 14,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     camera: [
       { at: 0, zoom: 0.94 },
       { at: 14, zoom: 1.04 },
@@ -122,7 +122,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'sleep',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'installed', tone: 'ok' },
       { type: 'line', at: 2.6, key: 'wait', tone: 'warn' },
@@ -145,6 +145,7 @@ export const steps: Cinematic['steps'] = [
     duration: 13,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'fireeye', date: '2020-12-08' },
         { id: 'directive', date: '2020-12-13' },
@@ -170,7 +171,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'cleanup',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.5, key: 'order', tone: 'warn' },
       { type: 'line', at: 2.6, key: 'versions', tone: 'warn' },
@@ -185,6 +186,7 @@ export const steps: Cinematic['steps'] = [
     duration: 12,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'statement', date: '2020-12-16' },
         { id: 'sanctions', date: '2021-04-15' },

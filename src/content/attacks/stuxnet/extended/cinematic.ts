@@ -468,6 +468,7 @@ export const steps: Cinematic['steps'] = [
     duration: 34,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'jun17', date: '2010-06-17' },
         { id: 'jul16', date: '2010-07-16' },
@@ -489,7 +490,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'puzzle',
     duration: 32,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 1, key: 'flaws', tone: 'warn' },
       { type: 'line', at: 6, key: 'signed', tone: 'warn' },

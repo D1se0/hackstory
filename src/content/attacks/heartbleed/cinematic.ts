@@ -86,7 +86,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'notrace',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     actions: [
       { type: 'line', at: 0.5, key: 'request', tone: 'warn' },
       { type: 'line', at: 2.6, key: 'logs', tone: 'ok' },
@@ -168,7 +168,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'patch',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.5, key: 'advisory', tone: 'ok' },
       { type: 'line', at: 2.6, key: 'versions', tone: 'warn' },
@@ -247,7 +247,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'funding',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'volunteers', tone: 'warn' },
       { type: 'line', at: 2.8, key: 'everywhere', tone: 'danger' },

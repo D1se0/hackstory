@@ -55,7 +55,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'darkside',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     actions: [
       { type: 'line', at: 0.5, key: 'inside', tone: 'warn' },
       { type: 'line', at: 2.6, key: 'deploy', tone: 'danger' },
@@ -113,7 +113,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'pay',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'decide', tone: 'warn' },
       { type: 'line', at: 2.8, key: 'amount', tone: 'warn' },
@@ -171,7 +171,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'directive',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.5, key: 'tsa', tone: 'ok' },
       { type: 'line', at: 2.6, key: 'report', tone: 'ok' },

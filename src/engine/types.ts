@@ -47,8 +47,12 @@ export type Scene =
       nodes: readonly { id: string; kind: NodeKind; x: number; y: number }[];
       links: readonly (readonly [string, string])[];
     }
-  /** `terminal.title` */
-  | { type: 'terminal' }
+  /**
+   * `terminal.title`. `skin` cambia el aspecto sin tocar el contenido: consola (por
+   * defecto), registro numerado, aviso oficial sobre papel, memorando tipográfico o
+   * conversación (las líneas con `prompt` van a la derecha).
+   */
+  | { type: 'terminal'; skin?: 'console' | 'log' | 'notice' | 'memo' | 'chat' }
   /** `files.<id>`, `processes.<id>` */
   | {
       type: 'machine';
@@ -58,7 +62,12 @@ export type Scene =
   /** `ransom.*`; `countdown` en segundos (sin él, no hay cuenta atrás). */
   | { type: 'ransom'; countdown?: number }
   /** `milestones.<id>`; fecha ISO, opcional si la lista no es cronológica. */
-  | { type: 'timeline'; milestones: readonly { id: string; date?: string }[] }
+  | {
+      type: 'timeline';
+      milestones: readonly { id: string; date?: string }[];
+      /** `rail` (por defecto): raíl horizontal; `ledger`: libro de fechas en vertical. */
+      layout?: 'rail' | 'ledger';
+    }
   /**
    * Desbordamiento de memoria explicado como concepto: `memory.*`. La acción
    * `progress` con clave `incoming` llena las celdas; el estado `protected` de

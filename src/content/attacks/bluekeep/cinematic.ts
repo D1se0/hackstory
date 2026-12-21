@@ -142,7 +142,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'module',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     actions: [
       { type: 'line', at: 0.5, key: 'tool', tone: 'warn' },
       { type: 'line', at: 2.6, key: 'crashes', tone: 'danger' },
@@ -239,6 +239,7 @@ export const steps: Cinematic['steps'] = [
     duration: 13,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'patch', date: '2019-05-14' },
         { id: 'module', date: '2019-09-06' },
@@ -257,7 +258,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'warning',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'miners', tone: 'warn' },
       { type: 'line', at: 2.6, key: 'noransom', tone: 'ok' },

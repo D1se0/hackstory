@@ -28,7 +28,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'scan',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     camera: [
       { at: 0, zoom: 0.94 },
       { at: 12, zoom: 1.04 },
@@ -193,6 +193,7 @@ export const steps: Cinematic['steps'] = [
     duration: 14,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'wave1' },
         { id: 'twitter' },
@@ -235,7 +236,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'variants',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'public', tone: 'warn' },
       { type: 'line', at: 2.4, key: 'variants', tone: 'danger' },

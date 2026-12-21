@@ -70,7 +70,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'shortcut',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     camera: [
       { at: 0, zoom: 0.94 },
       { at: 13, zoom: 1.04 },
@@ -157,7 +157,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'target',
     duration: 14,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.6, duration: 1.4, key: 'siemens', prompt: true },
       { type: 'line', at: 2.8, duration: 1.4, key: 'controller', prompt: true },
@@ -260,6 +260,7 @@ export const steps: Cinematic['steps'] = [
     duration: 13,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'sample', date: '2009-06-01' },
         { id: 'found', date: '2010-06-17' },

@@ -68,7 +68,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'outbreak',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     camera: [
       { at: 0, zoom: 0.94 },
       { at: 12, zoom: 1.04 },
@@ -308,6 +308,7 @@ export const steps: Cinematic['steps'] = [
     duration: 12,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'patch', date: '2017-03-14' },
         { id: 'leak', date: '2017-04-14' },
@@ -330,6 +331,7 @@ export const steps: Cinematic['steps'] = [
     duration: 11,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'attack', date: '2017-05-12' },
         { id: 'governments', date: '2017-12-19' },

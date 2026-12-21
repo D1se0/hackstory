@@ -101,7 +101,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'bug',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     camera: [
       { at: 0, zoom: 0.94 },
       { at: 13, zoom: 1.04 },
@@ -176,7 +176,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'damage',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'nodata', tone: 'ok' },
       { type: 'line', at: 2.6, key: 'time', tone: 'warn' },
@@ -189,7 +189,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'trial',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.5, key: 'nolaw', tone: 'warn' },
       { type: 'line', at: 2.8, key: 'convicted', tone: 'danger' },

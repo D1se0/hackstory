@@ -34,7 +34,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'bait',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'chat' },
     actions: [
       { type: 'line', at: 0.5, key: 'from', tone: 'ok' },
       { type: 'line', at: 2.6, key: 'subject', tone: 'warn' },
@@ -97,7 +97,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'damage',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     actions: [
       { type: 'line', at: 0.5, key: 'mailall', tone: 'danger' },
       { type: 'line', at: 2.6, key: 'channels', tone: 'warn' },
@@ -128,7 +128,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'federal',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.5, key: 'mostagencies', tone: 'danger' },
       { type: 'line', at: 2.6, key: 'fourteen', tone: 'warn' },
@@ -168,7 +168,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'cost',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, key: 'range', tone: 'warn' },
       { type: 'line', at: 2.8, key: 'nobasis', tone: 'warn' },
@@ -231,7 +231,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'law',
     duration: 13,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.5, key: 'theft', tone: 'warn' },
       { type: 'line', at: 2.8, key: 'dropped', tone: 'ok' },

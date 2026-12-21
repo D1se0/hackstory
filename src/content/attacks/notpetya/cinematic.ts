@@ -51,7 +51,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'update',
     duration: 12,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'log' },
     camera: [
       { at: 0, zoom: 0.94 },
       { at: 12, zoom: 1.04 },
@@ -117,7 +117,7 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'nopay',
     duration: 14,
-    scene: { type: 'terminal' },
+    scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.5, duration: 1.4, key: 'pay', prompt: true },
       { type: 'line', at: 2.6, duration: 1.6, key: 'proof', prompt: true },
@@ -198,6 +198,7 @@ export const steps: Cinematic['steps'] = [
     duration: 13,
     scene: {
       type: 'timeline',
+      layout: 'ledger',
       milestones: [
         { id: 'attack', date: '2017-06-27' },
         { id: 'governments', date: '2018-02-15' },

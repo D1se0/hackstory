@@ -14,6 +14,40 @@ export function TimelineScene({ step, scene, local, text, reduced }: SceneProps<
     return Math.max(reached, (i + enter) / scene.milestones.length);
   }, 0);
 
+  if (scene.layout === 'ledger') {
+    const day = new Intl.DateTimeFormat(i18n.language, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    return (
+      <ol className="cine-ledger">
+        {scene.milestones.map((milestone) => {
+          const { state, age } = stateOf(step.actions, local, milestone.id);
+          const enter = state === 'healthy' ? 0 : reduced ? 1 : easeOut(clamp01(age / 0.8));
+          return (
+            <li
+              key={milestone.id}
+              data-state={state}
+              style={{
+                opacity: 0.18 + enter * 0.82,
+                transform: reduced ? undefined : `translateX(${(1 - enter) * 40}px)`,
+              }}
+            >
+              {milestone.date ? (
+                <time dateTime={milestone.date}>{day.format(new Date(milestone.date))}</time>
+              ) : (
+                <span aria-hidden="true" />
+              )}
+              <p>{text(`milestones.${milestone.id}`)}</p>
+            </li>
+          );
+        })}
+      </ol>
+    );
+  }
+
   return (
     <ol className="cine-milestones">
       <li className="cine-rail" aria-hidden="true">

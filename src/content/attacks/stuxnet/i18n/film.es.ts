@@ -184,28 +184,18 @@ export const filmEs = {
     pakistan: 'Pakistán',
   },
   nodes: {
-    internet: 'Internet',
-    office: 'Oficina',
-    engineering: 'Equipo de ingeniería',
-    plc: 'Autómata (PLC)',
-    centrifuges: 'Centrifugadoras',
-    contractor: 'Contratista',
-    usb: 'Memoria USB',
     realtek: 'Firma de Realtek',
     jmicron: 'Firma de JMicron',
     driver: 'Controlador falso',
     windows: 'Windows',
-    first: 'Primer equipo',
-    printer: 'Cola de impresión',
-    shared: 'Carpetas de red',
-    project: 'Proyecto Step 7',
-    engineer: 'Ingeniero',
     usa: 'EE. UU. (según prensa)',
     israel: 'Israel (según prensa)',
     weapon: 'Stuxnet',
     natanz: 'Natanz',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     plug: 'Alguien conecta una memoria USB',
     browse: 'Abre la carpeta para ver qué hay',
@@ -219,15 +209,26 @@ export const filmEs = {
     no: 'Si no encaja: no sabotear y seguir copiándose',
     yes: 'Encaja: objetivo encontrado',
   },
-  progress: { match: 'Comparando la instalación' },
-  counters: { hosts: 'equipos infectados', replaced: 'centrifugadoras (estimación)' },
+  progress: {
+    match: 'Comparando la instalación',
+  },
+  counters: {
+    hosts: 'equipos infectados',
+    replaced: 'centrifugadoras (estimación)',
+  },
   control: {
     real: 'Lo que pasa en la sala de máquinas',
     screen: 'Lo que ve el operador',
     live: 'Lecturas en directo',
     looping: 'Grabación repetida en bucle',
-    pressure: { label: 'Presión (100 = normal)', unit: '%' },
-    speed: { label: 'Frecuencia de los motores', unit: 'Hz' },
+    pressure: {
+      label: 'Presión (100 = normal)',
+      unit: '%',
+    },
+    speed: {
+      label: 'Frecuencia de los motores',
+      unit: 'Hz',
+    },
   },
   milestones: {
     sample: 'Muestra más antigua conocida',
@@ -246,10 +247,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      zerodays: { value: '{{n, number}}', label: 'vulnerabilidades de día cero' },
-      hosts: { value: '~{{n, number}}', label: 'equipos infectados' },
-      iran: { value: '~{{n, number}} %', label: 'de ellos, en Irán' },
-      centrifuges: { value: '~{{n, number}}', label: 'centrifugadoras sustituidas (estimación)' },
+      zerodays: {
+        value: '{{n, number}}',
+        label: 'vulnerabilidades de día cero',
+      },
+      hosts: {
+        value: '~{{n, number}}',
+        label: 'equipos infectados',
+      },
+      iran: {
+        value: '~{{n, number}} %',
+        label: 'de ellos, en Irán',
+      },
+      centrifuges: {
+        value: '~{{n, number}}',
+        label: 'centrifugadoras sustituidas (estimación)',
+      },
     },
     lessons: {
       physical: 'Un programa puede romper máquinas reales.',
@@ -264,6 +277,62 @@ export const filmEs = {
       integrity: 'Compara periódicamente la lógica de los autómatas con la de referencia.',
       sensors: 'Mantén protecciones y mediciones que el software de control no pueda tocar.',
       suppliers: 'Acuerda y comprueba la seguridad de contratistas y proveedores.',
+    },
+  },
+  flow: {
+    web: {
+      name: 'Internet',
+      desc: 'Sin camino directo hasta la planta.',
+    },
+    engineering: {
+      name: 'Ordenadores de ingeniería',
+      desc: 'Windows con el software Step 7 de Siemens, a menudo portátiles.',
+    },
+    plcs: {
+      name: 'Autómatas (PLC)',
+      desc: 'Se programan desde esos equipos.',
+    },
+    machines: {
+      name: 'Las máquinas',
+      desc: 'Los autómatas mueven válvulas y motores.',
+    },
+  },
+  docs: {
+    third: {
+      title: 'Lo más aceptado',
+      stamp: 'Hipótesis',
+      l1: 'Llegó a través de terceros con acceso a la planta.',
+      l2: 'Symantec rastreó las infecciones hasta cinco organizaciones.',
+      l3: 'No se ha confirmado cómo entró.',
+    },
+    dutch: {
+      title: 'Otra versión',
+      stamp: 'No confirmado',
+      l1: 'De Volkskrant (2024): un ingeniero reclutado por la inteligencia neerlandesa.',
+      l2: 'Según una fuente anónima, habría ayudado a introducirlo.',
+      l3: 'Otros expertos lo ponen en duda.',
+    },
+  },
+  cards: {
+    zerodays: {
+      kicker: 'Fallos que el fabricante no conocía',
+      main: '4',
+      caption:
+        'Usar cuatro «días cero» a la vez era algo nunca visto y señal de un atacante con muchos medios (el recuento se discute).',
+    },
+  },
+  layers: {
+    engineer: {
+      name: 'El ingeniero',
+      desc: 'Pide ver el programa del autómata.',
+    },
+    library: {
+      name: 'La biblioteca sustituida',
+      desc: 'Filtra lo que se lee y se escribe: enseña la versión original.',
+    },
+    controller: {
+      name: 'El autómata',
+      desc: 'Ejecuta el programa modificado.',
     },
   },
 };

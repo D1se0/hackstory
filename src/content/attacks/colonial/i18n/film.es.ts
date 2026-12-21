@@ -156,27 +156,9 @@ export const filmEs = {
     },
   },
   nodes: {
-    refinery: 'Refinerías del Golfo',
-    line: 'Oleoducto',
-    terminal: 'Terminal de distribución',
-    airport: 'Aeropuerto',
-    stations: 'Gasolineras',
-    office: 'Oficinas',
-    billing: 'Facturación',
-    wall: 'Separación TI / TO',
-    control: 'Control del oleoducto',
-    pumps: 'Bombas y válvulas',
-    intruder: 'Atacante',
-    oldvpn: 'Acceso remoto antiguo',
-    itnetwork: 'Red informática',
     itsystems: 'Sistemas informáticos',
     decision: 'Decisión de parar',
     opsystems: 'Control del oleoducto',
-    pipeline: 'Oleoducto parado',
-    depot: 'Depósito',
-    station1: 'Gasolinera',
-    station2: 'Gasolinera',
-    station3: 'Gasolinera',
     colonial: 'Colonial',
     wallet: 'Cartera de bitcoin',
     fbi: 'FBI',
@@ -185,7 +167,9 @@ export const filmEs = {
     unknown: 'Acceso olvidado',
     inventory: 'Inventario',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     inside: 'Los atacantes están dentro de la red de oficina',
     deploy: 'Lanzan el ransomware DarkSide',
@@ -201,7 +185,6 @@ export const filmEs = {
     review: 'Revisar prácticas e informar de carencias en 30 días',
   },
   counters: {
-    miles: 'millas de oleoducto (aproximado)',
     recovered: 'bitcoin recuperados por el DOJ',
   },
   ransom: {
@@ -224,9 +207,18 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      miles: { value: '~{{n, number}}', label: 'millas de oleoducto (prensa)' },
-      days: { value: '{{n, number}}', label: 'días hasta reanudar el servicio' },
-      btc: { value: '~{{n, number}}', label: 'bitcoin pagados (unos 4,4 millones de dólares)' },
+      miles: {
+        value: '~{{n, number}}',
+        label: 'millas de oleoducto (prensa)',
+      },
+      days: {
+        value: '{{n, number}}',
+        label: 'días hasta reanudar el servicio',
+      },
+      btc: {
+        value: '~{{n, number}}',
+        label: 'bitcoin pagados (unos 4,4 millones de dólares)',
+      },
       recovered: {
         value: '{{n, number}}',
         label: 'bitcoin recuperados por el DOJ (unos 2,3 millones)',
@@ -245,6 +237,45 @@ export const filmEs = {
       backups: 'Haz copias aisladas y pruébalas.',
       manual: 'Practica operar sin los sistemas informáticos.',
       report: 'Notifica pronto a las autoridades.',
+    },
+  },
+  cards: {
+    artery: {
+      kicker: 'Una de las mayores redes de oleoductos',
+      main: '8.850 km',
+      caption:
+        'Más de 5.500 millas según la prensa, con cerca del 45 % del combustible de la costa este (estimación).',
+    },
+  },
+  layers: {
+    it: {
+      name: 'Tecnología de la información (TI)',
+      desc: 'Correo, facturación y ordenadores de oficina.',
+    },
+    ot: {
+      name: 'Tecnología operativa (TO)',
+      desc: 'Equipos que gobiernan bombas y válvulas. Debe estar separada de la anterior.',
+    },
+  },
+  flow: {
+    oldvpn: {
+      name: 'Un acceso antiguo',
+      desc: 'Un perfil VPN sin segundo factor y que nadie tenía localizado.',
+    },
+    itnet: {
+      name: 'La red de TI',
+      desc: 'Entran con una contraseña válida.',
+    },
+    shut: {
+      name: 'El oleoducto, parado',
+      desc: 'Los sistemas de control no estaban afectados; se cierra por precaución.',
+    },
+  },
+  grid: {
+    stations: {
+      title: 'Gasolineras (esquema ilustrativo)',
+      ok: 'Con combustible',
+      damaged: 'Sin existencias',
     },
   },
 };

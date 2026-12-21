@@ -175,25 +175,9 @@ export const filmEs = {
     korea: 'Corea del Sur',
     ovh: 'OVH (Francia)',
   },
-  nodes: {
-    camera: 'Cámara',
-    recorder: 'Grabador de vídeo',
-    router: 'Router',
-    internet: 'Internet',
-    owner: 'Quien controla la botnet',
-    server: 'Servidor de control',
-    bot1: 'Cámara infectada',
-    bot2: 'Router infectado',
-    bot3: 'Cámara infectada',
-    victim: 'Víctima',
-    you: 'Tu navegador',
-    directory: 'Servicio de nombres (DNS)',
-    siteA: 'Sitio A',
-    siteB: 'Sitio B',
-    siteC: 'Sitio C',
-    bots: 'Aparatos infectados',
+  terminal: {
+    title: 'consola explicativa',
   },
-  terminal: { title: 'consola explicativa' },
   lines: {
     seek: 'Busca aparatos con acceso remoto abierto',
     try: 'Prueba una lista corta de contraseñas de fábrica',
@@ -206,7 +190,9 @@ export const filmEs = {
     liberia: 'La telefónica de Liberia Lonestar Cell, la más atacada',
     still: 'Algunas variantes añaden fallos de routers',
   },
-  progress: { infect: 'Aparatos infectados' },
+  progress: {
+    infect: 'Aparatos infectados',
+  },
   counters: {
     devices: 'dispositivos infectados',
     gbps: 'gigabits por segundo',
@@ -244,10 +230,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      peak: { value: '{{n, number}}', label: 'infecciones en su pico, a finales de 2016' },
-      krebs: { value: '+{{n, number}} Gbps', label: 'contra KrebsOnSecurity (CISA)' },
-      ovh: { value: '+{{n, number}} Gbps', label: 'al menos, contra OVH (CISA)' },
-      dyn: { value: '{{n, number}}', label: 'direcciones atacando a Dyn (estudio de USENIX)' },
+      peak: {
+        value: '{{n, number}}',
+        label: 'infecciones en su pico, a finales de 2016',
+      },
+      krebs: {
+        value: '+{{n, number}} Gbps',
+        label: 'contra KrebsOnSecurity (CISA)',
+      },
+      ovh: {
+        value: '+{{n, number}} Gbps',
+        label: 'al menos, contra OVH (CISA)',
+      },
+      dyn: {
+        value: '{{n, number}}',
+        label: 'direcciones atacando a Dyn (estudio de USENIX)',
+      },
     },
     lessons: {
       password: 'Una contraseña de fábrica es una puerta abierta.',
@@ -262,6 +260,41 @@ export const filmEs = {
       upnp: 'Desactiva UPnP en el router si no lo necesitas.',
       segment: 'Pon los aparatos «inteligentes» en una red aparte.',
       buy: 'Compra a fabricantes que publiquen actualizaciones.',
+    },
+  },
+  grid: {
+    devices: {
+      title: 'Cámaras, grabadores y routers conectados (esquema ilustrativo)',
+      ok: 'Contraseña cambiada',
+      infected: 'Contraseña de fábrica',
+    },
+  },
+  layers: {
+    c2: {
+      name: 'Servidor de control',
+      desc: 'Da una orden.',
+    },
+    swarm: {
+      name: 'Miles de aparatos',
+      desc: 'Ninguno hace mucho por sí solo.',
+    },
+    victim: {
+      name: 'El objetivo',
+      desc: 'Recibe tanto tráfico que no puede atender a nadie más.',
+    },
+  },
+  flow: {
+    browser: {
+      name: 'Tu navegador',
+      desc: 'Pregunta dónde está la web que quieres.',
+    },
+    names: {
+      name: 'Servicio de nombres (DNS)',
+      desc: 'Traduce el nombre en una dirección. Dyn era uno de ellos.',
+    },
+    site: {
+      name: 'La web',
+      desc: 'Sigue funcionando, pero si el servicio de nombres cae, nadie llega.',
     },
   },
 };

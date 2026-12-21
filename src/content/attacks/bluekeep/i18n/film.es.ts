@@ -167,10 +167,7 @@ export const filmEs = {
     },
   },
   nodes: {
-    admin: 'Administrador',
     internet: 'Internet',
-    office: 'Servidor de la oficina',
-    supplier: 'Equipo del proveedor',
     stranger: 'Desconocido',
     login: 'Inicio de sesión',
     server: 'Servidor remoto',
@@ -180,25 +177,18 @@ export const filmEs = {
     pc3: 'Equipo C',
     pc4: 'Equipo D',
     pc5: 'Equipo E',
-    scanner: 'Investigador',
-    open1: 'Servidor expuesto',
-    open2: 'Servidor expuesto',
-    open3: 'Servidor expuesto',
     operator: 'Operador del ataque',
     list: 'Lista de equipos',
     target1: 'Equipo de la lista',
     target2: 'Equipo de la lista',
     target3: 'Equipo de la lista',
-    infected: 'Servidor atacado',
-    neighbor1: 'Vecino A',
-    neighbor2: 'Vecino B',
     company: 'Empresa',
     patched: 'Servidor parcheado',
     box: 'Equipo olvidado',
-    attacker: 'Atacante',
-    guard: 'Identificación previa (NLA)',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     date: '14 de mayo de 2019: Microsoft publica la corrección',
     legacy: 'También para Windows XP y Server 2003, ya sin soporte',
@@ -215,7 +205,6 @@ export const filmEs = {
     traces: 'Y se puede aprovechar sin dejar rastros evidentes',
   },
   counters: {
-    vulnerable: 'equipos vulnerables expuestos (estimación)',
     days: 'días entre el parche y los primeros ataques masivos',
   },
   milestones: {
@@ -235,13 +224,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      exposed: { value: '~{{n, number}}', label: 'equipos vulnerables vistos desde internet' },
-      days: { value: '{{n, number}}', label: 'días entre el parche y el primer ataque masivo' },
+      exposed: {
+        value: '~{{n, number}}',
+        label: 'equipos vulnerables vistos desde internet',
+      },
+      days: {
+        value: '{{n, number}}',
+        label: 'días entre el parche y el primer ataque masivo',
+      },
       crashes: {
         value: '{{n, number}}',
         label: 'cierres diarios del servicio tras el módulo público',
       },
-      nla: { value: '{{n, number}}', label: 'equipos con NLA, que no se pudieron comprobar' },
+      nla: {
+        value: '{{n, number}}',
+        label: 'equipos con NLA, que no se pudieron comprobar',
+      },
     },
     lessons: {
       window: 'El tiempo entre el parche y el ataque es margen: úsalo.',
@@ -256,6 +254,43 @@ export const filmEs = {
       inventory: 'Mantén un inventario de lo que se ve desde fuera.',
       replace: 'Sustituye o aísla los sistemas sin soporte.',
       watch: 'Vigila reinicios, bloqueos y accesos anómalos.',
+    },
+  },
+  cards: {
+    port: {
+      kicker: 'El puerto del escritorio remoto',
+      main: '3389',
+      caption:
+        'Se conoce como RDP. Antes de BlueKeep ya era una vía de entrada habitual para los atacantes, normalmente adivinando contraseñas.',
+    },
+    exposed: {
+      kicker: 'Equipos vulnerables a la vista',
+      main: '950.000',
+      caption:
+        'Estimación de Robert Graham (Errata Security) tras repetir el escaneo. Algunos podían ser señuelos, y los que exigían NLA no se podían comprobar.',
+    },
+  },
+  docs: {
+    analysis: {
+      title: 'Un ataque, no un gusano',
+      stamp: 'Análisis',
+      l1: 'El tráfico no mostró autopropagación.',
+      l2: 'El servidor que atacaba tomaba las direcciones de una lista.',
+      l3: 'Por qué no se llegó a un gusano no está establecido en las fuentes consultadas.',
+    },
+  },
+  flow: {
+    intruder: {
+      name: 'Un atacante',
+      desc: 'Sin credenciales válidas.',
+    },
+    gate: {
+      name: 'NLA',
+      desc: 'Pide la identidad antes de dejar pasar.',
+    },
+    service: {
+      name: 'El servicio vulnerable',
+      desc: 'Ni siquiera llega a hablar con quien no se ha identificado.',
     },
   },
 };

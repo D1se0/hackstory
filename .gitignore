@@ -7,3 +7,9 @@ lighthouse-report*
 *.tsbuildinfo
 .env*.local
 .claude/settings.local.json
+
+# Skills instaladas con `npx skills` (herramientas locales)
+.agents/
+.claude/skills/
+agent/
+skills-lock.json

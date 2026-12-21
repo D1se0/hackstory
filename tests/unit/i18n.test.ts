@@ -104,6 +104,19 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
         for (let n = 1; n <= page.lines; n++) keys.push(`docs.${page.id}.l${n}`);
       }
     }
+    if (scene.type === 'chart') {
+      keys.push(...['title', 'from', 'to'].map((k) => `charts.${scene.id}.${k}`));
+      for (const mark of scene.marks ?? []) keys.push(`charts.${scene.id}.${mark.id}`);
+    }
+    if (scene.type === 'flow') {
+      for (const id of scene.stages) keys.push(`flow.${id}.name`, `flow.${id}.desc`);
+    }
+    if (scene.type === 'inbox') {
+      keys.push('inbox.title');
+      for (const id of scene.messages) {
+        keys.push(...['from', 'subject', 'preview'].map((k) => `inbox.${id}.${k}`));
+      }
+    }
     if (scene.type === 'card') {
       keys.push(...['kicker', 'main', 'caption'].map((k) => `cards.${scene.id}.${k}`));
     }

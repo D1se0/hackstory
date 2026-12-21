@@ -4,3 +4,7 @@ test-results
 playwright-report
 package-lock.json
 PROMPT_CLAUDE_CODE_CIBERATAQUES.md
+.agents
+.claude
+agent
+skills-lock.json

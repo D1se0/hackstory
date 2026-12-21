@@ -166,26 +166,9 @@ export const filmEs = {
     netherlands: 'Países Bajos',
     usa: 'EE. UU.',
   },
-  nodes: {
-    attacker: 'Atacantes',
-    vendor: 'Servidor de M.E.Doc',
-    company1: 'Empresa A',
-    company2: 'Empresa B',
-    company3: 'Empresa C',
-    first: 'Primer equipo',
-    old1: 'Servidor antiguo',
-    old2: 'Sin parchear',
-    patched: 'Parcheado',
-    password: 'Credenciales',
-    domain: 'Controlador de dominio',
-    everything: 'Toda la red',
-    odesa: 'Oficina en Odesa',
-    global: 'Red mundial',
-    ports: 'Puertos',
-    directory: 'Usuarios',
-    ghana: 'Servidor en Ghana',
+  terminal: {
+    title: 'consola explicativa',
   },
-  terminal: { title: 'consola explicativa' },
   lines: {
     date: '27 de junio de 2017',
     available: 'El programa de impuestos busca actualizaciones',
@@ -199,8 +182,14 @@ export const filmEs = {
     nokey: 'Nadie puede devolver los archivos',
     wiper: 'No era un secuestro: era destrucción',
   },
-  progress: { install: 'Instalando la actualización', check: 'Reparando el sistema de archivos…' },
-  counters: { countries: 'países', billion: 'miles de millones de $ (estimación)' },
+  progress: {
+    install: 'Instalando la actualización',
+    check: 'Reparando el sistema de archivos…',
+  },
+  counters: {
+    countries: 'países',
+    billion: 'miles de millones de $ (estimación)',
+  },
   disk: {
     boot: 'Registro de arranque',
     index: 'Índice de archivos',
@@ -236,10 +225,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      countries: { value: '+{{n, number}}', label: 'países además de Ucrania' },
-      machines: { value: '+{{n, number}}', label: 'equipos en Ucrania' },
-      damage: { value: '+{{n, number}} M$', label: 'en daños (estimación)' },
-      maersk: { value: '{{n, number}}', label: 'ordenadores reinstalados en Maersk' },
+      countries: {
+        value: '+{{n, number}}',
+        label: 'países además de Ucrania',
+      },
+      machines: {
+        value: '+{{n, number}}',
+        label: 'equipos en Ucrania',
+      },
+      damage: {
+        value: '+{{n, number}} M$',
+        label: 'en daños (estimación)',
+      },
+      maersk: {
+        value: '{{n, number}}',
+        label: 'ordenadores reinstalados en Maersk',
+      },
     },
     lessons: {
       supply: 'Una actualización de confianza puede ser la puerta de entrada.',
@@ -254,6 +255,44 @@ export const filmEs = {
       backup: 'Guarda copias desconectadas, incluidos los servidores de identidad.',
       vendors: 'Controla qué puede hacer el software de tus proveedores.',
       plan: 'Ensaya cómo reconstruir la red desde cero.',
+    },
+  },
+  flow: {
+    dev: {
+      name: 'El proveedor',
+      desc: 'Los atacantes entran en la empresa de M.E.Doc, desde el 14 de abril según CISA.',
+    },
+    update: {
+      name: 'La actualización',
+      desc: 'Lleva escondida una puerta trasera (ESET la halló en abril, mayo y junio).',
+    },
+    clients: {
+      name: 'Los clientes',
+      desc: 'La instalan con confianza, como cualquier otra.',
+    },
+  },
+  cards: {
+    weeks: {
+      kicker: 'Después de WannaCry',
+      main: '6 semanas',
+      caption:
+        'Seguía habiendo equipos sin el parche MS17-010, publicado el 14 de marzo de 2017. Pero esta vez actualizar no bastaba.',
+    },
+  },
+  docs: {
+    keys: {
+      title: 'Con tus propias llaves',
+      stamp: 'Credenciales',
+      l1: 'Roba las contraseñas guardadas en la memoria.',
+      l2: 'Entra en equipos ya parcheados como si fuera un administrador.',
+      l3: 'Por eso actualizar no bastaba.',
+    },
+  },
+  grid: {
+    servers: {
+      title: 'Servidores de identidad del grupo (esquema ilustrativo)',
+      ok: 'El de Ghana, desconectado',
+      damaged: 'Caídos',
     },
   },
 };

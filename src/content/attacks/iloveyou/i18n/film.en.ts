@@ -160,21 +160,11 @@ export const filmEn = {
     },
   },
   nodes: {
-    friend: 'An acquaintance',
-    mailserver: 'Mail server',
-    you: 'You',
-    user: 'User',
-    document: 'Attachment',
-    system: 'Computer',
     victim: 'Infected computer',
     book: 'Address book',
     contact1: 'Contact',
     contact2: 'Contact',
     contact3: 'Contact',
-    origin: 'First source',
-    firms: 'Companies',
-    agencies: 'Public agencies',
-    homes: 'Homes',
     center: 'Alert center',
     alertweb: 'Public notice',
     late: 'Agencies warned',
@@ -187,7 +177,9 @@ export const filmEn = {
     message: 'Unexpected message',
     pause: 'Confirm before opening',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     from: 'A message arrives from someone you know',
     subject: 'Subject: “ILOVEYOU”',
@@ -210,9 +202,6 @@ export const filmEn = {
     nolaw: 'The Philippines had no specific computer-crime law',
     retro: 'The new June law could not be applied to earlier events',
   },
-  counters: {
-    systems: 'systems affected (CERT/CC, 4 May, 2 pm)',
-  },
   milestones: {
     outbreak: '4 May: the outbreak',
     raid: '8 May: search in Manila',
@@ -230,9 +219,18 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      hosts: { value: '>{{n, number}}', label: 'internet hosts (GAO, 4 May)' },
-      reports: { value: '>{{n, number}}', label: 'direct reports to CERT/CC on day one' },
-      agencies: { value: '≥{{n, number}}', label: 'federal agencies, reportedly (GAO)' },
+      hosts: {
+        value: '>{{n, number}}',
+        label: 'internet hosts (GAO, 4 May)',
+      },
+      reports: {
+        value: '>{{n, number}}',
+        label: 'direct reports to CERT/CC on day one',
+      },
+      agencies: {
+        value: '≥{{n, number}}',
+        label: 'federal agencies, reportedly (GAO)',
+      },
       messages: {
         value: '{{n, number}}',
         label: 'messages received by a single body (to 10 May)',
@@ -251,6 +249,48 @@ export const filmEn = {
       detect: 'Alert when many identical emails arrive at once.',
       offline: 'Have an alternative route if email goes down.',
       training: 'Train users so doubting becomes a habit.',
+    },
+  },
+  inbox: {
+    title: 'Your inbox, year 2000 (illustrative)',
+    friend: {
+      from: 'A friend',
+      subject: 'Look what I am sending you',
+      preview: 'A message from someone you know.',
+    },
+    colleague: {
+      from: 'A coworker',
+      subject: 'Fwd: Thursday meeting',
+      preview: 'Nothing to raise suspicion.',
+    },
+    boss: {
+      from: 'Your boss',
+      subject: 'Budget',
+      preview: 'You trusted whoever sent it.',
+    },
+  },
+  docs: {
+    seems: {
+      title: 'What it looked like',
+      stamp: 'To the user',
+      l1: 'A text document.',
+      l2: 'An attached “love letter”.',
+    },
+    is: {
+      title: 'What it was',
+      stamp: 'To the system',
+      l1: 'A program, and it ran as one.',
+      l2: 'It affected Windows with Windows Scripting Host enabled.',
+      l3: 'CERT/CC advised disabling it and not running scripts received by email.',
+    },
+  },
+  charts: {
+    day: {
+      title: 'Systems affected on 4 May 2000 (illustrative curve)',
+      from: 'Morning',
+      to: 'Evening',
+      cert: '14:00 · over 300,000 systems (CERT/CC)',
+      gao: '18:00 · over 420,000 computers (GAO)',
     },
   },
 };

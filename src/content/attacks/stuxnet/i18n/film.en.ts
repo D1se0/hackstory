@@ -183,28 +183,18 @@ export const filmEn = {
     pakistan: 'Pakistan',
   },
   nodes: {
-    internet: 'Internet',
-    office: 'Office',
-    engineering: 'Engineering PC',
-    plc: 'Controller (PLC)',
-    centrifuges: 'Centrifuges',
-    contractor: 'Contractor',
-    usb: 'USB stick',
     realtek: 'Realtek signature',
     jmicron: 'JMicron signature',
     driver: 'Fake driver',
     windows: 'Windows',
-    first: 'First computer',
-    printer: 'Print spooler',
-    shared: 'Network shares',
-    project: 'Step 7 project',
-    engineer: 'Engineer',
     usa: 'US (per press)',
     israel: 'Israel (per press)',
     weapon: 'Stuxnet',
     natanz: 'Natanz',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     plug: 'Someone plugs in a USB stick',
     browse: 'They open the folder to see what is inside',
@@ -218,15 +208,26 @@ export const filmEn = {
     no: 'No match: do not sabotage, keep copying',
     yes: 'Match: target found',
   },
-  progress: { match: 'Comparing the installation' },
-  counters: { hosts: 'infected computers', replaced: 'centrifuges (estimate)' },
+  progress: {
+    match: 'Comparing the installation',
+  },
+  counters: {
+    hosts: 'infected computers',
+    replaced: 'centrifuges (estimate)',
+  },
   control: {
     real: 'What happens in the machine hall',
     screen: 'What the operator sees',
     live: 'Live readings',
     looping: 'Recording replayed in a loop',
-    pressure: { label: 'Pressure (100 = normal)', unit: '%' },
-    speed: { label: 'Motor frequency', unit: 'Hz' },
+    pressure: {
+      label: 'Pressure (100 = normal)',
+      unit: '%',
+    },
+    speed: {
+      label: 'Motor frequency',
+      unit: 'Hz',
+    },
   },
   milestones: {
     sample: 'Oldest known sample',
@@ -245,10 +246,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      zerodays: { value: '{{n, number}}', label: 'zero-day vulnerabilities' },
-      hosts: { value: '~{{n, number}}', label: 'infected computers' },
-      iran: { value: '~{{n, number}}%', label: 'of them in Iran' },
-      centrifuges: { value: '~{{n, number}}', label: 'centrifuges replaced (estimate)' },
+      zerodays: {
+        value: '{{n, number}}',
+        label: 'zero-day vulnerabilities',
+      },
+      hosts: {
+        value: '~{{n, number}}',
+        label: 'infected computers',
+      },
+      iran: {
+        value: '~{{n, number}}%',
+        label: 'of them in Iran',
+      },
+      centrifuges: {
+        value: '~{{n, number}}',
+        label: 'centrifuges replaced (estimate)',
+      },
     },
     lessons: {
       physical: 'Software can break real machines.',
@@ -263,6 +276,62 @@ export const filmEn = {
       integrity: 'Regularly compare controller logic with the reference copy.',
       sensors: 'Keep safeguards and measurements the control software cannot touch.',
       suppliers: 'Agree on and verify contractors’ and suppliers’ security.',
+    },
+  },
+  flow: {
+    web: {
+      name: 'Internet',
+      desc: 'No direct path to the plant.',
+    },
+    engineering: {
+      name: 'Engineering computers',
+      desc: 'Windows with Siemens Step 7 software, often laptops.',
+    },
+    plcs: {
+      name: 'Controllers (PLC)',
+      desc: 'Programmed from those machines.',
+    },
+    machines: {
+      name: 'The machines',
+      desc: 'The controllers move valves and motors.',
+    },
+  },
+  docs: {
+    third: {
+      title: 'The most accepted view',
+      stamp: 'Hypothesis',
+      l1: 'It arrived through third parties with access to the plant.',
+      l2: 'Symantec traced infections to five organizations.',
+      l3: 'How it got in has not been confirmed.',
+    },
+    dutch: {
+      title: 'Another version',
+      stamp: 'Unconfirmed',
+      l1: 'De Volkskrant (2024): an engineer recruited by Dutch intelligence.',
+      l2: 'Per an anonymous source, he would have helped introduce it.',
+      l3: 'Other experts doubt it.',
+    },
+  },
+  cards: {
+    zerodays: {
+      kicker: 'Flaws the vendor did not know',
+      main: '4',
+      caption:
+        'Using four “zero-days” at once was unheard of and a sign of a well-resourced attacker (the count is disputed).',
+    },
+  },
+  layers: {
+    engineer: {
+      name: 'The engineer',
+      desc: 'Asks to see the controller’s program.',
+    },
+    library: {
+      name: 'The swapped library',
+      desc: 'Filters what is read and written: it shows the original version.',
+    },
+    controller: {
+      name: 'The controller',
+      desc: 'Runs the modified program.',
     },
   },
 };

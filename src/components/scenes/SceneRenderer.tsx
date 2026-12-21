@@ -2,11 +2,14 @@ import { cameraAt, IMPACT_SECONDS, impactAt } from '../../engine/timeline';
 import type { Scene, Step } from '../../engine/types';
 import { BotnetScene } from './BotnetScene';
 import { CardScene } from './CardScene';
+import { ChartScene } from './ChartScene';
 import { ControlScene } from './ControlScene';
 import { DefenseScene } from './DefenseScene';
 import { DiskScene } from './DiskScene';
 import { DossierScene } from './DossierScene';
+import { FlowScene } from './FlowScene';
 import { GlobalMapScene } from './GlobalMapScene';
+import { InboxScene } from './InboxScene';
 import { GridScene } from './GridScene';
 import { LayersScene } from './LayersScene';
 import { MachineScene } from './MachineScene';
@@ -52,6 +55,12 @@ function renderScene(scene: Scene, props: Common) {
       return <DossierScene {...props} scene={scene} />;
     case 'card':
       return <CardScene {...props} scene={scene} />;
+    case 'chart':
+      return <ChartScene {...props} scene={scene} />;
+    case 'flow':
+      return <FlowScene {...props} scene={scene} />;
+    case 'inbox':
+      return <InboxScene {...props} scene={scene} />;
   }
 }
 

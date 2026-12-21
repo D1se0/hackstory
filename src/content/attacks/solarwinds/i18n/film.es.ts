@@ -169,34 +169,16 @@ export const filmEs = {
   },
   nodes: {
     vendor: 'Proveedor',
-    update: 'Actualización',
-    client1: 'Cliente A',
-    client2: 'Cliente B',
-    client3: 'Cliente C',
     orion: 'Orion',
     router: 'Router',
     database: 'Base de datos',
     laptop: 'Equipo',
-    intruder: 'Intruso',
-    internet: 'Internet',
-    build: 'Entorno de compilación',
-    channel: 'Canal de actualizaciones',
-    actor: 'Atacante',
-    c1: 'Instalación 1',
-    c2: 'Instalación 2',
-    c3: 'Instalación 3',
-    c4: 'Instalación 4',
-    chosen1: 'Objetivo elegido',
-    chosen2: 'Objetivo elegido',
-    agency1: 'Agencia federal',
-    agency2: 'Agencia federal',
-    firm1: 'Empresa',
-    firm2: 'Red de la empresa',
-    firm3: 'Red de la empresa',
     gate: 'Comprobación',
     client: 'Tu red',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     source: 'El código fuente revisado parece correcto',
     watch: 'Una pieza vigila cuándo se compila Orion',
@@ -211,10 +193,6 @@ export const filmEs = {
     versions: 'Versiones afectadas: de la 2019.4 a la 2020.2.1 HF1',
     fixed: 'Versión corregida recomendada: 2020.2.1 HF2 o posterior',
     rebuild: 'Las agencias deben informar de incidentes antes del 14-XII',
-  },
-  counters: {
-    downloads: 'descargas posibles de la actualización (máximo)',
-    companies: 'empresas privadas comprometidas (cifra oficial, aprox.)',
   },
   milestones: {
     trial: 'Prueba de los atacantes',
@@ -238,7 +216,10 @@ export const filmEs = {
         value: '{{n, number}}',
         label: 'descargas posibles de la actualización (máximo)',
       },
-      hacked: { value: '<{{n, number}}', label: 'clientes comprometidos según SolarWinds' },
+      hacked: {
+        value: '<{{n, number}}',
+        label: 'clientes comprometidos según SolarWinds',
+      },
       agencies: {
         value: '{{n, number}}',
         label: 'agencias federales comprometidas (cifra oficial)',
@@ -261,6 +242,59 @@ export const filmEs = {
       monitor: 'Vigila las conexiones salientes de los servidores de gestión.',
       vendors: 'Pide a tus proveedores prácticas de desarrollo seguro.',
       build: 'Protege el proceso de compilación y comprueba el resultado.',
+    },
+  },
+  flow: {
+    vendor: {
+      name: 'El proveedor',
+      desc: 'La empresa de siempre.',
+    },
+    build: {
+      name: 'Su compilación',
+      desc: 'Donde se fabrica el programa.',
+    },
+    channel: {
+      name: 'El canal oficial',
+      desc: 'El sitio de actualizaciones de siempre.',
+    },
+    customer: {
+      name: 'El cliente',
+      desc: 'Instala con permisos elevados y casi sin revisar.',
+    },
+  },
+  layers: {
+    factory: {
+      name: 'Donde se compila',
+      desc: 'El objetivo: el entorno donde se fabrica el programa.',
+    },
+    product: {
+      name: 'El producto',
+      desc: 'Orion, con el sello del proveedor.',
+    },
+    customers: {
+      name: 'Los clientes',
+      desc: 'Reciben lo que sale de la fábrica.',
+    },
+  },
+  cards: {
+    downloads: {
+      kicker: 'Descargas, no víctimas',
+      main: '18.000',
+      caption:
+        'Es el máximo de descargas de la versión modificada. SolarWinds estima menos de 100 clientes comprometidos.',
+    },
+    toll: {
+      kicker: 'Casa Blanca, 17 de febrero de 2021',
+      main: '9 + ~100',
+      caption:
+        'Nueve agencias federales y unas cien empresas privadas comprometidas, según la prensa. Muchas no hicieron pública su situación.',
+    },
+  },
+  grid: {
+    chosen: {
+      title: 'Instalaciones con la versión modificada (esquema ilustrativo)',
+      ok: 'Sin tocar',
+      infected: 'Elegidas para seguir',
     },
   },
 };

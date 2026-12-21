@@ -164,27 +164,12 @@ export const filmEs = {
     },
   },
   nodes: {
-    shop: 'Tienda',
-    bank: 'Banca',
-    game: 'Videojuego',
-    logger: 'Biblioteca de registro',
-    records: 'Registros',
     maintainers: 'Equipo voluntario',
     project: 'Proyecto de código abierto',
     products: 'Miles de productos',
-    researcher: 'Investigador',
-    apache: 'Fundación Apache',
     outside: 'Datos de fuera',
     service: 'Servicio',
     logbook: 'Diario del servicio',
-    scan: 'Búsqueda interna',
-    own: 'Nuestro código',
-    vendor: 'Producto de un proveedor',
-    hidden: 'Biblioteca escondida',
-    scanners: 'Escaneo de internet',
-    target1: 'Servicio sin parchear',
-    target2: 'Servicio protegido',
-    target3: 'Servicio sin parchear',
     board: 'Consejo (CSRB)',
     report: 'Informe',
     industry: 'Industria',
@@ -194,7 +179,9 @@ export const filmEs = {
     component: 'Componente afectado',
     alert: 'Aviso al equipo',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     published: 'El fallo se hace público (alrededor del 9 de diciembre)',
     scanning: 'Se escanea internet en busca de sistemas vulnerables',
@@ -233,13 +220,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      days: { value: '~{{n, number}}', label: 'días entre el aviso a Apache y su publicación' },
-      recommendations: { value: '{{n, number}}', label: 'recomendaciones del CSRB' },
+      days: {
+        value: '~{{n, number}}',
+        label: 'días entre el aviso a Apache y su publicación',
+      },
+      recommendations: {
+        value: '{{n, number}}',
+        label: 'recomendaciones del CSRB',
+      },
       organizations: {
         value: '~{{n, number}}',
         label: 'organizaciones y personas entrevistadas por el CSRB',
       },
-      years: { value: '{{n, number}}+', label: 'años de riesgo previstos por el CSRB' },
+      years: {
+        value: '{{n, number}}+',
+        label: 'años de riesgo previstos por el CSRB',
+      },
     },
     lessons: {
       inventory: 'Muchas empresas no sabían dónde usaban la biblioteca.',
@@ -254,6 +250,44 @@ export const filmEs = {
       vendors: 'Pregunta a tus proveedores qué llevan dentro.',
       response: 'Documenta cómo se responde a una vulnerabilidad.',
       support: 'Apoya los proyectos abiertos de los que dependes.',
+    },
+  },
+  docs: {
+    csrb: {
+      title: 'El diario de los programas',
+      stamp: 'Según el CSRB',
+      l1: 'Log4j es un marco de registro de código abierto.',
+      l2: 'Está basado en Java.',
+      l3: 'Venía incorporado en miles de otros paquetes de software.',
+    },
+  },
+  cards: {
+    notice: {
+      kicker: 'Un aviso en privado',
+      main: '24 nov 2021',
+      caption:
+        'Según la prensa, un investigador de Alibaba Cloud avisa a la fundación Apache. El fallo se registró como CVE-2021-44228.',
+    },
+  },
+  layers: {
+    app: {
+      name: 'Tu aplicación',
+      desc: 'Lo que crees que usas.',
+    },
+    vendor: {
+      name: 'Un producto de un proveedor',
+      desc: 'Que a su vez trae piezas de otros.',
+    },
+    logger: {
+      name: 'Log4j',
+      desc: 'Escondida dentro, escribiendo el diario.',
+    },
+  },
+  grid: {
+    probes: {
+      title: 'Sondeos frente a daño confirmado (esquema ilustrativo; no hay un recuento fiable)',
+      ok: 'Sin sondear',
+      isolated: 'Sondeado',
     },
   },
 };

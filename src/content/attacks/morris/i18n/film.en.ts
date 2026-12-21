@@ -164,44 +164,24 @@ export const filmEn = {
     },
   },
   nodes: {
-    university1: 'University',
-    university2: 'University',
-    backbone: 'Backbone',
-    lab: 'Laboratory',
-    agency: 'Agency',
     student: 'Student',
     program: 'Experimental program',
     goal: 'The network',
-    cornell: 'Cornell',
-    mit: 'MIT',
-    internet: 'Internet',
     worm: 'Worm',
     mailservice: 'Mail service',
     userinfo: 'User lookup',
     passwords: 'Weak passwords',
     host: 'Infected machine',
-    first: 'First machine',
-    a: 'Machine A',
-    b: 'Machine B',
-    c: 'Machine C',
-    d: 'Machine D',
-    e: 'Machine E',
-    expert: 'Expert',
-    route: 'Clogged connection',
-    colleagues: 'Colleagues',
     berkeley: 'Berkeley',
     purdue: 'Purdue',
     fix: 'Fix',
     sites: 'Affected sites',
-    incident: 'Incident',
-    center: 'Response centre',
-    site1: 'Site A',
-    site2: 'Site B',
-    site3: 'Site C',
     vendor: 'Vendor',
     site: 'Site not updated',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     plan: 'Meant to copy itself carefully from one computer to another',
     again: 'But it also copies onto machines already infected',
@@ -215,10 +195,6 @@ export const filmEn = {
     convicted: 'Morris, convicted under the computer fraud and abuse law',
     sentence: '3 years of probation, 400 hours of service and a fine',
     appeal: 'Appeal filed December 1990; rejected in March',
-  },
-  counters: {
-    computers: 'connected computers (approximate)',
-    infected: 'computers infected (up to, per the GAO)',
   },
   milestones: {
     release: '2 November: the worm is released',
@@ -235,10 +211,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      computers: { value: '~{{n, number}}', label: 'computers connected to the internet (GAO)' },
-      infected: { value: 'up to {{n, number}}', label: 'computers infected within hours (GAO)' },
-      days: { value: '{{n, number}}', label: 'days to eradicate it at most sites' },
-      hours: { value: '{{n, number}}', label: 'hours of community service in the sentence' },
+      computers: {
+        value: '~{{n, number}}',
+        label: 'computers connected to the internet (GAO)',
+      },
+      infected: {
+        value: 'up to {{n, number}}',
+        label: 'computers infected within hours (GAO)',
+      },
+      days: {
+        value: '{{n, number}}',
+        label: 'days to eradicate it at most sites',
+      },
+      hours: {
+        value: '{{n, number}}',
+        label: 'hours of community service in the sentence',
+      },
     },
     lessons: {
       first: 'A self-copying program can do great harm without meaning to.',
@@ -253,6 +241,54 @@ export const filmEn = {
       response: 'Define an incident-response team and contact.',
       channel: 'Keep an alternative channel to coordinate.',
       monitor: 'Watch load and processes you do not recognise.',
+    },
+  },
+  cards: {
+    size: {
+      kicker: 'The internet in 1988, per the GAO',
+      main: '60,000',
+      caption:
+        'Connected computers, on more than 500 networks. Nobody managed the whole: security depended on each site.',
+    },
+    mit: {
+      kicker: '2 November 1988',
+      main: 'From MIT',
+      caption:
+        'Per Kehoe’s text (a secondary source), it was released from there “to disguise that the worm came from Cornell”.',
+    },
+  },
+  grid: {
+    infected: {
+      title: 'Up to 6,000 of about 60,000 computers (10%, per the GAO)',
+      ok: 'Not infected',
+      infected: 'Infected',
+    },
+  },
+  inbox: {
+    title: 'Mail of the era (illustrative)',
+    harvard: {
+      from: 'Harvard',
+      subject: 'Warning about the worm',
+      preview: 'Stuck in a saturated network: it did not arrive until it was too late (per Kehoe).',
+    },
+    berkeley: {
+      from: 'Berkeley',
+      subject: 'How to stop it',
+      preview: 'The measures arrived after about twelve hours (per Kehoe).',
+    },
+  },
+  flow: {
+    worm: {
+      name: 'The 1988 incident',
+      desc: 'A crisis nobody knew how to coordinate.',
+    },
+    cert: {
+      name: 'Response centres',
+      desc: 'They are created, such as CERT at Carnegie Mellon.',
+    },
+    future: {
+      name: 'Future crises',
+      desc: 'They now have someone to coordinate them.',
     },
   },
 };

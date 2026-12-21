@@ -160,21 +160,11 @@ export const filmEs = {
     },
   },
   nodes: {
-    friend: 'Un conocido',
-    mailserver: 'Servidor de correo',
-    you: 'Tú',
-    user: 'Usuario',
-    document: 'Adjunto',
-    system: 'Ordenador',
     victim: 'Equipo infectado',
     book: 'Libreta de contactos',
     contact1: 'Contacto',
     contact2: 'Contacto',
     contact3: 'Contacto',
-    origin: 'Primer foco',
-    firms: 'Empresas',
-    agencies: 'Agencias públicas',
-    homes: 'Hogares',
     center: 'Centro de alertas',
     alertweb: 'Aviso público',
     late: 'Agencias avisadas',
@@ -187,7 +177,9 @@ export const filmEs = {
     message: 'Mensaje inesperado',
     pause: 'Confirmar antes de abrir',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     from: 'Llega un mensaje de alguien conocido',
     subject: 'Asunto: «ILOVEYOU»',
@@ -210,9 +202,6 @@ export const filmEs = {
     nolaw: 'Filipinas no tenía una ley específica de delitos informáticos',
     retro: 'La nueva ley de junio no podía aplicarse a hechos anteriores',
   },
-  counters: {
-    systems: 'sistemas afectados (CERT/CC, 4 de mayo, 14:00)',
-  },
   milestones: {
     outbreak: '4 de mayo: el brote',
     raid: '8 de mayo: registro en Manila',
@@ -230,9 +219,18 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      hosts: { value: '>{{n, number}}', label: 'equipos conectados a internet (GAO, 4 de mayo)' },
-      reports: { value: '>{{n, number}}', label: 'informes directos a CERT/CC el primer día' },
-      agencies: { value: '≥{{n, number}}', label: 'agencias federales, según informes (GAO)' },
+      hosts: {
+        value: '>{{n, number}}',
+        label: 'equipos conectados a internet (GAO, 4 de mayo)',
+      },
+      reports: {
+        value: '>{{n, number}}',
+        label: 'informes directos a CERT/CC el primer día',
+      },
+      agencies: {
+        value: '≥{{n, number}}',
+        label: 'agencias federales, según informes (GAO)',
+      },
       messages: {
         value: '{{n, number}}',
         label: 'mensajes recibidos por un solo organismo (hasta el 10 de mayo)',
@@ -251,6 +249,48 @@ export const filmEs = {
       detect: 'Alerta si llegan muchos correos iguales de golpe.',
       offline: 'Ten una vía alternativa si el correo cae.',
       training: 'Forma a los usuarios para que dudar sea un hábito.',
+    },
+  },
+  inbox: {
+    title: 'Tu bandeja, año 2000 (esquema ilustrativo)',
+    friend: {
+      from: 'Una amiga',
+      subject: 'Mira lo que te mando',
+      preview: 'Un mensaje de alguien que conoces.',
+    },
+    colleague: {
+      from: 'Un compañero de trabajo',
+      subject: 'Fwd: reunión del jueves',
+      preview: 'Nada que haga sospechar.',
+    },
+    boss: {
+      from: 'Tu jefe',
+      subject: 'Presupuesto',
+      preview: 'Se confiaba en quien lo enviaba.',
+    },
+  },
+  docs: {
+    seems: {
+      title: 'Lo que parecía',
+      stamp: 'Para el usuario',
+      l1: 'Un documento de texto.',
+      l2: 'Una «carta de amor» adjunta.',
+    },
+    is: {
+      title: 'Lo que era',
+      stamp: 'Para el sistema',
+      l1: 'Un programa, y se ejecutaba como tal.',
+      l2: 'Afectaba a Windows con el Windows Scripting Host activado.',
+      l3: 'CERT/CC pedía desactivarlo y no ejecutar scripts recibidos por correo.',
+    },
+  },
+  charts: {
+    day: {
+      title: 'Sistemas afectados el 4 de mayo de 2000 (curva ilustrativa)',
+      from: 'Mañana',
+      to: 'Tarde',
+      cert: '14:00 · más de 300.000 sistemas (CERT/CC)',
+      gao: '18:00 · más de 420.000 equipos (GAO)',
     },
   },
 };

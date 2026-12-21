@@ -168,34 +168,16 @@ export const filmEn = {
   },
   nodes: {
     vendor: 'Supplier',
-    update: 'Update',
-    client1: 'Customer A',
-    client2: 'Customer B',
-    client3: 'Customer C',
     orion: 'Orion',
     router: 'Router',
     database: 'Database',
     laptop: 'Computer',
-    intruder: 'Intruder',
-    internet: 'Internet',
-    build: 'Build environment',
-    channel: 'Update channel',
-    actor: 'Attacker',
-    c1: 'Installation 1',
-    c2: 'Installation 2',
-    c3: 'Installation 3',
-    c4: 'Installation 4',
-    chosen1: 'Chosen target',
-    chosen2: 'Chosen target',
-    agency1: 'Federal agency',
-    agency2: 'Federal agency',
-    firm1: 'Company',
-    firm2: 'Company network',
-    firm3: 'Company network',
     gate: 'Checkpoint',
     client: 'Your network',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     source: 'The reviewed source code looks correct',
     watch: 'A component watches for when Orion is compiled',
@@ -210,10 +192,6 @@ export const filmEn = {
     versions: 'Affected versions: 2019.4 through 2020.2.1 HF1',
     fixed: 'Recommended fixed version: 2020.2.1 HF2 or later',
     rebuild: 'Agencies must report incidents before 14 Dec',
-  },
-  counters: {
-    downloads: 'possible downloads of the update (maximum)',
-    companies: 'private companies compromised (official figure, approx.)',
   },
   milestones: {
     trial: 'Attackers’ test run',
@@ -233,10 +211,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      downloads: { value: '{{n, number}}', label: 'possible downloads of the update (maximum)' },
-      hacked: { value: '<{{n, number}}', label: 'customers compromised according to SolarWinds' },
-      agencies: { value: '{{n, number}}', label: 'federal agencies compromised (official figure)' },
-      months: { value: '{{n, number}}+', label: 'months of access before the October 2019 test' },
+      downloads: {
+        value: '{{n, number}}',
+        label: 'possible downloads of the update (maximum)',
+      },
+      hacked: {
+        value: '<{{n, number}}',
+        label: 'customers compromised according to SolarWinds',
+      },
+      agencies: {
+        value: '{{n, number}}',
+        label: 'federal agencies compromised (official figure)',
+      },
+      months: {
+        value: '{{n, number}}+',
+        label: 'months of access before the October 2019 test',
+      },
     },
     lessons: {
       trust: 'Trust in a supplier is also an attack surface.',
@@ -251,6 +241,59 @@ export const filmEn = {
       monitor: 'Watch outbound connections from management servers.',
       vendors: 'Ask suppliers for secure development practices.',
       build: 'Protect the build process and check its output.',
+    },
+  },
+  flow: {
+    vendor: {
+      name: 'The vendor',
+      desc: 'The same company as always.',
+    },
+    build: {
+      name: 'Its build',
+      desc: 'Where the program is made.',
+    },
+    channel: {
+      name: 'The official channel',
+      desc: 'The usual update site.',
+    },
+    customer: {
+      name: 'The customer',
+      desc: 'Installs with elevated permissions and hardly any review.',
+    },
+  },
+  layers: {
+    factory: {
+      name: 'Where it is built',
+      desc: 'The target: the environment where the program is made.',
+    },
+    product: {
+      name: 'The product',
+      desc: 'Orion, with the vendor’s seal.',
+    },
+    customers: {
+      name: 'The customers',
+      desc: 'They receive whatever leaves the factory.',
+    },
+  },
+  cards: {
+    downloads: {
+      kicker: 'Downloads, not victims',
+      main: '18,000',
+      caption:
+        'The ceiling on downloads of the modified version. SolarWinds estimates fewer than 100 customers were compromised.',
+    },
+    toll: {
+      kicker: 'White House, 17 February 2021',
+      main: '9 + ~100',
+      caption:
+        'Nine federal agencies and about a hundred private companies compromised, per the press. Many did not disclose their situation.',
+    },
+  },
+  grid: {
+    chosen: {
+      title: 'Installations with the modified version (illustrative)',
+      ok: 'Left alone',
+      infected: 'Picked to go further',
     },
   },
 };

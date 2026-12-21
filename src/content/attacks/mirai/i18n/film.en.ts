@@ -175,25 +175,9 @@ export const filmEn = {
     korea: 'South Korea',
     ovh: 'OVH (France)',
   },
-  nodes: {
-    camera: 'Camera',
-    recorder: 'Video recorder',
-    router: 'Router',
-    internet: 'Internet',
-    owner: 'Botnet controller',
-    server: 'Control server',
-    bot1: 'Infected camera',
-    bot2: 'Infected router',
-    bot3: 'Infected camera',
-    victim: 'Victim',
-    you: 'Your browser',
-    directory: 'Naming service (DNS)',
-    siteA: 'Site A',
-    siteB: 'Site B',
-    siteC: 'Site C',
-    bots: 'Infected devices',
+  terminal: {
+    title: 'explanatory console',
   },
-  terminal: { title: 'explanatory console' },
   lines: {
     seek: 'Looks for devices with remote access left open',
     try: 'Tries a short list of factory passwords',
@@ -206,7 +190,9 @@ export const filmEn = {
     liberia: 'Liberian telecom Lonestar Cell, the most attacked',
     still: 'Some variants add router flaws',
   },
-  progress: { infect: 'Infected devices' },
+  progress: {
+    infect: 'Infected devices',
+  },
   counters: {
     devices: 'infected devices',
     gbps: 'gigabits per second',
@@ -244,10 +230,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      peak: { value: '{{n, number}}', label: 'infections at its peak, late 2016' },
-      krebs: { value: '+{{n, number}} Gbps', label: 'against KrebsOnSecurity (CISA)' },
-      ovh: { value: '+{{n, number}} Gbps', label: 'at least, against OVH (CISA)' },
-      dyn: { value: '{{n, number}}', label: 'addresses attacking Dyn (USENIX study)' },
+      peak: {
+        value: '{{n, number}}',
+        label: 'infections at its peak, late 2016',
+      },
+      krebs: {
+        value: '+{{n, number}} Gbps',
+        label: 'against KrebsOnSecurity (CISA)',
+      },
+      ovh: {
+        value: '+{{n, number}} Gbps',
+        label: 'at least, against OVH (CISA)',
+      },
+      dyn: {
+        value: '{{n, number}}',
+        label: 'addresses attacking Dyn (USENIX study)',
+      },
     },
     lessons: {
       password: 'A factory password is an open door.',
@@ -262,6 +260,41 @@ export const filmEn = {
       upnp: 'Turn off UPnP on your router if you do not need it.',
       segment: 'Put "smart" devices on a separate network.',
       buy: 'Buy from makers that publish updates.',
+    },
+  },
+  grid: {
+    devices: {
+      title: 'Connected cameras, recorders and routers (illustrative)',
+      ok: 'Password changed',
+      infected: 'Factory password',
+    },
+  },
+  layers: {
+    c2: {
+      name: 'Control server',
+      desc: 'Gives one order.',
+    },
+    swarm: {
+      name: 'Thousands of devices',
+      desc: 'None does much on its own.',
+    },
+    victim: {
+      name: 'The target',
+      desc: 'Gets so much traffic it cannot serve anyone else.',
+    },
+  },
+  flow: {
+    browser: {
+      name: 'Your browser',
+      desc: 'Asks where the site you want is.',
+    },
+    names: {
+      name: 'Name service (DNS)',
+      desc: 'Turns the name into an address. Dyn was one of them.',
+    },
+    site: {
+      name: 'The website',
+      desc: 'Keeps working, but if the name service falls, nobody can reach it.',
     },
   },
 };

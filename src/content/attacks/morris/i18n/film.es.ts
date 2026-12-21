@@ -166,44 +166,24 @@ export const filmEs = {
     },
   },
   nodes: {
-    university1: 'Universidad',
-    university2: 'Universidad',
-    backbone: 'Red troncal',
-    lab: 'Laboratorio',
-    agency: 'Agencia',
     student: 'Estudiante',
     program: 'Programa experimental',
     goal: 'La red',
-    cornell: 'Cornell',
-    mit: 'MIT',
-    internet: 'Internet',
     worm: 'Gusano',
     mailservice: 'Servicio de correo',
     userinfo: 'Consulta de usuarios',
     passwords: 'Contraseñas débiles',
     host: 'Equipo infectado',
-    first: 'Primer equipo',
-    a: 'Equipo A',
-    b: 'Equipo B',
-    c: 'Equipo C',
-    d: 'Equipo D',
-    e: 'Equipo E',
-    expert: 'Experto',
-    route: 'Conexión saturada',
-    colleagues: 'Colegas',
     berkeley: 'Berkeley',
     purdue: 'Purdue',
     fix: 'Solución',
     sites: 'Centros afectados',
-    incident: 'Incidente',
-    center: 'Centro de respuesta',
-    site1: 'Centro A',
-    site2: 'Centro B',
-    site3: 'Centro C',
     vendor: 'Fabricante',
     site: 'Centro sin actualizar',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     plan: 'Pensado para copiarse con cuidado de un ordenador a otro',
     again: 'Pero se copia también en máquinas ya infectadas',
@@ -217,10 +197,6 @@ export const filmEs = {
     convicted: 'Morris, condenado por la ley de fraude y abuso informático',
     sentence: '3 años de libertad vigilada, 400 horas de servicio y multa',
     appeal: 'Recurso presentado en diciembre de 1990; rechazado en marzo',
-  },
-  counters: {
-    computers: 'ordenadores conectados (aproximado)',
-    infected: 'ordenadores infectados (hasta, según la GAO)',
   },
   milestones: {
     release: '2 de noviembre: se suelta el gusano',
@@ -237,13 +213,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      computers: { value: '~{{n, number}}', label: 'ordenadores conectados a internet (GAO)' },
+      computers: {
+        value: '~{{n, number}}',
+        label: 'ordenadores conectados a internet (GAO)',
+      },
       infected: {
         value: 'hasta {{n, number}}',
         label: 'ordenadores infectados en pocas horas (GAO)',
       },
-      days: { value: '{{n, number}}', label: 'días hasta erradicarlo en la mayoría de los sitios' },
-      hours: { value: '{{n, number}}', label: 'horas de servicio a la comunidad en la condena' },
+      days: {
+        value: '{{n, number}}',
+        label: 'días hasta erradicarlo en la mayoría de los sitios',
+      },
+      hours: {
+        value: '{{n, number}}',
+        label: 'horas de servicio a la comunidad en la condena',
+      },
     },
     lessons: {
       first: 'Un programa que se copia solo puede causar un gran daño sin querer.',
@@ -258,6 +243,54 @@ export const filmEs = {
       response: 'Define un equipo y un contacto de respuesta a incidentes.',
       channel: 'Ten un canal alternativo para coordinarte.',
       monitor: 'Vigila la carga y los procesos que no reconoces.',
+    },
+  },
+  cards: {
+    size: {
+      kicker: 'Internet en 1988, según la GAO',
+      main: '60.000',
+      caption:
+        'Ordenadores conectados, en más de 500 redes. Nadie gestionaba el conjunto: la seguridad dependía de cada centro.',
+    },
+    mit: {
+      kicker: '2 de noviembre de 1988',
+      main: 'Desde el MIT',
+      caption:
+        'Según el texto de Kehoe (fuente secundaria), se soltó desde allí «para disimular que el gusano venía de Cornell».',
+    },
+  },
+  grid: {
+    infected: {
+      title: 'Hasta 6.000 de unos 60.000 ordenadores (10 %, según la GAO)',
+      ok: 'Sin infectar',
+      infected: 'Infectados',
+    },
+  },
+  inbox: {
+    title: 'Correo de la época (esquema ilustrativo)',
+    harvard: {
+      from: 'Harvard',
+      subject: 'Aviso sobre el gusano',
+      preview: 'Atascado en una red saturada: no llegó hasta que fue tarde (según Kehoe).',
+    },
+    berkeley: {
+      from: 'Berkeley',
+      subject: 'Cómo detenerlo',
+      preview: 'Las medidas llegaron tras unas doce horas (según Kehoe).',
+    },
+  },
+  flow: {
+    worm: {
+      name: 'El incidente de 1988',
+      desc: 'Una crisis que nadie sabía cómo coordinar.',
+    },
+    cert: {
+      name: 'Centros de respuesta',
+      desc: 'Se crean, como el CERT de Carnegie Mellon.',
+    },
+    future: {
+      name: 'Futuras crisis',
+      desc: 'Pasan a tener quién las coordine.',
     },
   },
 };

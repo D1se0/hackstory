@@ -163,26 +163,9 @@ export const filmEn = {
     netherlands: 'Netherlands',
     usa: 'US',
   },
-  nodes: {
-    attacker: 'Attackers',
-    vendor: 'M.E.Doc server',
-    company1: 'Company A',
-    company2: 'Company B',
-    company3: 'Company C',
-    first: 'First computer',
-    old1: 'Old server',
-    old2: 'Unpatched',
-    patched: 'Patched',
-    password: 'Credentials',
-    domain: 'Domain controller',
-    everything: 'Whole network',
-    odesa: 'Odesa office',
-    global: 'Global network',
-    ports: 'Ports',
-    directory: 'User accounts',
-    ghana: 'Server in Ghana',
+  terminal: {
+    title: 'explanatory console',
   },
-  terminal: { title: 'explanatory console' },
   lines: {
     date: '27 June 2017',
     available: 'The tax program checks for updates',
@@ -196,8 +179,14 @@ export const filmEn = {
     nokey: 'Nobody can bring the files back',
     wiper: 'It was not a kidnapping: it was destruction',
   },
-  progress: { install: 'Installing the update', check: 'Repairing the file system…' },
-  counters: { countries: 'countries', billion: 'billion $ (estimate)' },
+  progress: {
+    install: 'Installing the update',
+    check: 'Repairing the file system…',
+  },
+  counters: {
+    countries: 'countries',
+    billion: 'billion $ (estimate)',
+  },
   disk: {
     boot: 'Boot record',
     index: 'File index',
@@ -233,10 +222,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      countries: { value: '+{{n, number}}', label: 'countries besides Ukraine' },
-      machines: { value: '+{{n, number}}', label: 'computers in Ukraine' },
-      damage: { value: '+${{n, number}}M', label: 'in damage (estimate)' },
-      maersk: { value: '{{n, number}}', label: 'computers reinstalled at Maersk' },
+      countries: {
+        value: '+{{n, number}}',
+        label: 'countries besides Ukraine',
+      },
+      machines: {
+        value: '+{{n, number}}',
+        label: 'computers in Ukraine',
+      },
+      damage: {
+        value: '+${{n, number}}M',
+        label: 'in damage (estimate)',
+      },
+      maersk: {
+        value: '{{n, number}}',
+        label: 'computers reinstalled at Maersk',
+      },
     },
     lessons: {
       supply: 'A trusted update can be the way in.',
@@ -251,6 +252,44 @@ export const filmEn = {
       backup: 'Keep offline backups, identity servers included.',
       vendors: 'Control what your suppliers’ software can do.',
       plan: 'Rehearse rebuilding the network from scratch.',
+    },
+  },
+  flow: {
+    dev: {
+      name: 'The vendor',
+      desc: 'The attackers get into M.E.Doc’s environment, from 14 April per CISA.',
+    },
+    update: {
+      name: 'The update',
+      desc: 'It carries a hidden backdoor (ESET found it in April, May and June).',
+    },
+    clients: {
+      name: 'The customers',
+      desc: 'They install it with trust, like any other.',
+    },
+  },
+  cards: {
+    weeks: {
+      kicker: 'After WannaCry',
+      main: '6 weeks',
+      caption:
+        'Machines were still missing patch MS17-010, released on 14 March 2017. But this time updating was not enough.',
+    },
+  },
+  docs: {
+    keys: {
+      title: 'With your own keys',
+      stamp: 'Credentials',
+      l1: 'It steals the passwords held in memory.',
+      l2: 'It walks into already-patched machines as if it were an administrator.',
+      l3: 'That is why updating was not enough.',
+    },
+  },
+  grid: {
+    servers: {
+      title: 'The group’s identity servers (illustrative)',
+      ok: 'The one in Ghana, offline',
+      damaged: 'Down',
     },
   },
 };

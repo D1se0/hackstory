@@ -169,9 +169,6 @@ export const filmEs = {
     },
   },
   nodes: {
-    user: 'Tú',
-    lock: 'Cifrado (TLS)',
-    site: 'Sitio web',
     client: 'Cliente',
     server: 'Servidor',
     stranger: 'Desconocido',
@@ -180,18 +177,6 @@ export const filmEs = {
     codenomicon: 'Codenomicon',
     openssl: 'OpenSSL',
     fix: 'Versión 1.0.1g',
-    shop: 'Tienda',
-    bank: 'Banco',
-    mail: 'Correo',
-    router: 'Router',
-    library: 'OpenSSL',
-    scanner: 'Medición',
-    internet: 'Internet',
-    site1: 'Sitio vulnerable',
-    site2: 'Sitio vulnerable',
-    site3: 'Sitio vulnerable',
-    oldkey: 'Clave antigua',
-    newkey: 'Clave nueva',
     attacker: 'Atacante',
     portal: 'Portal de la agencia',
     taxpayers: 'Datos de contribuyentes',
@@ -200,7 +185,9 @@ export const filmEs = {
     hospitals: 'Red de hospitales',
     records: 'Datos de pacientes',
   },
-  terminal: { title: 'consola explicativa' },
+  terminal: {
+    title: 'consola explicativa',
+  },
   lines: {
     request: 'Un mensaje pequeño pide una respuesta grande',
     logs: 'El servidor no registra nada fuera de lo normal',
@@ -217,7 +204,6 @@ export const filmEs = {
   },
   counters: {
     kb: 'KB de memoria por consulta (máximo)',
-    sites: 'certificados en sitios vulnerables (estimación)',
     sins: 'números de la seguridad social sustraídos',
     patients: 'pacientes con datos robados',
   },
@@ -236,13 +222,22 @@ export const filmEs = {
   },
   ending: {
     stats: {
-      sites: { value: '~{{n, number}}', label: 'certificados en sitios vulnerables (Netcraft)' },
-      kb: { value: '{{n, number}} KB', label: 'de memoria por consulta, como máximo' },
+      sites: {
+        value: '~{{n, number}}',
+        label: 'certificados en sitios vulnerables (Netcraft)',
+      },
+      kb: {
+        value: '{{n, number}} KB',
+        label: 'de memoria por consulta, como máximo',
+      },
       sins: {
         value: '~{{n, number}}',
         label: 'números de la seguridad social sustraídos en Canadá',
       },
-      patients: { value: '{{n, number}}', label: 'pacientes con datos robados (vector discutido)' },
+      patients: {
+        value: '{{n, number}}',
+        label: 'pacientes con datos robados (vector discutido)',
+      },
     },
     lessons: {
       shared: 'Una pieza compartida multiplica el alcance de un fallo.',
@@ -257,6 +252,51 @@ export const filmEs = {
       forward: 'Activa el secreto perfecto hacia delante.',
       inventory: 'Lleva un inventario de bibliotecas y quién las mantiene.',
       support: 'Apoya a los proyectos abiertos de los que dependes.',
+    },
+  },
+  layers: {
+    browser: {
+      name: 'Tu navegador',
+      desc: 'Enseña el candado: la conexión va cifrada.',
+    },
+    tls: {
+      name: 'TLS',
+      desc: 'El protocolo que cifra la web, el correo y muchos otros servicios.',
+    },
+    openssl: {
+      name: 'OpenSSL',
+      desc: 'La biblioteca que lo implementa en millones de servidores.',
+    },
+  },
+  flow: {
+    library: {
+      name: 'Una biblioteca',
+      desc: 'OpenSSL, de la 1.0.1 a la 1.0.1f y la 1.0.2-beta.',
+    },
+    servers: {
+      name: 'Servidores web',
+      desc: 'Muchos usaban la misma pieza.',
+    },
+    mailrouters: {
+      name: 'Correo, routers y aparatos',
+      desc: 'Un solo error se multiplicó por todos ellos.',
+    },
+  },
+  grid: {
+    sites: {
+      title: 'Servidores con certificado de confianza (esquema ilustrativo, ~17 % según Netcraft)',
+      ok: 'Sin la extensión vulnerable',
+      infected: 'Con la extensión vulnerable activa',
+    },
+  },
+  docs: {
+    rekey: {
+      title: 'Arreglar la cerradura no basta',
+      stamp: 'CISA',
+      l1: 'Parchear no devuelve lo que ya se filtró.',
+      l2: 'Considera comprometidas las claves generadas con versiones vulnerables.',
+      l3: 'Vuelve a generarlas y renueva certificados y contraseñas.',
+      l4: 'Valora el secreto perfecto hacia delante.',
     },
   },
 };

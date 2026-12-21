@@ -21,27 +21,8 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'context',
     duration: 12,
-    scene: {
-      type: 'network',
-      nodes: [
-        { id: 'admin', kind: 'pc', x: 10, y: 32 },
-        { id: 'internet', kind: 'internet', x: 38, y: 32 },
-        { id: 'office', kind: 'server', x: 74, y: 12 },
-        { id: 'supplier', kind: 'server', x: 74, y: 52 },
-      ],
-      links: [
-        ['admin', 'internet'],
-        ['internet', 'office'],
-        ['internet', 'supplier'],
-      ],
-    },
-    actions: [
-      packet(1.2, 1.8, 'admin', 'internet', 'ok'),
-      packet(3, 1.8, 'internet', 'office', 'ok'),
-      packet(3.4, 1.8, 'internet', 'supplier', 'ok'),
-      state(7, 'office', 'vulnerable'),
-      state(8, 'supplier', 'vulnerable'),
-    ],
+    scene: { type: 'card', id: 'port', style: 'number' },
+    actions: [],
     info,
   },
   {
@@ -134,32 +115,8 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'scan',
     duration: 13,
-    scene: {
-      type: 'network',
-      nodes: [
-        { id: 'scanner', kind: 'pc', x: 10, y: 32 },
-        { id: 'internet', kind: 'internet', x: 40, y: 32 },
-        { id: 'open1', kind: 'server', x: 78, y: 10 },
-        { id: 'open2', kind: 'server', x: 90, y: 32 },
-        { id: 'open3', kind: 'server', x: 78, y: 54 },
-      ],
-      links: [
-        ['scanner', 'internet'],
-        ['internet', 'open1'],
-        ['internet', 'open2'],
-        ['internet', 'open3'],
-      ],
-    },
-    actions: [
-      packet(1, 1.6, 'scanner', 'internet', 'warn'),
-      packet(2.6, 1.8, 'internet', 'open1', 'warn'),
-      packet(2.8, 1.8, 'internet', 'open2', 'warn'),
-      packet(3, 1.8, 'internet', 'open3', 'warn'),
-      state(4.8, 'open1', 'vulnerable'),
-      state(5.2, 'open2', 'vulnerable'),
-      state(5.6, 'open3', 'vulnerable'),
-      { type: 'counter', at: 2.6, duration: 7, key: 'vulnerable', from: 0, to: 950000 },
-    ],
+    scene: { type: 'card', id: 'exposed', style: 'number' },
+    actions: [],
     note: true,
     info,
   },
@@ -232,27 +189,8 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'noworm',
     duration: 13,
-    scene: {
-      type: 'network',
-      nodes: [
-        { id: 'infected', kind: 'server', x: 12, y: 32 },
-        { id: 'neighbor1', kind: 'pc', x: 54, y: 12 },
-        { id: 'neighbor2', kind: 'pc', x: 54, y: 52 },
-        { id: 'operator', kind: 'pc', x: 90, y: 32 },
-      ],
-      links: [
-        ['infected', 'neighbor1'],
-        ['infected', 'neighbor2'],
-        ['operator', 'infected'],
-      ],
-    },
-    actions: [
-      state(0.5, 'infected', 'compromised'),
-      state(0.5, 'neighbor1', 'vulnerable'),
-      state(0.5, 'neighbor2', 'vulnerable'),
-      packet(2, 2.4, 'operator', 'infected', 'warn'),
-      packet(6, 2.4, 'operator', 'infected', 'warn'),
-    ],
+    scene: { type: 'dossier', pages: [{ id: 'analysis', lines: 3 }] },
+    actions: [{ type: 'state', at: 2, target: 'analysis', state: 'scanned' }],
     note: true,
     info,
   },
@@ -287,24 +225,12 @@ export const steps: Cinematic['steps'] = [
   {
     id: 'nla',
     duration: 13,
-    scene: {
-      type: 'network',
-      nodes: [
-        { id: 'attacker', kind: 'pc', x: 12, y: 32 },
-        { id: 'guard', kind: 'key', x: 48, y: 32 },
-        { id: 'server', kind: 'server', x: 86, y: 32 },
-      ],
-      links: [
-        ['attacker', 'guard'],
-        ['guard', 'server'],
-      ],
-    },
+    scene: { type: 'flow', stages: ['intruder', 'gate', 'service'] },
     actions: [
-      state(0.5, 'guard', 'protected'),
-      state(0.8, 'server', 'protected'),
-      packet(2, 2, 'attacker', 'guard', 'warn'),
-      { type: 'impact', at: 4 },
-      packet(7, 2, 'attacker', 'guard', 'warn'),
+      { type: 'state', at: 0.8, target: 'intruder', state: 'compromised' },
+      { type: 'packet', at: 1.8, duration: 1.6, from: 'intruder', to: 'gate', tone: 'warn' },
+      { type: 'state', at: 3.6, target: 'gate', state: 'protected' },
+      { type: 'state', at: 4.2, target: 'service', state: 'protected' },
     ],
     info,
   },

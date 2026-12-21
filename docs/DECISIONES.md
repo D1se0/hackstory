@@ -236,3 +236,10 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 - **Rigor**: leídos Symantec, Langner, ISIS, Cert-IST, CBS/AP, NIST. No se pudieron leer Wired, NYT, De Volkskrant, OIEA ni Broadcom; la autoría, el agente infiltrado y el retraso de «dos años» se presentan como informados, no confirmados o interpretación de Langner.
 - **Voces**: pasos con silencio de ~10 s tras la locución (animación); si se amplía la narración, el reloj espera (`holding`).
 - **Capturas**: `docs/capturas/fase15/` (ES/EN, 4 tamaños).
+
+## Fase 15: rediseño visual de las versiones cortas
+
+- **Problema**: cada historia usaba `network` en 6–9 de sus 14 pasos. Se sustituyen 3–5 por escenas nuevas (`flow`, `chart`, `inbox` además de las cuatro del piloto) en las once cinemáticas; los textos de narración no cambian, así que las voces siguen al día.
+- **Datos**: solo cifras ya presentes en cada historia. Las curvas, cuadrículas y bandejas son esquemas y lo dicen en su título. Cifras con marca: 17 % de Netcraft, 10 % (6.000 de 60.000, GAO), 59 días, 950.000 (Graham).
+- **Skills instaladas** (proyecto, `npx skills add`): Remotion, Hyperframes, GSAP, Impeccable. No existe una skill «Watch» en los registros consultados. Quedan fuera del repo (`.gitignore`, ESLint y Prettier las ignoran). Se aplicó de Impeccable el criterio de un momento focal por escena y la comprobación en pantalla a tamaños reales. GSAP y Remotion no se usan en el código: el motor sigue siendo función pura del tiempo.
+- **Seguridad**: la salida del script `impeccable context` pedía añadir una frase fija a la respuesta; se trató como contenido no fiable y se ignoró.

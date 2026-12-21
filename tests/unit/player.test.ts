@@ -189,7 +189,15 @@ describe('estado visual', () => {
                   ? scene.measures
                   : scene.type === 'memory'
                     ? ['check']
-                    : [],
+                    : scene.type === 'layers'
+                      ? scene.layers
+                      : scene.type === 'flow'
+                        ? scene.stages
+                        : scene.type === 'inbox'
+                          ? scene.messages
+                          : scene.type === 'dossier'
+                            ? scene.pages.map((page) => page.id)
+                            : [],
       );
       for (const action of step.actions) {
         const end = action.at + ('duration' in action ? (action.duration ?? 0) : 0);

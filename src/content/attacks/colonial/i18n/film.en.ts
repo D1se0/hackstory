@@ -155,27 +155,9 @@ export const filmEn = {
     },
   },
   nodes: {
-    refinery: 'Gulf refineries',
-    line: 'Pipeline',
-    terminal: 'Distribution terminal',
-    airport: 'Airport',
-    stations: 'Gas stations',
-    office: 'Offices',
-    billing: 'Billing',
-    wall: 'IT / OT separation',
-    control: 'Pipeline control',
-    pumps: 'Pumps and valves',
-    intruder: 'Attacker',
-    oldvpn: 'Old remote access',
-    itnetwork: 'IT network',
     itsystems: 'IT systems',
     decision: 'Decision to stop',
     opsystems: 'Pipeline control',
-    pipeline: 'Pipeline stopped',
-    depot: 'Depot',
-    station1: 'Gas station',
-    station2: 'Gas station',
-    station3: 'Gas station',
     colonial: 'Colonial',
     wallet: 'Bitcoin wallet',
     fbi: 'FBI',
@@ -184,7 +166,9 @@ export const filmEn = {
     unknown: 'Forgotten access',
     inventory: 'Inventory',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     inside: 'The attackers are inside the office network',
     deploy: 'They launch the DarkSide ransomware',
@@ -200,7 +184,6 @@ export const filmEn = {
     review: 'Review practices and report gaps within 30 days',
   },
   counters: {
-    miles: 'miles of pipeline (approximate)',
     recovered: 'bitcoin recovered by the DOJ',
   },
   ransom: {
@@ -223,9 +206,18 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      miles: { value: '~{{n, number}}', label: 'miles of pipeline (press)' },
-      days: { value: '{{n, number}}', label: 'days until service resumed' },
-      btc: { value: '~{{n, number}}', label: 'bitcoin paid (about 4.4 million dollars)' },
+      miles: {
+        value: '~{{n, number}}',
+        label: 'miles of pipeline (press)',
+      },
+      days: {
+        value: '{{n, number}}',
+        label: 'days until service resumed',
+      },
+      btc: {
+        value: '~{{n, number}}',
+        label: 'bitcoin paid (about 4.4 million dollars)',
+      },
       recovered: {
         value: '{{n, number}}',
         label: 'bitcoin recovered by the DOJ (about 2.3 million)',
@@ -244,6 +236,45 @@ export const filmEn = {
       backups: 'Make isolated backups and test them.',
       manual: 'Practise operating without the IT systems.',
       report: 'Notify the authorities early.',
+    },
+  },
+  cards: {
+    artery: {
+      kicker: 'One of the largest pipeline networks',
+      main: '5,500 miles',
+      caption:
+        'More than 5,500 miles per the press, carrying about 45% of the East Coast’s fuel (an estimate).',
+    },
+  },
+  layers: {
+    it: {
+      name: 'Information technology (IT)',
+      desc: 'Email, billing and office computers.',
+    },
+    ot: {
+      name: 'Operational technology (OT)',
+      desc: 'Equipment that runs pumps and valves. It must be kept apart from the other.',
+    },
+  },
+  flow: {
+    oldvpn: {
+      name: 'An old access',
+      desc: 'A VPN profile with no second factor that nobody had on record.',
+    },
+    itnet: {
+      name: 'The IT network',
+      desc: 'They get in with a valid password.',
+    },
+    shut: {
+      name: 'The pipeline, shut down',
+      desc: 'Control systems were not affected; it is closed as a precaution.',
+    },
+  },
+  grid: {
+    stations: {
+      title: 'Filling stations (illustrative)',
+      ok: 'With fuel',
+      damaged: 'Out of stock',
     },
   },
 };

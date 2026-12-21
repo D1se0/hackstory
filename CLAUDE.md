@@ -143,7 +143,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 ## Formato extendido (piloto: Stuxnet)
 
 - `content/attacks/stuxnet/extended/` (id `stuxnet-extended`, 32 pasos, 16:48, voz ES/EN). Se enlaza desde la ficha («Versión extendida») y desde la portada del reproductor; `content/extended.ts` resuelve `-extended`.
-- Escenas nuevas: `layers` (capas), `grid` (cuadrícula de celdas), `dossier` (expedientes que se escriben) y `card` (fecha/cifra/cita). Claves i18n: `layers.<id>.{name,desc}`, `grid.<id>.{title,<leyenda>}`, `docs.<id>.{title,stamp,l1..lN}`, `cards.<id>.{kicker,main,caption}`.
+- Escenas nuevas: `layers` (capas), `grid` (cuadrícula de celdas), `dossier` (expedientes que se escriben), `card` (fecha/cifra/cita), `chart` (gráfica que se dibuja), `flow` (cadena de etapas con testigo) e `inbox` (bandeja de correo). Las versiones cortas las usan en vez de repetir `network` (clave `charts.<id>.*`, `flow.<id>.{name,desc}`, `inbox.<id>.{from,subject,preview}`). Claves i18n: `layers.<id>.{name,desc}`, `grid.<id>.{title,<leyenda>}`, `docs.<id>.{title,stamp,l1..lN}`, `cards.<id>.{kicker,main,caption}`.
 - `scripts/generar-voces.mjs stuxnet-extended` (resuelve `<id>/extended`). Tras el piloto, replicar historia a historia **solo con aprobación del usuario**.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 

@@ -9,7 +9,17 @@ import tseslint from 'typescript-eslint';
 const noLiteralText = 'Texto visible escrito a fuego: usa i18n (t("clave")).';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'test-results', 'playwright-report'] },
+  {
+    ignores: [
+      'dist',
+      'coverage',
+      'test-results',
+      'playwright-report',
+      '.agents',
+      '.claude',
+      'agent',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

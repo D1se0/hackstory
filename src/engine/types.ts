@@ -121,7 +121,32 @@ export type Scene =
    */
   | { type: 'dossier'; pages: readonly { id: string; lines: number }[] }
   /** Tarjeta tipográfica a pantalla completa: `cards.<id>.{kicker,main,caption}`. */
-  | { type: 'card'; id: string; style: 'date' | 'number' | 'quote' };
+  | { type: 'card'; id: string; style: 'date' | 'number' | 'quote' }
+  /**
+   * Gráfica que se dibuja sola: `charts.<id>.{title,from,to}` y `charts.<id>.<marca>`.
+   * `points` son valores 0..1 repartidos a lo largo del eje; cada marca (`at` 0..1)
+   * aparece cuando la curva llega a ella. `bars` dibuja columnas en vez de línea.
+   * Se dibuja entre los segundos 0,8 y `draw` (por defecto 12).
+   */
+  | {
+      type: 'chart';
+      id: string;
+      kind: 'line' | 'bars';
+      points: readonly number[];
+      marks?: readonly { id: string; at: number }[];
+      draw?: number;
+    }
+  /**
+   * Cadena de etapas (p. ej. una cadena de suministro): `flow.<id>.{name,desc}`.
+   * El estado de cada etapa se pinta con `state` y los `packet` entre etapas son un
+   * testigo que recorre la cadena.
+   */
+  | { type: 'flow'; stages: readonly string[] }
+  /**
+   * Bandeja de correo: `inbox.title` y `inbox.<id>.{from,subject,preview}`. Los mensajes
+   * entran uno a uno; `state` los abre (`scanned`) o los infecta (`compromised`).
+   */
+  | { type: 'inbox'; messages: readonly string[] };
 
 export interface CameraKeyframe {
   at: number;

@@ -166,10 +166,7 @@ export const filmEn = {
     },
   },
   nodes: {
-    admin: 'Administrator',
     internet: 'Internet',
-    office: 'Office server',
-    supplier: 'Supplier’s machine',
     stranger: 'Stranger',
     login: 'Sign-in',
     server: 'Remote server',
@@ -179,25 +176,18 @@ export const filmEn = {
     pc3: 'Computer C',
     pc4: 'Computer D',
     pc5: 'Computer E',
-    scanner: 'Researcher',
-    open1: 'Exposed server',
-    open2: 'Exposed server',
-    open3: 'Exposed server',
     operator: 'Attack operator',
     list: 'List of machines',
     target1: 'Machine on the list',
     target2: 'Machine on the list',
     target3: 'Machine on the list',
-    infected: 'Attacked server',
-    neighbor1: 'Neighbour A',
-    neighbor2: 'Neighbour B',
     company: 'Company',
     patched: 'Patched server',
     box: 'Forgotten machine',
-    attacker: 'Attacker',
-    guard: 'Prior identification (NLA)',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     date: '14 May 2019: Microsoft releases the fix',
     legacy: 'Also for Windows XP and Server 2003, no longer supported',
@@ -214,7 +204,6 @@ export const filmEn = {
     traces: 'And it can be exploited without obvious traces',
   },
   counters: {
-    vulnerable: 'vulnerable computers exposed (estimate)',
     days: 'days between the patch and the first mass attacks',
   },
   milestones: {
@@ -234,10 +223,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      exposed: { value: '~{{n, number}}', label: 'vulnerable computers seen from the internet' },
-      days: { value: '{{n, number}}', label: 'days between the patch and the first mass attack' },
-      crashes: { value: '{{n, number}}', label: 'daily service crashes after the public module' },
-      nla: { value: '{{n, number}}', label: 'computers with NLA, which could not be checked' },
+      exposed: {
+        value: '~{{n, number}}',
+        label: 'vulnerable computers seen from the internet',
+      },
+      days: {
+        value: '{{n, number}}',
+        label: 'days between the patch and the first mass attack',
+      },
+      crashes: {
+        value: '{{n, number}}',
+        label: 'daily service crashes after the public module',
+      },
+      nla: {
+        value: '{{n, number}}',
+        label: 'computers with NLA, which could not be checked',
+      },
     },
     lessons: {
       window: 'The time between patch and attack is margin: use it.',
@@ -252,6 +253,43 @@ export const filmEn = {
       inventory: 'Keep an inventory of what is visible from outside.',
       replace: 'Replace or isolate unsupported systems.',
       watch: 'Watch for restarts, crashes and odd logins.',
+    },
+  },
+  cards: {
+    port: {
+      kicker: 'The remote desktop port',
+      main: '3389',
+      caption:
+        'Known as RDP. Before BlueKeep it was already a common way in for attackers, usually by guessing passwords.',
+    },
+    exposed: {
+      kicker: 'Vulnerable machines in plain view',
+      main: '950,000',
+      caption:
+        'Estimate by Robert Graham (Errata Security) after repeating the scan. Some could be decoys, and those requiring NLA could not be checked.',
+    },
+  },
+  docs: {
+    analysis: {
+      title: 'An attack, not a worm',
+      stamp: 'Analysis',
+      l1: 'The traffic showed no self-propagation.',
+      l2: 'The attacking server took its addresses from a list.',
+      l3: 'Why it never became a worm is not established in the sources consulted.',
+    },
+  },
+  flow: {
+    intruder: {
+      name: 'An attacker',
+      desc: 'With no valid credentials.',
+    },
+    gate: {
+      name: 'NLA',
+      desc: 'Asks for identity before letting anyone through.',
+    },
+    service: {
+      name: 'The vulnerable service',
+      desc: 'Never even talks to someone who has not identified themselves.',
     },
   },
 };

@@ -195,32 +195,14 @@ export const filmEn: typeof filmEs = {
     usa: 'FedEx',
   },
   nodes: {
-    agency: 'Agency',
-    tool: 'EternalBlue',
-    brokers: 'Shadow Brokers',
-    internet: 'Internet',
-    vendor: 'Microsoft',
-    router: 'Router',
-    updated1: 'Up to date',
-    updated2: 'Up to date',
-    old1: 'Pending',
-    old2: 'Hospital',
-    old3: 'Old server',
     worm: 'Infected',
     victim: 'Victim',
     backdoor: 'DoublePulsar',
     payload: 'WannaCry',
-    document: 'File',
-    filekey: 'AES key',
-    machinekey: 'Machine RSA',
-    attackerkey: 'Attacker',
-    sample: 'New copy',
-    domain: 'Domain',
-    researcher: 'MalwareTech',
-    before: 'Before',
-    after: 'After',
   },
-  terminal: { title: 're-enacted console — 12 May 2017' },
+  terminal: {
+    title: 're-enacted console — 12 May 2017',
+  },
   lines: {
     date: 'Friday, 12 May 2017',
     wake: 'the program starts up',
@@ -244,12 +226,15 @@ export const filmEn: typeof filmEs = {
     patched: 'With the patch: whatever does not fit is rejected',
   },
   counters: {
-    days: 'days since the patch',
     computers: 'computers (estimate)',
     appointments: 'appointments cancelled',
     countries: 'countries',
   },
-  processes: { system: 'system', office: 'office suite', wannacry: 'wannacry (re-enactment)' },
+  processes: {
+    system: 'system',
+    office: 'office suite',
+    wannacry: 'wannacry (re-enactment)',
+  },
   files: {
     report: 'report',
     budget: 'budget',
@@ -285,9 +270,18 @@ export const filmEn: typeof filmEs = {
   },
   ending: {
     stats: {
-      computers: { value: '{{n, number}}+', label: 'computers affected (estimates up to 300,000)' },
-      countries: { value: '~{{n, number}}', label: 'countries' },
-      appointments: { value: '{{n, number}}+', label: 'NHS appointments cancelled (estimate)' },
+      computers: {
+        value: '{{n, number}}+',
+        label: 'computers affected (estimates up to 300,000)',
+      },
+      countries: {
+        value: '~{{n, number}}',
+        label: 'countries',
+      },
+      appointments: {
+        value: '{{n, number}}+',
+        label: 'NHS appointments cancelled (estimate)',
+      },
     },
     lessons: {
       patch: 'The fix had existed for almost two months.',
@@ -302,6 +296,63 @@ export const filmEn: typeof filmEs = {
       backup: 'Keep offline backups and rehearse restoring them.',
       edr: 'Use endpoint detection (EDR) and act on its alerts.',
       plan: 'Have a response plan: whom to call and what to unplug.',
+    },
+  },
+  flow: {
+    tool: {
+      name: 'The tool',
+      desc: 'EternalBlue: a Windows flaw that, as widely reported, the NSA developed.',
+    },
+    leak: {
+      name: 'The leak',
+      desc: 'On 14 April 2017, The Shadow Brokers publish it.',
+    },
+    web: {
+      name: 'Within anyone’s reach',
+      desc: 'It is out on the internet, with no control over who uses it.',
+    },
+    may: {
+      name: 'The attack',
+      desc: 'On 12 May, WannaCry breaks out.',
+    },
+  },
+  cards: {
+    gap: {
+      kicker: 'Between the patch and the attack',
+      main: '59 days',
+      caption:
+        'Microsoft released MS17-010 on 14 March 2017. By the time the attack hit, 59 days had passed.',
+    },
+  },
+  layers: {
+    filekey: {
+      name: 'File key',
+      desc: 'AES-128, random and different for every file.',
+    },
+    machinekey: {
+      name: 'Machine key',
+      desc: 'An RSA-2048 pair created on each machine protects it.',
+    },
+    attackerkey: {
+      name: 'Attacker’s key',
+      desc: 'The private half of that pair is locked with a key only the attacker holds.',
+    },
+  },
+  docs: {
+    switch: {
+      title: 'The switch',
+      stamp: '12 May',
+      l1: 'Before acting, the program tried to reach an address that did not exist.',
+      l2: 'If there was no answer, it carried on.',
+      l3: 'MalwareTech registered it and it began to answer.',
+      l4: 'New infections stopped without doing harm.',
+    },
+    limits: {
+      title: 'Its limits',
+      stamp: 'A stroke of luck',
+      l1: 'It did not work on networks that force traffic through a proxy.',
+      l2: 'Variants with other addresses appeared; those were registered too.',
+      l3: 'It was not a defence: it was luck.',
     },
   },
 };

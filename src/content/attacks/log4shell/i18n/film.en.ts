@@ -165,27 +165,12 @@ export const filmEn = {
     },
   },
   nodes: {
-    shop: 'Shop',
-    bank: 'Banking',
-    game: 'Video game',
-    logger: 'Logging library',
-    records: 'Records',
     maintainers: 'Volunteer team',
     project: 'Open-source project',
     products: 'Thousands of products',
-    researcher: 'Researcher',
-    apache: 'Apache Foundation',
     outside: 'Outside data',
     service: 'Service',
     logbook: 'Service diary',
-    scan: 'Internal search',
-    own: 'Our own code',
-    vendor: 'A vendor’s product',
-    hidden: 'Hidden library',
-    scanners: 'Internet scanning',
-    target1: 'Unpatched service',
-    target2: 'Protected service',
-    target3: 'Unpatched service',
     board: 'Board (CSRB)',
     report: 'Report',
     industry: 'Industry',
@@ -195,7 +180,9 @@ export const filmEn = {
     component: 'Affected component',
     alert: 'Alert to the team',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     published: 'The flaw goes public (around 9 December)',
     scanning: 'The internet is scanned for vulnerable systems',
@@ -234,13 +221,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      days: { value: '~{{n, number}}', label: 'days between the report to Apache and publication' },
-      recommendations: { value: '{{n, number}}', label: 'CSRB recommendations' },
+      days: {
+        value: '~{{n, number}}',
+        label: 'days between the report to Apache and publication',
+      },
+      recommendations: {
+        value: '{{n, number}}',
+        label: 'CSRB recommendations',
+      },
       organizations: {
         value: '~{{n, number}}',
         label: 'organizations and individuals interviewed by the CSRB',
       },
-      years: { value: '{{n, number}}+', label: 'years of risk foreseen by the CSRB' },
+      years: {
+        value: '{{n, number}}+',
+        label: 'years of risk foreseen by the CSRB',
+      },
     },
     lessons: {
       inventory: 'Many companies did not know where they used the library.',
@@ -255,6 +251,44 @@ export const filmEn = {
       vendors: 'Ask your vendors what is inside.',
       response: 'Document how you respond to a vulnerability.',
       support: 'Support the open projects you depend on.',
+    },
+  },
+  docs: {
+    csrb: {
+      title: 'The programs’ logbook',
+      stamp: 'Per the CSRB',
+      l1: 'Log4j is an open-source logging framework.',
+      l2: 'It is based on Java.',
+      l3: 'It was built into thousands of other software packages.',
+    },
+  },
+  cards: {
+    notice: {
+      kicker: 'A private warning',
+      main: '24 Nov 2021',
+      caption:
+        'Per the press, a researcher at Alibaba Cloud warns the Apache Foundation. The flaw was registered as CVE-2021-44228.',
+    },
+  },
+  layers: {
+    app: {
+      name: 'Your application',
+      desc: 'What you think you are using.',
+    },
+    vendor: {
+      name: 'A vendor’s product',
+      desc: 'Which in turn brings pieces from others.',
+    },
+    logger: {
+      name: 'Log4j',
+      desc: 'Hidden inside, writing the log.',
+    },
+  },
+  grid: {
+    probes: {
+      title: 'Probes versus confirmed damage (illustrative; there is no reliable count)',
+      ok: 'Not probed',
+      isolated: 'Probed',
     },
   },
 };

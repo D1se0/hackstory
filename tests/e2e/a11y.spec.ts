@@ -116,6 +116,23 @@ test('formato extendido: capas, cuadrícula, expedientes y tarjetas (Stuxnet)', 
   }
 });
 
+test('escenas nuevas en las versiones cortas', async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const [id, steps] of [
+    ['wannacry', [2, 3, 8, 12]],
+    ['notpetya', [11]],
+    ['iloveyou', [3, 6]],
+  ] as const) {
+    await page.goto(`./#/cinematica/${id}`);
+    await button(page, 'Cinemática continua').click();
+    await button(page, 'Pausar').click();
+    for (const step of steps) {
+      await button(page, new RegExp(`Ir al paso ${step}:`)).click();
+      await audit(page, `${id} paso ${step}`);
+    }
+  }
+});
+
 test('disco y rescate (NotPetya)', async ({ page }) => {
   await page.goto('./#/cinematica/notpetya');
   await button(page, 'Cinemática continua').click();

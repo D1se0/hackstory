@@ -194,32 +194,14 @@ export const filmEs = {
     usa: 'FedEx',
   },
   nodes: {
-    agency: 'Agencia',
-    tool: 'EternalBlue',
-    brokers: 'Shadow Brokers',
-    internet: 'Internet',
-    vendor: 'Microsoft',
-    router: 'Router',
-    updated1: 'Al día',
-    updated2: 'Al día',
-    old1: 'Pendiente',
-    old2: 'Hospital',
-    old3: 'Servidor viejo',
     worm: 'Infectado',
     victim: 'Víctima',
     backdoor: 'DoublePulsar',
     payload: 'WannaCry',
-    document: 'Archivo',
-    filekey: 'Clave AES',
-    machinekey: 'RSA del equipo',
-    attackerkey: 'Atacante',
-    sample: 'Copia nueva',
-    domain: 'Dominio',
-    researcher: 'MalwareTech',
-    before: 'Antes',
-    after: 'Después',
   },
-  terminal: { title: 'consola recreada — 12 de mayo de 2017' },
+  terminal: {
+    title: 'consola recreada — 12 de mayo de 2017',
+  },
   lines: {
     date: 'Viernes, 12 de mayo de 2017',
     wake: 'el programa se pone en marcha',
@@ -243,12 +225,15 @@ export const filmEs = {
     patched: 'Con el parche: lo que no cabe se rechaza',
   },
   counters: {
-    days: 'días desde el parche',
     computers: 'equipos (estimación)',
     appointments: 'citas canceladas',
     countries: 'países',
   },
-  processes: { system: 'sistema', office: 'ofimática', wannacry: 'wannacry (recreación)' },
+  processes: {
+    system: 'sistema',
+    office: 'ofimática',
+    wannacry: 'wannacry (recreación)',
+  },
   files: {
     report: 'informe',
     budget: 'presupuesto',
@@ -288,8 +273,14 @@ export const filmEs = {
         value: '+{{n, number}}',
         label: 'equipos afectados (estimaciones de hasta 300.000)',
       },
-      countries: { value: '~{{n, number}}', label: 'países' },
-      appointments: { value: '+{{n, number}}', label: 'citas del NHS canceladas (estimación)' },
+      countries: {
+        value: '~{{n, number}}',
+        label: 'países',
+      },
+      appointments: {
+        value: '+{{n, number}}',
+        label: 'citas del NHS canceladas (estimación)',
+      },
     },
     lessons: {
       patch: 'La corrección existía casi dos meses antes.',
@@ -304,6 +295,63 @@ export const filmEs = {
       backup: 'Guarda copias desconectadas y ensaya la restauración.',
       edr: 'Usa detección en los equipos (EDR) y revisa sus avisos.',
       plan: 'Ten un plan de respuesta: a quién avisar y qué desconectar.',
+    },
+  },
+  flow: {
+    tool: {
+      name: 'La herramienta',
+      desc: 'EternalBlue: un fallo de Windows, que según se ha informado desarrolló la NSA.',
+    },
+    leak: {
+      name: 'La filtración',
+      desc: 'El 14 de abril de 2017, The Shadow Brokers la publican.',
+    },
+    web: {
+      name: 'Al alcance de todos',
+      desc: 'Queda publicada en internet, sin controlar quién la usa.',
+    },
+    may: {
+      name: 'El ataque',
+      desc: 'El 12 de mayo estalla WannaCry.',
+    },
+  },
+  cards: {
+    gap: {
+      kicker: 'Entre el parche y el ataque',
+      main: '59 días',
+      caption:
+        'Microsoft publicó MS17-010 el 14 de marzo de 2017. Cuando estalló el ataque habían pasado 59 días.',
+    },
+  },
+  layers: {
+    filekey: {
+      name: 'Clave del archivo',
+      desc: 'AES-128, aleatoria y distinta para cada archivo.',
+    },
+    machinekey: {
+      name: 'Clave del equipo',
+      desc: 'Una pareja RSA-2048 creada en cada equipo protege la anterior.',
+    },
+    attackerkey: {
+      name: 'Clave del atacante',
+      desc: 'La parte privada de esa pareja se cierra con una clave que solo tiene el atacante.',
+    },
+  },
+  docs: {
+    switch: {
+      title: 'El interruptor',
+      stamp: '12 de mayo',
+      l1: 'Antes de actuar, el programa intentaba conectar con una dirección que no existía.',
+      l2: 'Si no respondía, seguía adelante.',
+      l3: 'MalwareTech la registró y empezó a responder.',
+      l4: 'Las nuevas infecciones se detenían sin hacer daño.',
+    },
+    limits: {
+      title: 'Sus límites',
+      stamp: 'Un golpe de suerte',
+      l1: 'No funcionaba en redes que obligan a salir por un proxy.',
+      l2: 'Aparecieron variantes con otras direcciones, también registradas.',
+      l3: 'No era una defensa: era suerte.',
     },
   },
 };

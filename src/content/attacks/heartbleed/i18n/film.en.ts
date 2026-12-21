@@ -166,9 +166,6 @@ export const filmEn = {
     },
   },
   nodes: {
-    user: 'You',
-    lock: 'Encryption (TLS)',
-    site: 'Website',
     client: 'Client',
     server: 'Server',
     stranger: 'Stranger',
@@ -177,18 +174,6 @@ export const filmEn = {
     codenomicon: 'Codenomicon',
     openssl: 'OpenSSL',
     fix: 'Version 1.0.1g',
-    shop: 'Shop',
-    bank: 'Bank',
-    mail: 'Mail',
-    router: 'Router',
-    library: 'OpenSSL',
-    scanner: 'Survey',
-    internet: 'Internet',
-    site1: 'Vulnerable site',
-    site2: 'Vulnerable site',
-    site3: 'Vulnerable site',
-    oldkey: 'Old key',
-    newkey: 'New key',
     attacker: 'Attacker',
     portal: 'Agency portal',
     taxpayers: 'Taxpayer data',
@@ -197,7 +182,9 @@ export const filmEn = {
     hospitals: 'Hospital network',
     records: 'Patient data',
   },
-  terminal: { title: 'explanatory console' },
+  terminal: {
+    title: 'explanatory console',
+  },
   lines: {
     request: 'A small message asks for a large reply',
     logs: 'The server logs nothing out of the ordinary',
@@ -214,7 +201,6 @@ export const filmEn = {
   },
   counters: {
     kb: 'KB of memory per request (maximum)',
-    sites: 'certificates on vulnerable sites (estimate)',
     sins: 'social insurance numbers stolen',
     patients: 'patients with stolen data',
   },
@@ -233,10 +219,22 @@ export const filmEn = {
   },
   ending: {
     stats: {
-      sites: { value: '~{{n, number}}', label: 'certificates on vulnerable sites (Netcraft)' },
-      kb: { value: '{{n, number}} KB', label: 'of memory per request, at most' },
-      sins: { value: '~{{n, number}}', label: 'social insurance numbers stolen in Canada' },
-      patients: { value: '{{n, number}}', label: 'patients with stolen data (vector disputed)' },
+      sites: {
+        value: '~{{n, number}}',
+        label: 'certificates on vulnerable sites (Netcraft)',
+      },
+      kb: {
+        value: '{{n, number}} KB',
+        label: 'of memory per request, at most',
+      },
+      sins: {
+        value: '~{{n, number}}',
+        label: 'social insurance numbers stolen in Canada',
+      },
+      patients: {
+        value: '{{n, number}}',
+        label: 'patients with stolen data (vector disputed)',
+      },
     },
     lessons: {
       shared: 'A shared component multiplies the reach of a flaw.',
@@ -251,6 +249,51 @@ export const filmEn = {
       forward: 'Enable perfect forward secrecy.',
       inventory: 'Keep an inventory of libraries and who maintains them.',
       support: 'Support the open projects you depend on.',
+    },
+  },
+  layers: {
+    browser: {
+      name: 'Your browser',
+      desc: 'Shows the padlock: the connection is encrypted.',
+    },
+    tls: {
+      name: 'TLS',
+      desc: 'The protocol that encrypts the web, mail and many other services.',
+    },
+    openssl: {
+      name: 'OpenSSL',
+      desc: 'The library that implements it on millions of servers.',
+    },
+  },
+  flow: {
+    library: {
+      name: 'A library',
+      desc: 'OpenSSL, from 1.0.1 to 1.0.1f and 1.0.2-beta.',
+    },
+    servers: {
+      name: 'Web servers',
+      desc: 'Many used the same piece.',
+    },
+    mailrouters: {
+      name: 'Mail, routers and devices',
+      desc: 'A single bug was multiplied across all of them.',
+    },
+  },
+  grid: {
+    sites: {
+      title: 'Servers with a trusted certificate (illustrative, ~17% per Netcraft)',
+      ok: 'Without the vulnerable extension',
+      infected: 'Vulnerable extension active',
+    },
+  },
+  docs: {
+    rekey: {
+      title: 'Fixing the lock is not enough',
+      stamp: 'CISA',
+      l1: 'Patching does not bring back what already leaked.',
+      l2: 'Treat keys generated with vulnerable versions as compromised.',
+      l3: 'Generate them again and renew certificates and passwords.',
+      l4: 'Consider perfect forward secrecy.',
     },
   },
 };

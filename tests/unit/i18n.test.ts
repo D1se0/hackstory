@@ -14,6 +14,7 @@ import * as notpetya from '../../src/content/attacks/notpetya';
 import * as stuxnet from '../../src/content/attacks/stuxnet';
 import * as stuxnetExtended from '../../src/content/attacks/stuxnet/extended';
 import * as wannacryExtended from '../../src/content/attacks/wannacry/extended';
+import * as notpetyaExtended from '../../src/content/attacks/notpetya/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -232,6 +233,7 @@ describe.each(contentModules)('contenido de %s', (_name, { detail, resources }, 
 const extendedModules = [
   ['stuxnet-extended', stuxnetExtended],
   ['wannacry-extended', wannacryExtended],
+  ['notpetya-extended', notpetyaExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

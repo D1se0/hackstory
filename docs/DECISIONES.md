@@ -248,3 +248,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de WannaCry
 
 - 26 pasos (13:04) con las escenas nuevas; textos generados con un script a partir de fuentes leídas. Origen en la NSA y atribución a Corea del Norte se marcan como informado/acusación. Dominio del kill switch y direcciones de pago omitidos. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de NotPetya
+
+- 24 pasos (12:06). No se consultaron fuentes nuevas: todo sale de la versión corta ya verificada; la atribución (2018) y los cargos (2020) se marcan como acusaciones. Pendiente: QA visual paso a paso en móvil.

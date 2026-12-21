@@ -227,3 +227,12 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 | Costes: rango del GAO (100 M a >10.000 M$)                                                    | El GAO dijo no tener base para una cifra; la de 8.700 M$ es de analistas (Computerworld).                                                                                                                     |
 | «Al menos 14 agencias» como «según informes»                                                  | El GAO lo formula así; el «14» de otro testimonio se refiere a variantes.                                                                                                                                     |
 | Sin Ford ni el Parlamento británico                                                           | Solo aparecían en fuentes secundarias no comprobadas.                                                                                                                                                         |
+
+## Formato extendido (piloto Stuxnet)
+
+- **Qué**: versión larga (16:48, 32 pasos) por historia, como cinemática aparte (`<id>-extended`) enlazada desde la ficha y la portada del corto. Piloto en Stuxnet; replicar solo tras aprobación.
+- **Variedad visual**: cuatro escenas genéricas nuevas (capas, cuadrícula, expedientes, tarjetas) más mapas, líneas de tiempo, consola, sala de control y red, para no repetir el patrón del corto.
+- **Skills Remotion/Hyperframes/GSAP/Watch/Impeccable**: no están instaladas; GSAP sigue descartado (ver arriba). Todo se hace con el motor propio (función pura del tiempo).
+- **Rigor**: leídos Symantec, Langner, ISIS, Cert-IST, CBS/AP, NIST. No se pudieron leer Wired, NYT, De Volkskrant, OIEA ni Broadcom; la autoría, el agente infiltrado y el retraso de «dos años» se presentan como informados, no confirmados o interpretación de Langner.
+- **Voces**: pasos con silencio de ~10 s tras la locución (animación); si se amplía la narración, el reloj espera (`holding`).
+- **Capturas**: `docs/capturas/fase15/` (ES/EN, 4 tamaños).

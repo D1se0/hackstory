@@ -140,6 +140,13 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/iloveyou/`: 14 pasos (3:02), solo escenas existentes.
 - Rigor: leídos CERT/CC (CA-2000-04, copia en Attrition), dos testimonios del GAO (10 y 18-V-2000), CBS/AP y Computerworld. Cifras de CERT/CC (>300.000 sistemas, 14:00) y GAO (>420.000 equipos, 18:00) miden cosas distintas; daños de 100 M a >10.000 M$ sin base fiable (GAO); las «14 agencias» son «según informes». El sospechoso **no se nombra** (nunca condenado; cargos retirados el 21-VIII-2000). No mostrar código del gusano.
 
+## Formato extendido (piloto: Stuxnet)
+
+- `content/attacks/stuxnet/extended/` (id `stuxnet-extended`, 32 pasos, 16:48, voz ES/EN). Se enlaza desde la ficha («Versión extendida») y desde la portada del reproductor; `content/extended.ts` resuelve `-extended`.
+- Escenas nuevas: `layers` (capas), `grid` (cuadrícula de celdas), `dossier` (expedientes que se escriben) y `card` (fecha/cifra/cita). Claves i18n: `layers.<id>.{name,desc}`, `grid.<id>.{title,<leyenda>}`, `docs.<id>.{title,stamp,l1..lN}`, `cards.<id>.{kicker,main,caption}`.
+- `scripts/generar-voces.mjs stuxnet-extended` (resuelve `<id>/extended`). Tras el piloto, replicar historia a historia **solo con aprobación del usuario**.
+- Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
+
 ## Siguientes fases (una por ataque)
 
 - Candidatos: ver `docs/PROXIMAS.md` (15 casos ya presentes como «Próximamente»).

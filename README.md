@@ -16,6 +16,7 @@ paso a paso, como un documental animado sobre un globo en blanco y negro.
 - Diseño de atlas editorial: serifa, cristal esmerilado y un color propio para cada caso.
 - Motor de cinemáticas: pausa, búsqueda, velocidad, modo narrado, información por paso y pantalla final.
 - Once cinemáticas con sus fuentes: [ILOVEYOU](https://d1se0.github.io/hackstory/#/cinematica/iloveyou), [Log4Shell](https://d1se0.github.io/hackstory/#/cinematica/log4shell), [Colonial Pipeline](https://d1se0.github.io/hackstory/#/cinematica/colonial), [Gusano Morris](https://d1se0.github.io/hackstory/#/cinematica/morris), [Heartbleed](https://d1se0.github.io/hackstory/#/cinematica/heartbleed), [SolarWinds](https://d1se0.github.io/hackstory/#/cinematica/solarwinds), [BlueKeep](https://d1se0.github.io/hackstory/#/cinematica/bluekeep), [Mirai](https://d1se0.github.io/hackstory/#/cinematica/mirai), [WannaCry y EternalBlue](https://d1se0.github.io/hackstory/#/cinematica/wannacry), [Stuxnet](https://d1se0.github.io/hackstory/#/cinematica/stuxnet) y [NotPetya](https://d1se0.github.io/hackstory/#/cinematica/notpetya). Los demás casos aparecen como «Próximamente».
+- Formato extendido (piloto): [Stuxnet, a fondo](https://d1se0.github.io/hackstory/#/cinematica/stuxnet-extended), 32 pasos y casi 17 minutos con voz.
 - Español e inglés, uso con teclado, movimiento reducido, sonido opcional (apagado por defecto) y voz narradora con voces neuronales ya generadas (no hay que instalar nada; ver `docs/VOCES.md`).
 - Sin cookies, sin analítica y sin peticiones a terceros.
 

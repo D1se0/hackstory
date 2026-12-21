@@ -152,6 +152,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/solarwinds/extended/` (id `solarwinds-extended`, 19 pasos, 9:38, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. 18.000 es máximo de descargas, no víctimas; la atribución al SVR figura como atribución sin juicio.
 - `content/attacks/heartbleed/extended/` (id `heartbleed-extended`, 18 pasos, 9:18, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El vector de Community Health Systems queda como no confirmado; el detenido en Canadá es un acusado sin desenlace conocido.
 - `content/attacks/morris/extended/` (id `morris-extended`, 20 pasos, 10:02, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. La sentencia, el recurso y los costes por instalación vienen de Kehoe (fuente secundaria) y se marcan así.
+- `content/attacks/colonial/extended/` (id `colonial-extended`, 17 pasos, 8:26, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. La VPN antigua es lo que dijo el director ejecutivo (según la prensa); solo se atribuye el nombre del ransomware (DarkSide).
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

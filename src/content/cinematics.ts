@@ -23,6 +23,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'solarwinds-extended': () => import('./attacks/solarwinds/extended'),
   'heartbleed-extended': () => import('./attacks/heartbleed/extended'),
   'morris-extended': () => import('./attacks/morris/extended'),
+  'colonial-extended': () => import('./attacks/colonial/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

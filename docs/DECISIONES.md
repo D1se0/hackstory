@@ -272,3 +272,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de morris
 
 - 20 pasos (10:02). Sin fuentes nuevas; La sentencia, el recurso y los costes por instalación vienen de Kehoe (fuente secundaria) y se marcan así. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de colonial
+
+- 17 pasos (8:26). Sin fuentes nuevas; La VPN antigua es lo que dijo el director ejecutivo (según la prensa); solo se atribuye el nombre del ransomware (DarkSide). Pendiente: QA visual paso a paso en móvil.

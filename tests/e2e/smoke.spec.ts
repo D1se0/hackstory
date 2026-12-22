@@ -87,6 +87,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/sony-extended',
     './#/cinematica/mtgox-extended',
     './#/cinematica/ukrainegrid-extended',
+    './#/cinematica/bangladeshbank-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

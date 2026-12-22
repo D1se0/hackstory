@@ -352,3 +352,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Fase 23 — Banco de Bangladés 2016
 
 - 11 pasos (2:35). Fortune/Reuters (cuatro artículos de 2016), RFA/BenarNews (2019) y PCIJ (2020) leídos; SecurityWeek dio 403 y no se leyó la denuncia del Departamento de Justicia de 2018. Intentado: ~951 M$ (PCIJ; otras fuentes «casi mil millones»); 35 órdenes, 30 bloqueadas; 81 M$ a Filipinas; 20 M$ a Sri Lanka revertidos por un error de ortografía; ~15 M$ recuperados. Las cifras devueltas por un operador de casinos discrepan (RFA frente a PCIJ). Condenada solo la exdirectora de la sucursal (recurrió); la atribución a hackers norcoreanos es una alegación de la demanda de 2019, sin pruebas públicas en las fuentes leídas; la demanda de Bangladés se desestimó el 23-III-2020 (apelación sin resultado conocido). No se muestra técnica. Sin capturas de fase (pendiente).
+
+## Versión extendida de bangladeshbank
+
+- 13 pasos (5:02). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La atribución a hackers norcoreanos es solo una alegación de la demanda de 2019; condena única de la exdirectora de la sucursal; cifras recuperadas discrepantes. Pendiente: QA visual paso a paso en móvil.

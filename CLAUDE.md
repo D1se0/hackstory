@@ -217,6 +217,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/sony/extended/` (id `sony-extended`, 13 pasos, 5:08, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes.
 - `content/attacks/mtgox/extended/` (id `mtgox-extended`, 13 pasos, 5:02, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis.
 - `content/attacks/ukrainegrid/extended/` (id `ukrainegrid-extended`, 14 pasos, 5:15, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial sin juicio; la cifra de clientes difiere entre fuentes; las eléctricas adicionales son solo de ESET.
+- `content/attacks/bangladeshbank/extended/` (id `bangladeshbank-extended`, 13 pasos, 5:02, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Sin fuentes nuevas: reutiliza las de la versión corta. La atribución a hackers norcoreanos es solo una alegación de la demanda de 2019; condena única de la exdirectora de la sucursal; cifras recuperadas discrepantes.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

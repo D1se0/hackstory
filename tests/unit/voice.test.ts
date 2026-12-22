@@ -47,6 +47,7 @@ import * as bangladeshbankExtended from '../../src/content/attacks/bangladeshban
 import * as pegasusExtended from '../../src/content/attacks/pegasus/extended';
 import * as tritonExtended from '../../src/content/attacks/triton/extended';
 import * as capitaloneExtended from '../../src/content/attacks/capitalone/extended';
+import * as spectreExtended from '../../src/content/attacks/spectre/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -132,6 +133,7 @@ const modules = [
   ['pegasus-extended', pegasusExtended],
   ['triton-extended', tritonExtended],
   ['capitalone-extended', capitaloneExtended],
+  ['spectre-extended', spectreExtended],
   ['wannacry', wannacry],
 ] as const;
 

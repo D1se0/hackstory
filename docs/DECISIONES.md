@@ -331,4 +331,4 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de sony
 
-- 13 pasos (5:08). Sin fuentes nuevas; Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes. Pendiente: QA visual paso a paso en móvil.
+- 13 pasos (5:02). Sin fuentes nuevas; Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes. Pendiente: QA visual paso a paso en móvil.

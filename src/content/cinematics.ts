@@ -27,6 +27,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'colonial-extended': () => import('./attacks/colonial/extended'),
   'log4shell-extended': () => import('./attacks/log4shell/extended'),
   'iloveyou-extended': () => import('./attacks/iloveyou/extended'),
+  'slammer-extended': () => import('./attacks/slammer/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

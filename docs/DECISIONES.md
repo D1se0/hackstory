@@ -288,3 +288,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Fase 15 — SQL Slammer
 
 - 12 pasos (2:39). CAIDA (informe técnico, leído) para tamaño, velocidad, recuento y efectos; MS02-039 (leído) para el parche; InfoWorld (2010, leído) para cajeros, vuelos y la persistencia. The Register no se pudo leer. El 11,82 % de Corea del Sur es proporción de víctimas observadas, no balance de daños. No hay fuente leída sobre autoría: no se afirma. No mostrar el contenido del paquete. Sin capturas de fase (pendiente).
+
+## Versión extendida de slammer
+
+- 17 pasos (8:18). Sin fuentes nuevas; La comparación con Code Red (37 min) viene del resumen del artículo de IEEE, no leído; la anécdota de Siebel es de InfoWorld. Pendiente: QA visual paso a paso en móvil.

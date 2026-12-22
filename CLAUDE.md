@@ -84,6 +84,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 18 — Shamoon
 - [x] Fase 19 — Target 2013
 - [x] Fase 20 — Sony Pictures 2014
+- [x] Fase 21 — Mt. Gox
 
 ## Publicación
 
@@ -175,6 +176,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/sony/`: 11 pasos (2:35), solo escenas existentes.
 - Rigor: Declaración del FBI (vía TechCrunch), CBS, RTÉ, CFR, el comunicado del Tesoro (2-I-2015) y AP vía PBS (2018) leídos. No se pudieron leer la página del FBI, la denuncia del Departamento de Justicia ni la cronología de AP, ni hay cifra de costes en las fuentes leídas. La atribución a Corea del Norte es la conclusión oficial del FBI, con negación norcoreana y expertos críticos; la acusación de 2018 a Park Jin Hyok es solo una acusación sin juicio. Las fechas exactas del estreno final no se leyeron. No se reproducen datos personales filtrados.
+
+## Contenido de Mt. Gox
+
+- `content/attacks/mtgox/`: 11 pasos (2:36), solo escenas existentes.
+- Rigor: Fortune (reportaje de 2018 y noticia de 22-VI-2018), NBC/Reuters, ITPro y Cointelegraph leídos; CNN no se pudo leer (451). Las fuentes no distinguen entre bitcoin de clientes y propios (850.000 en total; 200.000 hallados, 650.000 dados por robados). Quién los robó no tiene condena; el acusado de blanquear 530.000 bitcoin lo niega y no se le acusa del robo. La hipótesis de un fraude interno es especulación de críticos. Sentencia de 15-III-2019: culpable de manipular datos, absuelto de malversación; el recurso se menciona según una fuente. No se muestra técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

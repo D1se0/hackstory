@@ -156,6 +156,7 @@ const entries = [
     year: 2014,
     category: 'fraud',
     location: [139.69, 35.69],
+    load: () => import('./mtgox'),
   },
   {
     id: 'ukrainegrid',

@@ -4,6 +4,7 @@ import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
 import * as colonial from '../../src/content/attacks/colonial';
 import * as iloveyou from '../../src/content/attacks/iloveyou';
+import * as bangladeshbank from '../../src/content/attacks/bangladeshbank';
 import * as ukrainegrid from '../../src/content/attacks/ukrainegrid';
 import * as mtgox from '../../src/content/attacks/mtgox';
 import * as sony from '../../src/content/attacks/sony';
@@ -164,6 +165,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 
 const contentModules = [
   ['iloveyou', iloveyou, iloveyou.cinematic],
+  ['bangladeshbank', bangladeshbank, bangladeshbank.cinematic],
   ['ukrainegrid', ukrainegrid, ukrainegrid.cinematic],
   ['mtgox', mtgox, mtgox.cinematic],
   ['sony', sony, sony.cinematic],

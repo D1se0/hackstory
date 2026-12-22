@@ -86,6 +86,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 20 — Sony Pictures 2014
 - [x] Fase 21 — Mt. Gox
 - [x] Fase 22 — Red eléctrica de Ucrania 2015
+- [x] Fase 23 — Banco de Bangladés 2016
 
 ## Publicación
 
@@ -187,6 +188,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/ukrainegrid/`: 12 pasos (2:50), solo escenas existentes.
 - Rigor: Alerta de CISA (actualizada en 2021), CCDCOE, CFR y dos noticias de Reuters vía Fortune leídos; el informe de E-ISAC/SANS y el estudio de CyOTE no se pudieron leer. Clientes afectados: ~225.000 (CISA, CCDCOE) frente a más de 230.000 (CFR, sin fuente); la duración de hasta seis horas es solo de CFR. El papel de BlackEnergy como vía de entrada lo califica CISA de desconocido. Las eléctricas adicionales son una afirmación de ESET sin confirmación oficial. CISA no pudo revisar la evidencia técnica; la atribución a actores rusos es oficial (EE. UU., 2021), con el SBU de acuerdo y sin respuesta del Kremlin en los textos leídos. No se muestra técnica.
+
+## Contenido de Banco de Bangladés 2016
+
+- `content/attacks/bangladeshbank/`: 11 pasos (2:35), solo escenas existentes.
+- Rigor: Fortune/Reuters (cuatro artículos de 2016), RFA/BenarNews (2019) y PCIJ (2020) leídos; SecurityWeek dio 403 y no se leyó la denuncia del Departamento de Justicia de 2018. Intentado: ~951 M$ (PCIJ; otras fuentes «casi mil millones»); 35 órdenes, 30 bloqueadas; 81 M$ a Filipinas; 20 M$ a Sri Lanka revertidos por un error de ortografía; ~15 M$ recuperados. Las cifras devueltas por un operador de casinos discrepan (RFA frente a PCIJ). Condenada solo la exdirectora de la sucursal (recurrió); la atribución a hackers norcoreanos es una alegación de la demanda de 2019, sin pruebas públicas en las fuentes leídas; la demanda de Bangladés se desestimó el 23-III-2020 (apelación sin resultado conocido). No se muestra técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

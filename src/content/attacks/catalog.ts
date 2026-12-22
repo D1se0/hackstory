@@ -172,6 +172,7 @@ const entries = [
     year: 2016,
     category: 'fraud',
     location: [90.41, 23.81],
+    load: () => import('./bangladeshbank'),
   },
   {
     id: 'pegasus',

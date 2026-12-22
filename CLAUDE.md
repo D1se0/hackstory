@@ -203,6 +203,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/shamoon/extended/` (id `shamoon-extended`, 15 pasos, 5:45, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Lo del infiltrado es solo del CCDCOE; la atribución a Irán carece de pruebas públicas; RasGas solo consta en CFR.
 - `content/attacks/target/extended/` (id `target-extended`, 15 pasos, 5:50, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma.
 - `content/attacks/sony/extended/` (id `sony-extended`, 13 pasos, 5:08, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes.
+- `content/attacks/mtgox/extended/` (id `mtgox-extended`, 13 pasos, 5:02, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

@@ -36,6 +36,7 @@ import * as auroraExtended from '../../src/content/attacks/aurora/extended';
 import * as shamoonExtended from '../../src/content/attacks/shamoon/extended';
 import * as targetExtended from '../../src/content/attacks/target/extended';
 import * as sonyExtended from '../../src/content/attacks/sony/extended';
+import * as mtgoxExtended from '../../src/content/attacks/mtgox/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -276,6 +277,7 @@ const extendedModules = [
   ['shamoon-extended', shamoonExtended],
   ['target-extended', targetExtended],
   ['sony-extended', sonyExtended],
+  ['mtgox-extended', mtgoxExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

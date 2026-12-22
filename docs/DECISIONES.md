@@ -336,3 +336,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Fase 21 — Mt. Gox
 
 - 11 pasos (2:36). Fortune (reportaje de 2018 y noticia de 22-VI-2018), NBC/Reuters, ITPro y Cointelegraph leídos; CNN no se pudo leer (451). Las fuentes no distinguen entre bitcoin de clientes y propios (850.000 en total; 200.000 hallados, 650.000 dados por robados). Quién los robó no tiene condena; el acusado de blanquear 530.000 bitcoin lo niega y no se le acusa del robo. La hipótesis de un fraude interno es especulación de críticos. Sentencia de 15-III-2019: culpable de manipular datos, absuelto de malversación; el recurso se menciona según una fuente. No se muestra técnica. Sin capturas de fase (pendiente).
+
+## Versión extendida de mtgox
+
+- 13 pasos (5:02). Sin fuentes nuevas; El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis. Pendiente: QA visual paso a paso en móvil.

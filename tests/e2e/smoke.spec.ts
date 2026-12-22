@@ -85,6 +85,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/shamoon-extended',
     './#/cinematica/target-extended',
     './#/cinematica/sony-extended',
+    './#/cinematica/mtgox-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

@@ -188,6 +188,7 @@ const entries = [
     year: 2017,
     category: 'sabotage',
     location: [45, 24],
+    load: () => import('./triton'),
   },
   {
     id: 'capitalone',

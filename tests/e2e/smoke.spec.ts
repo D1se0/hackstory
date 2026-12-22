@@ -98,6 +98,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/colonial',
     './#/cinematica/log4shell',
     './#/cinematica/iloveyou',
+    './#/cinematica/triton',
     './#/cinematica/pegasus',
     './#/cinematica/bangladeshbank',
     './#/cinematica/ukrainegrid',

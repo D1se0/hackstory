@@ -8,7 +8,6 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 
 | Id           | Año  | Categoría      | Por qué es interesante                                                         | Qué verificar / fuentes a buscar                                        |
 | ------------ | ---- | -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `triton`     | 2017 | Sabotaje       | Llegó a los sistemas de seguridad de una planta petroquímica.                  | Informes de Mandiant y Dragos; atribución discutida.                    |
 | `capitalone` | 2019 | Filtración     | Mala configuración en la nube; más de cien millones de personas.               | Denuncia del Departamento de Justicia, sanción de la OCC, sentencia.    |
 | `spectre`    | 2018 | Vulnerabilidad | Fallos en el diseño de los procesadores, no en el software.                    | Publicaciones originales (Project Zero, TU Graz) y parches.             |
 | `kaseya`     | 2021 | Ransomware     | Ransomware repartido a más de mil empresas a través de proveedores de TI.      | Comunicados de Kaseya y CISA; acciones judiciales contra REvil.         |

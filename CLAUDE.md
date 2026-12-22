@@ -88,6 +88,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 22 — Red eléctrica de Ucrania 2015
 - [x] Fase 23 — Banco de Bangladés 2016
 - [x] Fase 24 — Pegasus
+- [x] Fase 25 — Triton 2017
 
 ## Publicación
 
@@ -199,6 +200,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/pegasus/`: 10 pasos (2:27), solo escenas existentes.
 - Rigor: Citizen Lab (2016), TechCrunch (2016 y 2024), Amnistía Internacional (2025) y Meta (2025) leídos; The Hacker News dio 403, así que el desglose del veredicto (punitivos/compensatorios) no se leyó y solo se cita la cifra de Amnistía (más de 167 M$). No se leyó nada sobre la demanda de Apple de 2021 ni la lista de entidades del Departamento de Comercio: no se afirman. El día en que llegaron los SMS al laboratorio difiere entre Citizen Lab (10-11 de agosto) y TechCrunch (12). La atribución a los Emiratos es «probable», no afirmada. NSO niega abusos y estudia recurrir; lo probado en juicio se limita al caso de WhatsApp. No se explica la técnica.
+
+## Contenido de Triton 2017
+
+- `content/attacks/triton/`: 10 pasos (2:29), solo escenas existentes.
+- Rigor: Mandiant (Google Cloud, 2017), MIT Technology Review (2019), alerta AL17-015 del Centro Canadiense, CSO (2019) y el aviso AA22-083A de CISA leídos; SecurityWeek dio 403, el informe MAR-17-352-01 dio 404 y el PDF del IC3 no se pudo extraer. La atribución al instituto de Moscú es de FireEye (2018, vía MIT), sin pruebas concluyentes; Mandiant en 2017 no atribuyó. La acusación de EE. UU. (24-III-2022) es una acusación, sin juicio; no se leyó la respuesta de Rusia ni las sanciones del Tesoro. La víctima no está nombrada: la prensa dice petroquímica saudí (relato del responsable de la respuesta), CISA dice «refinería extranjera». El objetivo de causar daño físico es una valoración con confianza moderada; el peor caso (gas tóxico) no es un hallazgo. La segunda instalación (2019) viene de CSO/FireEye, sin nombre. No se explica la técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

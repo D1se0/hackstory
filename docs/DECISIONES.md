@@ -340,3 +340,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de mtgox
 
 - 13 pasos (5:02). Sin fuentes nuevas; El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis. Pendiente: QA visual paso a paso en móvil.
+
+## Fase 22 — Red eléctrica de Ucrania 2015
+
+- 12 pasos (2:50). Alerta de CISA (actualizada en 2021), CCDCOE, CFR y dos noticias de Reuters vía Fortune leídos; el informe de E-ISAC/SANS y el estudio de CyOTE no se pudieron leer. Clientes afectados: ~225.000 (CISA, CCDCOE) frente a más de 230.000 (CFR, sin fuente); la duración de hasta seis horas es solo de CFR. El papel de BlackEnergy como vía de entrada lo califica CISA de desconocido. Las eléctricas adicionales son una afirmación de ESET sin confirmación oficial. CISA no pudo revisar la evidencia técnica; la atribución a actores rusos es oficial (EE. UU., 2021), con el SBU de acuerdo y sin respuesta del Kremlin en los textos leídos. No se muestra técnica. Sin capturas de fase (pendiente).

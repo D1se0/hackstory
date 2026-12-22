@@ -8,7 +8,6 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 
 | Id               | Año  | Categoría      | Por qué es interesante                                                         | Qué verificar / fuentes a buscar                                                        |
 | ---------------- | ---- | -------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `ukrainegrid`    | 2015 | Sabotaje       | Uno de los primeros apagones causados por un ciberataque.                      | Informe del E-ISAC/SANS (2016); CISA.                                                   |
 | `bangladeshbank` | 2016 | Fraude         | Transferencias fraudulentas por SWIFT; ~81 M$ robados de 951 M$ intentados.    | Informes del banco central de Bangladés, Reuters, SWIFT.                                |
 | `pegasus`        | 2016 | Espionaje      | Programa espía comercial, a veces sin que la víctima haga clic.                | Citizen Lab, Amnesty Tech, informes de Apple/WhatsApp; el fabricante lo niega en parte. |
 | `triton`         | 2017 | Sabotaje       | Llegó a los sistemas de seguridad de una planta petroquímica.                  | Informes de Mandiant y Dragos; atribución discutida.                                    |

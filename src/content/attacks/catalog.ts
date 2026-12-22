@@ -164,6 +164,7 @@ const entries = [
     year: 2015,
     category: 'sabotage',
     location: [24.71, 48.92],
+    load: () => import('./ukrainegrid'),
   },
   {
     id: 'bangladeshbank',

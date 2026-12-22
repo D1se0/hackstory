@@ -85,6 +85,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 19 — Target 2013
 - [x] Fase 20 — Sony Pictures 2014
 - [x] Fase 21 — Mt. Gox
+- [x] Fase 22 — Red eléctrica de Ucrania 2015
 
 ## Publicación
 
@@ -181,6 +182,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/mtgox/`: 11 pasos (2:36), solo escenas existentes.
 - Rigor: Fortune (reportaje de 2018 y noticia de 22-VI-2018), NBC/Reuters, ITPro y Cointelegraph leídos; CNN no se pudo leer (451). Las fuentes no distinguen entre bitcoin de clientes y propios (850.000 en total; 200.000 hallados, 650.000 dados por robados). Quién los robó no tiene condena; el acusado de blanquear 530.000 bitcoin lo niega y no se le acusa del robo. La hipótesis de un fraude interno es especulación de críticos. Sentencia de 15-III-2019: culpable de manipular datos, absuelto de malversación; el recurso se menciona según una fuente. No se muestra técnica.
+
+## Contenido de Red eléctrica de Ucrania 2015
+
+- `content/attacks/ukrainegrid/`: 12 pasos (2:50), solo escenas existentes.
+- Rigor: Alerta de CISA (actualizada en 2021), CCDCOE, CFR y dos noticias de Reuters vía Fortune leídos; el informe de E-ISAC/SANS y el estudio de CyOTE no se pudieron leer. Clientes afectados: ~225.000 (CISA, CCDCOE) frente a más de 230.000 (CFR, sin fuente); la duración de hasta seis horas es solo de CFR. El papel de BlackEnergy como vía de entrada lo califica CISA de desconocido. Las eléctricas adicionales son una afirmación de ESET sin confirmación oficial. CISA no pudo revisar la evidencia técnica; la atribución a actores rusos es oficial (EE. UU., 2021), con el SBU de acuerdo y sin respuesta del Kremlin en los textos leídos. No se muestra técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

@@ -161,7 +161,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 ## Contenido de Shamoon
 
-- `content/attacks/shamoon/`: 12 pasos (2:46), solo escenas existentes.
+- `content/attacks/shamoon/`: 12 pasos (2:45), solo escenas existentes.
 - Rigor: CCDCOE, NBC (28-VIII-2012), CFR y dos análisis de Unit 42 leídos. No se pudieron leer el comunicado de Aramco, el aviso de CISA, Symantec, The Register, eWeek ni Dark Reading. Cifras de equipos dispares (30.000 según Aramco vía NBC; ~35.000 CFR). Que el ataque lo lanzara un infiltrado lo dice solo el CCDCOE (no contrastado); la atribución a Irán es de fuentes de inteligencia de EE. UU. sin pruebas públicas. RasGas solo consta en CFR. No se muestra código ni técnica; no se reproducen credenciales publicadas por los atacantes.
 
 ## Formato extendido (piloto: Stuxnet)
@@ -182,6 +182,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/slammer/extended/` (id `slammer-extended`, 17 pasos, 8:18, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. La comparación con Code Red (37 min) viene del resumen del artículo de IEEE, no leído; la anécdota de Siebel es de InfoWorld.
 - `content/attacks/estonia/extended/` (id `estonia-extended`, 15 pasos, 5:47, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución discutida y sin condenas conocidas por los ataques; cifras de pérdidas de Hansabank dispares y el millón de ordenadores es del ministro; no se pudo leer StratCom ni CSMonitor.
 - `content/attacks/aurora/extended/` (id `aurora-extended`, 14 pasos, 5:33, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Google y la comparación con otras campañas vienen de prensa y Citizen Lab; el texto original de Google no se pudo leer; atribución sin confirmar.
+- `content/attacks/shamoon/extended/` (id `shamoon-extended`, 15 pasos, 5:45, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Lo del infiltrado es solo del CCDCOE; la atribución a Irán carece de pruebas públicas; RasGas solo consta en CFR.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

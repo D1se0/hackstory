@@ -33,6 +33,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'slammer-extended': () => import('./attacks/slammer/extended'),
   'estonia-extended': () => import('./attacks/estonia/extended'),
   'aurora-extended': () => import('./attacks/aurora/extended'),
+  'shamoon-extended': () => import('./attacks/shamoon/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

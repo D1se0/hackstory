@@ -82,6 +82,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/slammer-extended',
     './#/cinematica/estonia-extended',
     './#/cinematica/aurora-extended',
+    './#/cinematica/shamoon-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

@@ -167,7 +167,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 ## Contenido de Target 2013
 
-- `content/attacks/target/`: 12 pasos (2:42), solo escenas existentes.
+- `content/attacks/target/`: 12 pasos (2:43), solo escenas existentes.
 - Rigor: Fiscalías de Connecticut, California y Washington D. C. (acuerdo de 23-V-2017), CBS y NBC/Reuters sobre el informe del Senado leídos. El informe del Senado, el comunicado de Target y Krebs no se pudieron leer (403): lo que dice el informe se cita a través de CBS/NBC. La fecha exacta del anuncio público (19-XII-2013) solo consta en un resumen parcial y no se afirma. No se halló el coste propio de Target ni procesos penales. Cifras: >41 M de cuentas de tarjeta y >60 M de clientes con datos de contacto (fiscalías); California habla de >40 M. El nombre del proveedor viene de CBS. No se muestra código ni técnica.
 
 ## Formato extendido (piloto: Stuxnet)
@@ -189,6 +189,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/estonia/extended/` (id `estonia-extended`, 15 pasos, 5:47, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución discutida y sin condenas conocidas por los ataques; cifras de pérdidas de Hansabank dispares y el millón de ordenadores es del ministro; no se pudo leer StratCom ni CSMonitor.
 - `content/attacks/aurora/extended/` (id `aurora-extended`, 14 pasos, 5:33, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Google y la comparación con otras campañas vienen de prensa y Citizen Lab; el texto original de Google no se pudo leer; atribución sin confirmar.
 - `content/attacks/shamoon/extended/` (id `shamoon-extended`, 15 pasos, 5:45, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Lo del infiltrado es solo del CCDCOE; la atribución a Irán carece de pruebas públicas; RasGas solo consta en CFR.
+- `content/attacks/target/extended/` (id `target-extended`, 15 pasos, 5:50, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

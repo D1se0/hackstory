@@ -319,4 +319,8 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Fase 19 — Target 2013
 
-- 12 pasos (2:42). Fiscalías de Connecticut, California y Washington D. C. (acuerdo de 23-V-2017), CBS y NBC/Reuters sobre el informe del Senado leídos. El informe del Senado, el comunicado de Target y Krebs no se pudieron leer (403): lo que dice el informe se cita a través de CBS/NBC. La fecha exacta del anuncio público (19-XII-2013) solo consta en un resumen parcial y no se afirma. No se halló el coste propio de Target ni procesos penales. Cifras: >41 M de cuentas de tarjeta y >60 M de clientes con datos de contacto (fiscalías); California habla de >40 M. El nombre del proveedor viene de CBS. No se muestra código ni técnica. Sin capturas de fase (pendiente).
+- 12 pasos (2:43). Fiscalías de Connecticut, California y Washington D. C. (acuerdo de 23-V-2017), CBS y NBC/Reuters sobre el informe del Senado leídos. El informe del Senado, el comunicado de Target y Krebs no se pudieron leer (403): lo que dice el informe se cita a través de CBS/NBC. La fecha exacta del anuncio público (19-XII-2013) solo consta en un resumen parcial y no se afirma. No se halló el coste propio de Target ni procesos penales. Cifras: >41 M de cuentas de tarjeta y >60 M de clientes con datos de contacto (fiscalías); California habla de >40 M. El nombre del proveedor viene de CBS. No se muestra código ni técnica. Sin capturas de fase (pendiente).
+
+## Versión extendida de target
+
+- 15 pasos (5:50). Sin fuentes nuevas; El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma. Pendiente: QA visual paso a paso en móvil.

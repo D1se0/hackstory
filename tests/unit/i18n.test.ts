@@ -32,6 +32,7 @@ import * as slammerExtended from '../../src/content/attacks/slammer/extended';
 import * as estoniaExtended from '../../src/content/attacks/estonia/extended';
 import * as auroraExtended from '../../src/content/attacks/aurora/extended';
 import * as shamoonExtended from '../../src/content/attacks/shamoon/extended';
+import * as targetExtended from '../../src/content/attacks/target/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -268,6 +269,7 @@ const extendedModules = [
   ['estonia-extended', estoniaExtended],
   ['aurora-extended', auroraExtended],
   ['shamoon-extended', shamoonExtended],
+  ['target-extended', targetExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

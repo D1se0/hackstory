@@ -31,6 +31,7 @@ import * as slammerExtended from '../../src/content/attacks/slammer/extended';
 import * as estoniaExtended from '../../src/content/attacks/estonia/extended';
 import * as auroraExtended from '../../src/content/attacks/aurora/extended';
 import * as shamoonExtended from '../../src/content/attacks/shamoon/extended';
+import * as targetExtended from '../../src/content/attacks/target/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -100,6 +101,7 @@ const modules = [
   ['estonia-extended', estoniaExtended],
   ['aurora-extended', auroraExtended],
   ['shamoon-extended', shamoonExtended],
+  ['target-extended', targetExtended],
   ['wannacry', wannacry],
 ] as const;
 

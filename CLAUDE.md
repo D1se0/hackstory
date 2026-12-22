@@ -89,6 +89,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 23 — Banco de Bangladés 2016
 - [x] Fase 24 — Pegasus
 - [x] Fase 25 — Triton 2017
+- [x] Fase 26 — Capital One 2019
 
 ## Publicación
 
@@ -205,6 +206,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/triton/`: 10 pasos (2:29), solo escenas existentes.
 - Rigor: Mandiant (Google Cloud, 2017), MIT Technology Review (2019), alerta AL17-015 del Centro Canadiense, CSO (2019) y el aviso AA22-083A de CISA leídos; SecurityWeek dio 403, el informe MAR-17-352-01 dio 404 y el PDF del IC3 no se pudo extraer. La atribución al instituto de Moscú es de FireEye (2018, vía MIT), sin pruebas concluyentes; Mandiant en 2017 no atribuyó. La acusación de EE. UU. (24-III-2022) es una acusación, sin juicio; no se leyó la respuesta de Rusia ni las sanciones del Tesoro. La víctima no está nombrada: la prensa dice petroquímica saudí (relato del responsable de la respuesta), CISA dice «refinería extranjera». El objetivo de causar daño físico es una valoración con confianza moderada; el peor caso (gas tóxico) no es un hallazgo. La segunda instalación (2019) viene de CSO/FireEye, sin nombre. No se explica la técnica.
+
+## Contenido de Capital One 2019
+
+- `content/attacks/capitalone/`: 10 pasos (2:31), solo escenas existentes.
+- Rigor: CBS, Fortune (AP), CyberScoop, Banking Dive y CFO leídos; SecurityWeek dio 403 y no se leyó la denuncia del Departamento de Justicia ni el comunicado de la OCC. Cifras: ~106 M de personas (100 M en EE. UU. y ~6 M en Canadá, CyberScoop); ~140.000 números de la seguridad social y ~80.000 de cuentas bancarias (AP). El día exacto del anuncio (julio de 2019) no se leyó. Aviso al banco de alguien que había conversado en línea con la acusada (CBS, fuerzas de seguridad). Banking Dive: condenada en junio de 2022 por fraude electrónico y cinco cargos de acceso no autorizado, sin pena fijada en el texto leído (no se afirma pena); Banking Dive dice que instaló minería de criptomonedas y AP que no hay pruebas de beneficio con los datos del banco. Sanción de la OCC de 80 M$ (6-VIII-2020) por la gestión de riesgos antes de migrar a la nube, orden de la Reserva Federal, terminada el 31-VIII-2022; demanda colectiva de 190 M$ (el banco y AWS niegan responsabilidad). Sin cifra de coste propio. No se explica la técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

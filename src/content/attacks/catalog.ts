@@ -196,6 +196,7 @@ const entries = [
     year: 2019,
     category: 'breach',
     location: [-77.2, 38.93],
+    load: () => import('./capitalone'),
   },
   {
     id: 'spectre',

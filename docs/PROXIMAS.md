@@ -6,12 +6,11 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 > Los resúmenes del catálogo son de **conocimiento general**: hay que verificar cada dato con fuentes
 > antes de publicar la cinemática (y anotar en `docs/DECISIONES.md` lo que no se pueda leer).
 
-| Id           | Año  | Categoría      | Por qué es interesante                                                         | Qué verificar / fuentes a buscar                                        |
-| ------------ | ---- | -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `capitalone` | 2019 | Filtración     | Mala configuración en la nube; más de cien millones de personas.               | Denuncia del Departamento de Justicia, sanción de la OCC, sentencia.    |
-| `spectre`    | 2018 | Vulnerabilidad | Fallos en el diseño de los procesadores, no en el software.                    | Publicaciones originales (Project Zero, TU Graz) y parches.             |
-| `kaseya`     | 2021 | Ransomware     | Ransomware repartido a más de mil empresas a través de proveedores de TI.      | Comunicados de Kaseya y CISA; acciones judiciales contra REvil.         |
-| `xz`         | 2024 | Vulnerabilidad | Puerta trasera escondida en una librería de Linux, descubierta por casualidad. | Aviso de Red Hat/CISA, hilo de Andres Freund, análisis de la comunidad. |
+| Id        | Año  | Categoría      | Por qué es interesante                                                         | Qué verificar / fuentes a buscar                                        |
+| --------- | ---- | -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `spectre` | 2018 | Vulnerabilidad | Fallos en el diseño de los procesadores, no en el software.                    | Publicaciones originales (Project Zero, TU Graz) y parches.             |
+| `kaseya`  | 2021 | Ransomware     | Ransomware repartido a más de mil empresas a través de proveedores de TI.      | Comunicados de Kaseya y CISA; acciones judiciales contra REvil.         |
+| `xz`      | 2024 | Vulnerabilidad | Puerta trasera escondida en una librería de Linux, descubierta por casualidad. | Aviso de Red Hat/CISA, hilo de Andres Freund, análisis de la comunidad. |
 
 ## Otras ideas
 

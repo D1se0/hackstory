@@ -37,6 +37,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'aurora-extended': () => import('./attacks/aurora/extended'),
   'shamoon-extended': () => import('./attacks/shamoon/extended'),
   'target-extended': () => import('./attacks/target/extended'),
+  'sony-extended': () => import('./attacks/sony/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

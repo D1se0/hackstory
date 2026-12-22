@@ -327,4 +327,8 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Fase 20 — Sony Pictures 2014
 
-- 11 pasos (2:36). Declaración del FBI (vía TechCrunch), CBS, RTÉ, CFR, el comunicado del Tesoro (2-I-2015) y AP vía PBS (2018) leídos. No se pudieron leer la página del FBI, la denuncia del Departamento de Justicia ni la cronología de AP, ni hay cifra de costes en las fuentes leídas. La atribución a Corea del Norte es la conclusión oficial del FBI, con negación norcoreana y expertos críticos; la acusación de 2018 a Park Jin Hyok es solo una acusación sin juicio. Las fechas exactas del estreno final no se leyeron. No se reproducen datos personales filtrados. Sin capturas de fase (pendiente).
+- 11 pasos (2:35). Declaración del FBI (vía TechCrunch), CBS, RTÉ, CFR, el comunicado del Tesoro (2-I-2015) y AP vía PBS (2018) leídos. No se pudieron leer la página del FBI, la denuncia del Departamento de Justicia ni la cronología de AP, ni hay cifra de costes en las fuentes leídas. La atribución a Corea del Norte es la conclusión oficial del FBI, con negación norcoreana y expertos críticos; la acusación de 2018 a Park Jin Hyok es solo una acusación sin juicio. Las fechas exactas del estreno final no se leyeron. No se reproducen datos personales filtrados. Sin capturas de fase (pendiente).
+
+## Versión extendida de sony
+
+- 13 pasos (5:08). Sin fuentes nuevas; Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes. Pendiente: QA visual paso a paso en móvil.

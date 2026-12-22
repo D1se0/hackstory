@@ -173,7 +173,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 ## Contenido de Sony Pictures 2014
 
-- `content/attacks/sony/`: 11 pasos (2:36), solo escenas existentes.
+- `content/attacks/sony/`: 11 pasos (2:35), solo escenas existentes.
 - Rigor: Declaración del FBI (vía TechCrunch), CBS, RTÉ, CFR, el comunicado del Tesoro (2-I-2015) y AP vía PBS (2018) leídos. No se pudieron leer la página del FBI, la denuncia del Departamento de Justicia ni la cronología de AP, ni hay cifra de costes en las fuentes leídas. La atribución a Corea del Norte es la conclusión oficial del FBI, con negación norcoreana y expertos críticos; la acusación de 2018 a Park Jin Hyok es solo una acusación sin juicio. Las fechas exactas del estreno final no se leyeron. No se reproducen datos personales filtrados.
 
 ## Formato extendido (piloto: Stuxnet)
@@ -196,6 +196,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/aurora/extended/` (id `aurora-extended`, 14 pasos, 5:33, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Google y la comparación con otras campañas vienen de prensa y Citizen Lab; el texto original de Google no se pudo leer; atribución sin confirmar.
 - `content/attacks/shamoon/extended/` (id `shamoon-extended`, 15 pasos, 5:45, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Lo del infiltrado es solo del CCDCOE; la atribución a Irán carece de pruebas públicas; RasGas solo consta en CFR.
 - `content/attacks/target/extended/` (id `target-extended`, 15 pasos, 5:50, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma.
+- `content/attacks/sony/extended/` (id `sony-extended`, 13 pasos, 5:08, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

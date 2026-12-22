@@ -180,6 +180,7 @@ const entries = [
     year: 2016,
     category: 'espionage',
     location: [34.84, 32.16],
+    load: () => import('./pegasus'),
   },
   {
     id: 'triton',

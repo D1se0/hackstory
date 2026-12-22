@@ -87,6 +87,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 21 — Mt. Gox
 - [x] Fase 22 — Red eléctrica de Ucrania 2015
 - [x] Fase 23 — Banco de Bangladés 2016
+- [x] Fase 24 — Pegasus
 
 ## Publicación
 
@@ -193,6 +194,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/bangladeshbank/`: 11 pasos (2:35), solo escenas existentes.
 - Rigor: Fortune/Reuters (cuatro artículos de 2016), RFA/BenarNews (2019) y PCIJ (2020) leídos; SecurityWeek dio 403 y no se leyó la denuncia del Departamento de Justicia de 2018. Intentado: ~951 M$ (PCIJ; otras fuentes «casi mil millones»); 35 órdenes, 30 bloqueadas; 81 M$ a Filipinas; 20 M$ a Sri Lanka revertidos por un error de ortografía; ~15 M$ recuperados. Las cifras devueltas por un operador de casinos discrepan (RFA frente a PCIJ). Condenada solo la exdirectora de la sucursal (recurrió); la atribución a hackers norcoreanos es una alegación de la demanda de 2019, sin pruebas públicas en las fuentes leídas; la demanda de Bangladés se desestimó el 23-III-2020 (apelación sin resultado conocido). No se muestra técnica.
+
+## Contenido de Pegasus
+
+- `content/attacks/pegasus/`: 10 pasos (2:27), solo escenas existentes.
+- Rigor: Citizen Lab (2016), TechCrunch (2016 y 2024), Amnistía Internacional (2025) y Meta (2025) leídos; The Hacker News dio 403, así que el desglose del veredicto (punitivos/compensatorios) no se leyó y solo se cita la cifra de Amnistía (más de 167 M$). No se leyó nada sobre la demanda de Apple de 2021 ni la lista de entidades del Departamento de Comercio: no se afirman. El día en que llegaron los SMS al laboratorio difiere entre Citizen Lab (10-11 de agosto) y TechCrunch (12). La atribución a los Emiratos es «probable», no afirmada. NSO niega abusos y estudia recurrir; lo probado en juicio se limita al caso de WhatsApp. No se explica la técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

@@ -356,3 +356,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de bangladeshbank
 
 - 13 pasos (5:02). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La atribución a hackers norcoreanos es solo una alegación de la demanda de 2019; condena única de la exdirectora de la sucursal; cifras recuperadas discrepantes. Pendiente: QA visual paso a paso en móvil.
+
+## Fase 24 — Pegasus
+
+- 10 pasos (2:27). Citizen Lab (2016), TechCrunch (2016 y 2024), Amnistía Internacional (2025) y Meta (2025) leídos; The Hacker News dio 403, así que el desglose del veredicto (punitivos/compensatorios) no se leyó y solo se cita la cifra de Amnistía (más de 167 M$). No se leyó nada sobre la demanda de Apple de 2021 ni la lista de entidades del Departamento de Comercio: no se afirman. El día en que llegaron los SMS al laboratorio difiere entre Citizen Lab (10-11 de agosto) y TechCrunch (12). La atribución a los Emiratos es «probable», no afirmada. NSO niega abusos y estudia recurrir; lo probado en juicio se limita al caso de WhatsApp. No se explica la técnica. Sin capturas de fase (pendiente).

@@ -51,6 +51,7 @@ import * as tritonExtended from '../../src/content/attacks/triton/extended';
 import * as capitaloneExtended from '../../src/content/attacks/capitalone/extended';
 import * as spectreExtended from '../../src/content/attacks/spectre/extended';
 import * as kaseyaExtended from '../../src/content/attacks/kaseya/extended';
+import * as xzExtended from '../../src/content/attacks/xz/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -140,6 +141,7 @@ const modules = [
   ['capitalone-extended', capitaloneExtended],
   ['spectre-extended', spectreExtended],
   ['kaseya-extended', kaseyaExtended],
+  ['xz-extended', xzExtended],
   ['wannacry', wannacry],
 ] as const;
 

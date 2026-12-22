@@ -93,6 +93,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/capitalone-extended',
     './#/cinematica/spectre-extended',
     './#/cinematica/kaseya-extended',
+    './#/cinematica/xz-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

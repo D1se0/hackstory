@@ -52,12 +52,12 @@ export const filmEn = {
     slow: {
       title: 'A slow login',
       narration:
-        'Andres Freund, who was investigating unusual processor use, noticed that logging in over SSH took longer than normal. He followed the trail to the compression library.',
+        'Andres Freund, who was investigating unusual processor use, noticed that logging in over SSH took longer than normal. They followed the trail to the compression library.',
       note: 'Openwall and Akamai. Explanatory console. Any technical detail is omitted.',
       heading: 'A performance detail',
       body: 'Half a second extra was the clue.',
       technical:
-        'Freund (Openwall): SSH logins taking a lot of CPU and valgrind errors; his test went from about 0.30 s to about 0.81 s per login. Akamai: a roughly 500 ms latency after an update led him to xz. The pages read do not state his employer.',
+        'Freund (Openwall): SSH logins taking a lot of CPU and valgrind errors; their test went from about 0.30 s to about 0.81 s per login. Akamai: a roughly 500 ms latency after an update led him to xz. The pages read do not state their employer.',
       defense: 'Investigate performance anomalies: they may be more than an annoyance.',
     },
     lucky: {

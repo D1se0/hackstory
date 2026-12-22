@@ -376,3 +376,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Fase 26 — Capital One 2019
 
 - 10 pasos (2:30). CBS, Fortune (AP), CyberScoop, Banking Dive y CFO leídos; SecurityWeek dio 403 y no se leyó la denuncia del Departamento de Justicia ni el comunicado de la OCC. Cifras: ~106 M de personas (100 M en EE. UU. y ~6 M en Canadá, CyberScoop); ~140.000 números de la seguridad social y ~80.000 de cuentas bancarias (AP). El día exacto del anuncio (julio de 2019) no se leyó. Aviso al banco de alguien que había conversado en línea con la acusada (CBS, fuerzas de seguridad). Banking Dive: condenada en junio de 2022 por fraude electrónico y cinco cargos de acceso no autorizado, sin pena fijada en el texto leído (no se afirma pena); Banking Dive dice que instaló minería de criptomonedas y AP que no hay pruebas de beneficio con los datos del banco. Sanción de la OCC de 80 M$ (6-VIII-2020) por la gestión de riesgos antes de migrar a la nube, orden de la Reserva Federal, terminada el 31-VIII-2022; demanda colectiva de 190 M$ (el banco y AWS niegan responsabilidad). Sin cifra de coste propio. No se explica la técnica. Sin capturas de fase (pendiente).
+
+## Versión extendida de capitalone
+
+- 12 pasos (5:02). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La pena de la acusada no se leyó; la motivación (minería frente a sin beneficio) difiere entre fuentes; el fallo técnico se describe solo a alto nivel. Pendiente: QA visual paso a paso en móvil.

@@ -49,6 +49,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'bangladeshbank-extended': () => import('./attacks/bangladeshbank/extended'),
   'pegasus-extended': () => import('./attacks/pegasus/extended'),
   'triton-extended': () => import('./attacks/triton/extended'),
+  'capitalone-extended': () => import('./attacks/capitalone/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

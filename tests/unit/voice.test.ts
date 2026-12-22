@@ -45,6 +45,7 @@ import * as ukrainegridExtended from '../../src/content/attacks/ukrainegrid/exte
 import * as bangladeshbankExtended from '../../src/content/attacks/bangladeshbank/extended';
 import * as pegasusExtended from '../../src/content/attacks/pegasus/extended';
 import * as tritonExtended from '../../src/content/attacks/triton/extended';
+import * as capitaloneExtended from '../../src/content/attacks/capitalone/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -128,6 +129,7 @@ const modules = [
   ['bangladeshbank-extended', bangladeshbankExtended],
   ['pegasus-extended', pegasusExtended],
   ['triton-extended', tritonExtended],
+  ['capitalone-extended', capitaloneExtended],
   ['wannacry', wannacry],
 ] as const;
 

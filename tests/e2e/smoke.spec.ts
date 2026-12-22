@@ -90,6 +90,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/bangladeshbank-extended',
     './#/cinematica/pegasus-extended',
     './#/cinematica/triton-extended',
+    './#/cinematica/capitalone-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

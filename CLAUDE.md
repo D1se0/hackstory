@@ -215,7 +215,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 ## Contenido de Spectre y Meltdown 2018
 
-- `content/attacks/spectre/`: 11 pasos (2:46), solo escenas existentes.
+- `content/attacks/spectre/`: 11 pasos (2:42), solo escenas existentes.
 - Rigor: CERT/CC (VU#584653), Project Zero (el texto se truncó a dos tercios: el resto es un resumen), spectreattack.com, meltdownattack.com, Malwarebytes (11-I-2018) y la documentación actual del núcleo de Linux leídos. Aviso a Intel, AMD y ARM el 1-VI-2017; públicos el 3-I-2018 (el motivo de la fecha prevista del 9 no se leyó). Meltdown: casi todo Intel, algunos ARM y AMD sin aclarar; Spectre: casi todos los sistemas. Equipos independientes: Project Zero, Cyberus, Graz y Kocher con Rambus. No se sabe si se abusó en la práctica (spectreattack.com). La cifra de 10–15 % de CPU es de los servidores de una sola empresa, no una prueba comparativa; los problemas con equipos AMD son de Malwarebytes. No se halló la frase «no se puede arreglar con un parche de software». No se explica la técnica.
 
 ## Formato extendido (piloto: Stuxnet)

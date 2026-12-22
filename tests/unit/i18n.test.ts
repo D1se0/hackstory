@@ -4,6 +4,7 @@ import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
 import * as colonial from '../../src/content/attacks/colonial';
 import * as iloveyou from '../../src/content/attacks/iloveyou';
+import * as kaseya from '../../src/content/attacks/kaseya';
 import * as spectre from '../../src/content/attacks/spectre';
 import * as capitalone from '../../src/content/attacks/capitalone';
 import * as triton from '../../src/content/attacks/triton';
@@ -174,6 +175,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 
 const contentModules = [
   ['iloveyou', iloveyou, iloveyou.cinematic],
+  ['kaseya', kaseya, kaseya.cinematic],
   ['spectre', spectre, spectre.cinematic],
   ['capitalone', capitalone, capitalone.cinematic],
   ['triton', triton, triton.cinematic],

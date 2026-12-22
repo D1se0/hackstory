@@ -304,7 +304,7 @@ export const es = {
       name: 'Kaseya',
       place: 'Miami, EE. UU.',
       summary:
-        'Una actualización de software de gestión remota llevó el ransomware a más de mil empresas a través de sus proveedores.',
+        'Una vulnerabilidad en un software de gestión remota llevó el ransomware a empresas de muchos países a través de sus proveedores de TI.',
     },
     xz: {
       name: 'XZ Utils',

@@ -26,7 +26,7 @@ describe('mapa', () => {
     renderAt();
     for (const attack of ATTACKS) expect(marker(attack.id)).toBeInTheDocument();
     expect(marker('wannacry')).toHaveAccessibleName(/WannaCry, 2017, Ransomware. Ver ficha/);
-    expect(marker('kaseya')).toHaveAccessibleName(/Próximamente/);
+    expect(marker('xz')).toHaveAccessibleName(/Próximamente/);
   });
 
   it('abre la ficha de WannaCry con datos, fuentes y acceso a la cinemática', async () => {
@@ -45,13 +45,13 @@ describe('mapa', () => {
   it('una ficha bloqueada no ofrece cinemática y se cierra con Escape', async () => {
     const user = userEvent.setup();
     renderAt();
-    await user.click(marker('kaseya')!);
+    await user.click(marker('xz')!);
     expect(within(panel()).getByText(es.panel.locked)).toBeInTheDocument();
     expect(within(panel()).queryByRole('link', { name: es.panel.watch })).not.toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('complementary')).not.toBeInTheDocument());
-    await waitFor(() => expect(marker('kaseya')).toHaveFocus());
+    await waitFor(() => expect(marker('xz')).toHaveFocus());
   });
 
   it('cambia de idioma con la ficha abierta sin cerrarla y reformatea las cifras', async () => {
@@ -90,8 +90,8 @@ describe('mapa', () => {
     expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent('NotPetya');
 
     const timeline = screen.getByRole('region', { name: es.timeline.label });
-    await user.click(within(timeline).getByRole('button', { name: /^Kaseya 2021/ }));
-    expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent('Kaseya');
+    await user.click(within(timeline).getByRole('button', { name: /^XZ Utils 2024/ }));
+    expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent('XZ Utils');
   });
 
   it('redirige un caso inexistente al mapa', () => {

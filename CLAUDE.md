@@ -91,6 +91,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 25 — Triton 2017
 - [x] Fase 26 — Capital One 2019
 - [x] Fase 27 — Spectre y Meltdown 2018
+- [x] Fase 28 — Kaseya 2021
 
 ## Publicación
 
@@ -218,6 +219,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/spectre/`: 11 pasos (2:42), solo escenas existentes.
 - Rigor: CERT/CC (VU#584653), Project Zero (el texto se truncó a dos tercios: el resto es un resumen), spectreattack.com, meltdownattack.com, Malwarebytes (11-I-2018) y la documentación actual del núcleo de Linux leídos. Aviso a Intel, AMD y ARM el 1-VI-2017; públicos el 3-I-2018 (el motivo de la fecha prevista del 9 no se leyó). Meltdown: casi todo Intel, algunos ARM y AMD sin aclarar; Spectre: casi todos los sistemas. Equipos independientes: Project Zero, Cyberus, Graz y Kocher con Rambus. No se sabe si se abusó en la práctica (spectreattack.com). La cifra de 10–15 % de CPU es de los servidores de una sola empresa, no una prueba comparativa; los problemas con equipos AMD son de Malwarebytes. No se halló la frase «no se puede arreglar con un parche de software». No se explica la técnica.
 
+## Contenido de Kaseya 2021
+
+- `content/attacks/kaseya/`: 10 pasos (2:29), solo escenas existentes.
+- Rigor: CISA (alerta y guía), Rapid7, CyberScoop, ITPro y TechCrunch leídos; BleepingComputer, Dark Reading, FBI y el comunicado del Departamento de Justicia no se pudieron leer, así que lo de los cargos (8-XI-2021) se cita solo a través de TechCrunch. Cifras: Kaseya dice <60 clientes directos y <1.500 empresas en cadena; otras fuentes (CyberScoop, Bloomberg, Huntress, TechCrunch) hablan de más: se marcan como discrepantes. 70 M$ por una clave para todas las víctimas. La clave de 22-23-VII vino de un «tercero de confianza» y Kaseya no dijo si pagó (no se afirma que lo negara). REvil «se esfumó» unos diez días después (ITPro, sin fecha exacta); la Casa Blanca no atribuyó formalmente el ataque. Los dos acusados no se nombran: son acusaciones, sin juicio. Se corrigió el resumen del catálogo: era una vulnerabilidad, no una actualización. No se explica la técnica.
+
 ## Formato extendido (piloto: Stuxnet)
 
 - `content/attacks/stuxnet/extended/` (id `stuxnet-extended`, 32 pasos, 16:48, voz ES/EN). Se enlaza desde la ficha («Versión extendida») y desde la portada del reproductor; `content/extended.ts` resuelve `-extended`.
@@ -255,5 +261,5 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
 - Las categorías son `worm`, `ransomware`, `sabotage`, `botnet`, `espionage`, `vulnerability`, `breach` y `fraud`.
-- Las pruebas usan Kaseya como caso "Próximamente"; cambiarlo cuando se publique.
+- Las pruebas usan XZ Utils como caso "Próximamente"; cambiarlo cuando se publique.
 - Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

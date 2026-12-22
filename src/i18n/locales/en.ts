@@ -302,7 +302,7 @@ export const en: Translation = {
       name: 'Kaseya',
       place: 'Miami, USA',
       summary:
-        'An update to remote-management software pushed ransomware to more than a thousand companies through their providers.',
+        'A vulnerability in remote-management software pushed ransomware to companies in many countries through their IT providers.',
     },
     xz: {
       name: 'XZ Utils',

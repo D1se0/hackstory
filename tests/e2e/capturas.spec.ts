@@ -54,7 +54,7 @@ for (const language of ['es', 'en']) {
       await page.keyboard.press('Escape');
 
       await page.mouse.move(0, 0);
-      await page.goto('./#/ataque/kaseya');
+      await page.goto('./#/ataque/xz');
       await mapReady(page);
       await settle();
       await shot('07-bloqueado');

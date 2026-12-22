@@ -212,6 +212,7 @@ const entries = [
     year: 2021,
     category: 'ransomware',
     location: [-80.19, 25.76],
+    load: () => import('./kaseya'),
   },
   {
     id: 'xz',

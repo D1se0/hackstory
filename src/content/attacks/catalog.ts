@@ -204,6 +204,7 @@ const entries = [
     year: 2018,
     category: 'vulnerability',
     location: [15.44, 47.07],
+    load: () => import('./spectre'),
   },
   {
     id: 'kaseya',

@@ -9,6 +9,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   colonial: () => import('./attacks/colonial'),
   log4shell: () => import('./attacks/log4shell'),
   iloveyou: () => import('./attacks/iloveyou'),
+  spectre: () => import('./attacks/spectre'),
   capitalone: () => import('./attacks/capitalone'),
   triton: () => import('./attacks/triton'),
   pegasus: () => import('./attacks/pegasus'),

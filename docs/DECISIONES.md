@@ -368,3 +368,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Fase 25 — Triton 2017
 
 - 10 pasos (2:29). Mandiant (Google Cloud, 2017), MIT Technology Review (2019), alerta AL17-015 del Centro Canadiense, CSO (2019) y el aviso AA22-083A de CISA leídos; SecurityWeek dio 403, el informe MAR-17-352-01 dio 404 y el PDF del IC3 no se pudo extraer. La atribución al instituto de Moscú es de FireEye (2018, vía MIT), sin pruebas concluyentes; Mandiant en 2017 no atribuyó. La acusación de EE. UU. (24-III-2022) es una acusación, sin juicio; no se leyó la respuesta de Rusia ni las sanciones del Tesoro. La víctima no está nombrada: la prensa dice petroquímica saudí (relato del responsable de la respuesta), CISA dice «refinería extranjera». El objetivo de causar daño físico es una valoración con confianza moderada; el peor caso (gas tóxico) no es un hallazgo. La segunda instalación (2019) viene de CSO/FireEye, sin nombre. No se explica la técnica. Sin capturas de fase (pendiente).
+
+## Versión extendida de triton
+
+- 12 pasos (4:52). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Víctima sin nombre; atribución de FireEye sin pruebas concluyentes y acusación de 2022 sin juicio; el objetivo de daño físico es una valoración. Pendiente: QA visual paso a paso en móvil.

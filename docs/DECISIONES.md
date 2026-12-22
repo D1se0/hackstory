@@ -300,3 +300,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de estonia
 
 - 15 pasos (5:47). Sin fuentes nuevas; Atribución discutida y sin condenas conocidas por los ataques; cifras de pérdidas de Hansabank dispares y el millón de ordenadores es del ministro; no se pudo leer StratCom ni CSMonitor. Pendiente: QA visual paso a paso en móvil.
+
+## Fase 17 — Operación Aurora
+
+- 10 pasos (2:15). MIT Technology Review, Citizen Lab (incluye el texto de The New York Times) y el aviso 979352 de Microsoft leídos. No se pudieron leer el texto original de Google (12-I-2010), su actualización de marzo ni el informe de McAfee: lo que depende de ellos se cita a través de la prensa. Las cifras de empresas afectadas discrepan (20 según Google; ≥34 según investigadores). Origen en China según Google; atribución al Gobierno chino sin confirmar. El aviso de Microsoft no nombra a Google. No se explica la técnica. Sin capturas de fase (pendiente).

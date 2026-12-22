@@ -124,6 +124,7 @@ const entries = [
     year: 2010,
     category: 'espionage',
     location: [-122.08, 37.39],
+    load: () => import('./aurora'),
   },
   {
     id: 'shamoon',

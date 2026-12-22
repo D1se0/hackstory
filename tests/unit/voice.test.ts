@@ -41,6 +41,7 @@ import * as sonyExtended from '../../src/content/attacks/sony/extended';
 import * as mtgoxExtended from '../../src/content/attacks/mtgox/extended';
 import * as ukrainegridExtended from '../../src/content/attacks/ukrainegrid/extended';
 import * as bangladeshbankExtended from '../../src/content/attacks/bangladeshbank/extended';
+import * as pegasusExtended from '../../src/content/attacks/pegasus/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -120,6 +121,7 @@ const modules = [
   ['mtgox-extended', mtgoxExtended],
   ['ukrainegrid-extended', ukrainegridExtended],
   ['bangladeshbank-extended', bangladeshbankExtended],
+  ['pegasus-extended', pegasusExtended],
   ['wannacry', wannacry],
 ] as const;
 

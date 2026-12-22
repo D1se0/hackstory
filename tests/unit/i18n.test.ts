@@ -42,6 +42,7 @@ import * as sonyExtended from '../../src/content/attacks/sony/extended';
 import * as mtgoxExtended from '../../src/content/attacks/mtgox/extended';
 import * as ukrainegridExtended from '../../src/content/attacks/ukrainegrid/extended';
 import * as bangladeshbankExtended from '../../src/content/attacks/bangladeshbank/extended';
+import * as pegasusExtended from '../../src/content/attacks/pegasus/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -288,6 +289,7 @@ const extendedModules = [
   ['mtgox-extended', mtgoxExtended],
   ['ukrainegrid-extended', ukrainegridExtended],
   ['bangladeshbank-extended', bangladeshbankExtended],
+  ['pegasus-extended', pegasusExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

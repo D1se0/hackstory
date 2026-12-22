@@ -132,6 +132,7 @@ const entries = [
     year: 2012,
     category: 'sabotage',
     location: [50.1, 26.3],
+    load: () => import('./shamoon'),
   },
   {
     id: 'target',

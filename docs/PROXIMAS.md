@@ -8,7 +8,6 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 
 | Id               | Año  | Categoría      | Por qué es interesante                                                              | Qué verificar / fuentes a buscar                                                        |
 | ---------------- | ---- | -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `shamoon`        | 2012 | Sabotaje       | Borró los datos de decenas de miles de ordenadores de Aramco.                       | Declaración de Aramco; análisis posteriores (Shamoon 2).                                |
 | `target`         | 2013 | Filtración     | Entraron por las credenciales de un proveedor de climatización.                     | Informe del Senado de EE. UU. (2014); acuerdos con fiscales.                            |
 | `sony`           | 2014 | Sabotaje       | Ataque destructivo y filtraciones; EE. UU. lo atribuyó a Corea del Norte.           | Comunicado del FBI; denuncia del Departamento de Justicia (2018).                       |
 | `mtgox`          | 2014 | Fraude         | La mayor casa de cambio de bitcoin quiebra tras perder cientos de miles de bitcoin. | Documentos del proceso concursal; análisis de Chainalysis.                              |

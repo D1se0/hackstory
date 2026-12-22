@@ -308,3 +308,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de aurora
 
 - 14 pasos (5:33). Sin fuentes nuevas; Google y la comparación con otras campañas vienen de prensa y Citizen Lab; el texto original de Google no se pudo leer; atribución sin confirmar. Pendiente: QA visual paso a paso en móvil.
+
+## Fase 18 — Shamoon
+
+- 12 pasos (2:46). CCDCOE, NBC (28-VIII-2012), CFR y dos análisis de Unit 42 leídos. No se pudieron leer el comunicado de Aramco, el aviso de CISA, Symantec, The Register, eWeek ni Dark Reading. Cifras de equipos dispares (30.000 según Aramco vía NBC; ~35.000 CFR). Que el ataque lo lanzara un infiltrado lo dice solo el CCDCOE (no contrastado); la atribución a Irán es de fuentes de inteligencia de EE. UU. sin pruebas públicas. RasGas solo consta en CFR. No se muestra código ni técnica; no se reproducen credenciales publicadas por los atacantes. Sin capturas de fase (pendiente).

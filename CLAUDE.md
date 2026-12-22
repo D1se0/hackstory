@@ -81,6 +81,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 15 — SQL Slammer
 - [x] Fase 16 — Estonia 2007
 - [x] Fase 17 — Operación Aurora
+- [x] Fase 18 — Shamoon
 
 ## Publicación
 
@@ -157,6 +158,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/aurora/`: 10 pasos (2:15), solo escenas existentes.
 - Rigor: MIT Technology Review, Citizen Lab (incluye el texto de The New York Times) y el aviso 979352 de Microsoft leídos. No se pudieron leer el texto original de Google (12-I-2010), su actualización de marzo ni el informe de McAfee: lo que depende de ellos se cita a través de la prensa. Las cifras de empresas afectadas discrepan (20 según Google; ≥34 según investigadores). Origen en China según Google; atribución al Gobierno chino sin confirmar. El aviso de Microsoft no nombra a Google. No se explica la técnica.
+
+## Contenido de Shamoon
+
+- `content/attacks/shamoon/`: 12 pasos (2:46), solo escenas existentes.
+- Rigor: CCDCOE, NBC (28-VIII-2012), CFR y dos análisis de Unit 42 leídos. No se pudieron leer el comunicado de Aramco, el aviso de CISA, Symantec, The Register, eWeek ni Dark Reading. Cifras de equipos dispares (30.000 según Aramco vía NBC; ~35.000 CFR). Que el ataque lo lanzara un infiltrado lo dice solo el CCDCOE (no contrastado); la atribución a Irán es de fuentes de inteligencia de EE. UU. sin pruebas públicas. RasGas solo consta en CFR. No se muestra código ni técnica; no se reproducen credenciales publicadas por los atacantes.
 
 ## Formato extendido (piloto: Stuxnet)
 

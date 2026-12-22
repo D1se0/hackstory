@@ -78,6 +78,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 12 — Colonial Pipeline
 - [x] Fase 13 — Log4Shell
 - [x] Fase 14 — ILOVEYOU
+- [x] Fase 15 — SQL Slammer
 
 ## Publicación
 
@@ -139,6 +140,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/iloveyou/`: 14 pasos (3:02), solo escenas existentes.
 - Rigor: leídos CERT/CC (CA-2000-04, copia en Attrition), dos testimonios del GAO (10 y 18-V-2000), CBS/AP y Computerworld. Cifras de CERT/CC (>300.000 sistemas, 14:00) y GAO (>420.000 equipos, 18:00) miden cosas distintas; daños de 100 M a >10.000 M$ sin base fiable (GAO); las «14 agencias» son «según informes». El sospechoso **no se nombra** (nunca condenado; cargos retirados el 21-VIII-2000). No mostrar código del gusano.
+
+## Contenido de SQL Slammer
+
+- `content/attacks/slammer/`: 12 pasos (2:39), solo escenas existentes.
+- Rigor: CAIDA (informe técnico, leído) para tamaño, velocidad, recuento y efectos; MS02-039 (leído) para el parche; InfoWorld (2010, leído) para cajeros, vuelos y la persistencia. The Register no se pudo leer. El 11,82 % de Corea del Sur es proporción de víctimas observadas, no balance de daños. No hay fuente leída sobre autoría: no se afirma. No mostrar el contenido del paquete.
 
 ## Formato extendido (piloto: Stuxnet)
 

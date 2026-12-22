@@ -8,7 +8,6 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 
 | Id               | Año  | Categoría      | Por qué es interesante                                                              | Qué verificar / fuentes a buscar                                                        |
 | ---------------- | ---- | -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `slammer`        | 2003 | Gusano         | Se propagó en minutos; dejó sin servicio a bancos y a buena parte de Corea del Sur. | Estudio de CAIDA/Moore et al. sobre su velocidad.                                       |
 | `estonia`        | 2007 | Botnet         | Primer gran ataque de denegación de servicio a un país.                             | Informes de la OTAN CCDCOE y de CERT-EE; atribución discutida.                          |
 | `aurora`         | 2010 | Espionaje      | Google y otras empresas, objetivo de intrusiones dirigidas.                         | Comunicado de Google (enero de 2010), informe de McAfee.                                |
 | `shamoon`        | 2012 | Sabotaje       | Borró los datos de decenas de miles de ordenadores de Aramco.                       | Declaración de Aramco; análisis posteriores (Shamoon 2).                                |

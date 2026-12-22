@@ -284,3 +284,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de iloveyou
 
 - 18 pasos (9:16). Sin fuentes nuevas; Las cifras de CERT/CC y del GAO miden cosas distintas; el sospechoso nunca fue condenado y no se nombra; las agencias afectadas son «según informes». Pendiente: QA visual paso a paso en móvil.
+
+## Fase 15 — SQL Slammer
+
+- 12 pasos (2:39). CAIDA (informe técnico, leído) para tamaño, velocidad, recuento y efectos; MS02-039 (leído) para el parche; InfoWorld (2010, leído) para cajeros, vuelos y la persistencia. The Register no se pudo leer. El 11,82 % de Corea del Sur es proporción de víctimas observadas, no balance de daños. No hay fuente leída sobre autoría: no se afirma. No mostrar el contenido del paquete. Sin capturas de fase (pendiente).

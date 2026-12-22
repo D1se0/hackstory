@@ -4,6 +4,7 @@ import * as template from '../../src/content/attacks/_template';
 import { cinematic as templateCinematic } from '../../src/content/attacks/_template/cinematic';
 import * as colonial from '../../src/content/attacks/colonial';
 import * as iloveyou from '../../src/content/attacks/iloveyou';
+import * as slammer from '../../src/content/attacks/slammer';
 import * as log4shell from '../../src/content/attacks/log4shell';
 import * as morris from '../../src/content/attacks/morris';
 import * as heartbleed from '../../src/content/attacks/heartbleed';
@@ -148,6 +149,7 @@ function cinematicKeys({ steps, ending }: Cinematic): string[] {
 
 const contentModules = [
   ['iloveyou', iloveyou, iloveyou.cinematic],
+  ['slammer', slammer, slammer.cinematic],
   ['log4shell', log4shell, log4shell.cinematic],
   ['colonial', colonial, colonial.cinematic],
   ['morris', morris, morris.cinematic],

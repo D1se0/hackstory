@@ -226,7 +226,7 @@ export const es = {
       name: 'SQL Slammer',
       place: 'Seúl, Corea del Sur',
       summary:
-        'Un gusano diminuto se propagó por internet en minutos y dejó sin conexión a bancos, cajeros y buena parte de Corea del Sur.',
+        'Un gusano diminuto se propagó por internet en minutos y saturó redes y afectó a cajeros automáticos y vuelos.',
     },
     estonia: {
       name: 'Ciberataques a Estonia',

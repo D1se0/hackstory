@@ -225,7 +225,7 @@ export const en: Translation = {
       name: 'SQL Slammer',
       place: 'Seoul, South Korea',
       summary:
-        'A tiny worm spread across the internet in minutes and knocked banks, ATMs and much of South Korea offline.',
+        'A tiny worm spread across the internet in minutes and saturated networks and disrupted ATMs and flights.',
     },
     estonia: {
       name: 'Estonia cyberattacks',

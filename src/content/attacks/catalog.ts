@@ -108,6 +108,7 @@ const entries = [
     year: 2003,
     category: 'worm',
     location: [126.98, 37.57],
+    load: () => import('./slammer'),
   },
   {
     id: 'estonia',

@@ -25,6 +25,7 @@ import * as colonialExtended from '../../src/content/attacks/colonial/extended';
 import * as log4shellExtended from '../../src/content/attacks/log4shell/extended';
 import * as iloveyouExtended from '../../src/content/attacks/iloveyou/extended';
 import * as slammerExtended from '../../src/content/attacks/slammer/extended';
+import * as estoniaExtended from '../../src/content/attacks/estonia/extended';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import manifest from '../../src/content/voices.json';
 import { createPlayerStore } from '../../src/engine/playerStore';
@@ -88,6 +89,7 @@ const modules = [
   ['log4shell-extended', log4shellExtended],
   ['iloveyou-extended', iloveyouExtended],
   ['slammer-extended', slammerExtended],
+  ['estonia-extended', estoniaExtended],
   ['wannacry', wannacry],
 ] as const;
 

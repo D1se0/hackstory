@@ -29,6 +29,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'log4shell-extended': () => import('./attacks/log4shell/extended'),
   'iloveyou-extended': () => import('./attacks/iloveyou/extended'),
   'slammer-extended': () => import('./attacks/slammer/extended'),
+  'estonia-extended': () => import('./attacks/estonia/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

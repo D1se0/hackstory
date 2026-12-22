@@ -168,6 +168,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/log4shell/extended/` (id `log4shell-extended`, 17 pasos, 8:36, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Se leyeron CISA, Apache y el resumen del CSRB; fecha y autoría del aviso inicial vienen de la prensa. No hay recuento fiable de víctimas.
 - `content/attacks/iloveyou/extended/` (id `iloveyou-extended`, 18 pasos, 9:16, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Las cifras de CERT/CC y del GAO miden cosas distintas; el sospechoso nunca fue condenado y no se nombra; las agencias afectadas son «según informes».
 - `content/attacks/slammer/extended/` (id `slammer-extended`, 17 pasos, 8:18, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. La comparación con Code Red (37 min) viene del resumen del artículo de IEEE, no leído; la anécdota de Siebel es de InfoWorld.
+- `content/attacks/estonia/extended/` (id `estonia-extended`, 15 pasos, 5:47, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución discutida y sin condenas conocidas por los ataques; cifras de pérdidas de Hansabank dispares y el millón de ordenadores es del ministro; no se pudo leer StratCom ni CSMonitor.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

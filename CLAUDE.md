@@ -82,6 +82,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 16 — Estonia 2007
 - [x] Fase 17 — Operación Aurora
 - [x] Fase 18 — Shamoon
+- [x] Fase 19 — Target 2013
 
 ## Publicación
 
@@ -163,6 +164,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/shamoon/`: 12 pasos (2:45), solo escenas existentes.
 - Rigor: CCDCOE, NBC (28-VIII-2012), CFR y dos análisis de Unit 42 leídos. No se pudieron leer el comunicado de Aramco, el aviso de CISA, Symantec, The Register, eWeek ni Dark Reading. Cifras de equipos dispares (30.000 según Aramco vía NBC; ~35.000 CFR). Que el ataque lo lanzara un infiltrado lo dice solo el CCDCOE (no contrastado); la atribución a Irán es de fuentes de inteligencia de EE. UU. sin pruebas públicas. RasGas solo consta en CFR. No se muestra código ni técnica; no se reproducen credenciales publicadas por los atacantes.
+
+## Contenido de Target 2013
+
+- `content/attacks/target/`: 12 pasos (2:42), solo escenas existentes.
+- Rigor: Fiscalías de Connecticut, California y Washington D. C. (acuerdo de 23-V-2017), CBS y NBC/Reuters sobre el informe del Senado leídos. El informe del Senado, el comunicado de Target y Krebs no se pudieron leer (403): lo que dice el informe se cita a través de CBS/NBC. La fecha exacta del anuncio público (19-XII-2013) solo consta en un resumen parcial y no se afirma. No se halló el coste propio de Target ni procesos penales. Cifras: >41 M de cuentas de tarjeta y >60 M de clientes con datos de contacto (fiscalías); California habla de >40 M. El nombre del proveedor viene de CBS. No se muestra código ni técnica.
 
 ## Formato extendido (piloto: Stuxnet)
 

@@ -140,6 +140,7 @@ const entries = [
     year: 2013,
     category: 'breach',
     location: [-93.27, 44.98],
+    load: () => import('./target'),
   },
   {
     id: 'sony',

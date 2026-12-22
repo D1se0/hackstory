@@ -495,10 +495,10 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 0.45rem;
-  height: min(22rem, 60cqh);
+  height: min(22rem, 66cqh);
   padding: 1rem;
   overflow: hidden;
-  font: clamp(0.72rem, 1.6vw, 0.95rem) var(--font-mono);
+  font: clamp(0.7rem, min(1.6vw, 2.6cqh), 0.95rem) var(--font-mono);
 }
 
 .cine-terminal p {
@@ -1289,25 +1289,25 @@ select.cine-control option {
 .cine-layers ol {
   display: flex;
   flex-direction: column;
-  gap: clamp(0.4rem, 2.2cqh, 1.2rem);
+  gap: clamp(0.3rem, 1.5cqh, 1rem);
 }
 
 .cine-layers li {
-  padding: clamp(0.45rem, 2cqh, 1.2rem) 1.2rem;
+  padding: clamp(0.35rem, 1.5cqh, 1rem) 1.2rem;
   border: 1px solid color-mix(in srgb, var(--state) 55%, transparent);
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--state) 8%, var(--color-surface));
 }
 
 .cine-layers h2 {
-  font: clamp(1.3rem, 2.8cqw, 2rem) / 1.1 var(--font-display);
+  font: clamp(1.1rem, min(2.8cqw, 5cqh), 2rem) / 1.1 var(--font-display);
   color: var(--state);
 }
 
 .cine-layers li p {
   margin-top: 0.25rem;
-  font-size: clamp(0.82rem, 1.4cqw, 1rem);
-  line-height: 1.45;
+  font-size: clamp(0.78rem, min(1.4cqw, 2.6cqh), 1rem);
+  line-height: 1.4;
   color: var(--color-muted);
 }
 
@@ -1514,7 +1514,8 @@ select.cine-control option {
 }
 
 .cine-card blockquote {
-  font: clamp(3rem, 15cqw, 9rem) / 0.95 var(--font-display);
+  font: clamp(2.4rem, min(12cqw, 17cqh), 7rem) / 1 var(--font-display);
+  padding-block: 0.06em;
   text-wrap: balance;
 }
 
@@ -1874,7 +1875,7 @@ select.cine-control option {
 .cine-notice p {
   padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--color-line);
-  font: clamp(0.9rem, 1.9vw, 1.15rem) / 1.4 var(--font-body);
+  font: clamp(0.85rem, min(1.9vw, 3.2cqh), 1.15rem) / 1.35 var(--font-body);
   color: var(--color-text);
 }
 
@@ -1900,11 +1901,11 @@ select.cine-control option {
 .cine-memo > div {
   display: flex;
   flex-direction: column;
-  gap: clamp(0.5rem, 2.4cqh, 1.1rem);
+  gap: clamp(0.4rem, 1.8cqh, 0.9rem);
 }
 
 .cine-memo p:not(.eyebrow) {
-  font: clamp(1.4rem, 4.4cqw, 2.8rem) / 1.12 var(--font-display);
+  font: clamp(0.95rem, min(3.1cqw, 4.8cqh), 2.1rem) / 1.15 var(--font-display);
   color: var(--tone, var(--color-text));
   text-wrap: balance;
 }
@@ -1950,15 +1951,40 @@ select.cine-control option {
 @media (max-width: 39.99rem) {
   .cine-ledger li {
     grid-template-columns: 1fr;
-    gap: 0.15rem;
-    padding: 0.4rem 0;
+    gap: 0.1rem;
+    padding: 0.25rem 0;
   }
 
   .cine-ledger time {
-    font-size: 1.25rem;
+    font-size: 1.05rem;
+  }
+
+  .cine-ledger p {
+    font-size: 0.78rem;
+    line-height: 1.3;
   }
 
   .cine-ledger p {
     font-size: 0.8rem;
+  }
+}
+
+/* Móvil vertical: el escudo cede sitio a la lista de medidas. */
+@media (max-width: 600px) {
+  .cine-defense {
+    gap: 0.4rem;
+  }
+
+  .cine-shield {
+    width: min(8rem, 24cqh);
+  }
+
+  .cine-defense ul {
+    gap: 0.28rem;
+  }
+
+  .cine-defense li {
+    padding-block: 0.25rem;
+    font-size: 0.82rem;
   }
 }

@@ -276,3 +276,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de colonial
 
 - 17 pasos (8:26). Sin fuentes nuevas; La VPN antigua es lo que dijo el director ejecutivo (según la prensa); solo se atribuye el nombre del ransomware (DarkSide). Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de log4shell
+
+- 17 pasos (8:36). Sin fuentes nuevas; Se leyeron CISA, Apache y el resumen del CSRB; fecha y autoría del aviso inicial vienen de la prensa. No hay recuento fiable de víctimas. Pendiente: QA visual paso a paso en móvil.

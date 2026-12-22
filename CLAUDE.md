@@ -153,6 +153,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/heartbleed/extended/` (id `heartbleed-extended`, 18 pasos, 9:18, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El vector de Community Health Systems queda como no confirmado; el detenido en Canadá es un acusado sin desenlace conocido.
 - `content/attacks/morris/extended/` (id `morris-extended`, 20 pasos, 10:02, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. La sentencia, el recurso y los costes por instalación vienen de Kehoe (fuente secundaria) y se marcan así.
 - `content/attacks/colonial/extended/` (id `colonial-extended`, 17 pasos, 8:26, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. La VPN antigua es lo que dijo el director ejecutivo (según la prensa); solo se atribuye el nombre del ransomware (DarkSide).
+- `content/attacks/log4shell/extended/` (id `log4shell-extended`, 17 pasos, 8:36, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Se leyeron CISA, Apache y el resumen del CSRB; fecha y autoría del aviso inicial vienen de la prensa. No hay recuento fiable de víctimas.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

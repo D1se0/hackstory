@@ -280,3 +280,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de log4shell
 
 - 17 pasos (8:36). Sin fuentes nuevas; Se leyeron CISA, Apache y el resumen del CSRB; fecha y autoría del aviso inicial vienen de la prensa. No hay recuento fiable de víctimas. Pendiente: QA visual paso a paso en móvil.
+
+## Versión extendida de iloveyou
+
+- 18 pasos (9:16). Sin fuentes nuevas; Las cifras de CERT/CC y del GAO miden cosas distintas; el sospechoso nunca fue condenado y no se nombra; las agencias afectadas son «según informes». Pendiente: QA visual paso a paso en móvil.

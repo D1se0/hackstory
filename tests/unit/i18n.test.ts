@@ -22,6 +22,7 @@ import * as heartbleedExtended from '../../src/content/attacks/heartbleed/extend
 import * as morrisExtended from '../../src/content/attacks/morris/extended';
 import * as colonialExtended from '../../src/content/attacks/colonial/extended';
 import * as log4shellExtended from '../../src/content/attacks/log4shell/extended';
+import * as iloveyouExtended from '../../src/content/attacks/iloveyou/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -248,6 +249,7 @@ const extendedModules = [
   ['morris-extended', morrisExtended],
   ['colonial-extended', colonialExtended],
   ['log4shell-extended', log4shellExtended],
+  ['iloveyou-extended', iloveyouExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

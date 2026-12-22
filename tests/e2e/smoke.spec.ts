@@ -78,6 +78,7 @@ test('sin desbordamiento horizontal a 320 px', async ({ page }) => {
     './#/cinematica/morris-extended',
     './#/cinematica/colonial-extended',
     './#/cinematica/log4shell-extended',
+    './#/cinematica/iloveyou-extended',
     './#/cinematica/notpetya',
     './#/cinematica/mirai',
     './#/cinematica/bluekeep',

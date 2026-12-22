@@ -210,6 +210,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/target/extended/` (id `target-extended`, 15 pasos, 5:50, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma.
 - `content/attacks/sony/extended/` (id `sony-extended`, 13 pasos, 5:08, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes.
 - `content/attacks/mtgox/extended/` (id `mtgox-extended`, 13 pasos, 5:02, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis.
+- `content/attacks/ukrainegrid/extended/` (id `ukrainegrid-extended`, 14 pasos, 5:15, voz ES/EN). Sin fuentes nuevas: reutiliza las de la versión corta. Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial sin juicio; la cifra de clientes difiere entre fuentes; las eléctricas adicionales son solo de ESET.
 - Fuentes no leídas (Wired/Zetter, NYT/Sanger, De Volkskrant, cronología del OIEA, Broadcom, cuerpo de la charla TED): lo que dependía de ellas se marca como informado/no confirmado.
 
 ## Siguientes fases (una por ataque)

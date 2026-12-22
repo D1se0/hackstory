@@ -344,3 +344,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Fase 22 — Red eléctrica de Ucrania 2015
 
 - 12 pasos (2:50). Alerta de CISA (actualizada en 2021), CCDCOE, CFR y dos noticias de Reuters vía Fortune leídos; el informe de E-ISAC/SANS y el estudio de CyOTE no se pudieron leer. Clientes afectados: ~225.000 (CISA, CCDCOE) frente a más de 230.000 (CFR, sin fuente); la duración de hasta seis horas es solo de CFR. El papel de BlackEnergy como vía de entrada lo califica CISA de desconocido. Las eléctricas adicionales son una afirmación de ESET sin confirmación oficial. CISA no pudo revisar la evidencia técnica; la atribución a actores rusos es oficial (EE. UU., 2021), con el SBU de acuerdo y sin respuesta del Kremlin en los textos leídos. No se muestra técnica. Sin capturas de fase (pendiente).
+
+## Versión extendida de ukrainegrid
+
+- 14 pasos (5:15). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial sin juicio; la cifra de clientes difiere entre fuentes; las eléctricas adicionales son solo de ESET. Pendiente: QA visual paso a paso en móvil.

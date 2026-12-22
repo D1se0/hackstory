@@ -41,6 +41,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'target-extended': () => import('./attacks/target/extended'),
   'sony-extended': () => import('./attacks/sony/extended'),
   'mtgox-extended': () => import('./attacks/mtgox/extended'),
+  'ukrainegrid-extended': () => import('./attacks/ukrainegrid/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

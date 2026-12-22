@@ -79,6 +79,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 13 — Log4Shell
 - [x] Fase 14 — ILOVEYOU
 - [x] Fase 15 — SQL Slammer
+- [x] Fase 16 — Estonia 2007
 
 ## Publicación
 
@@ -145,6 +146,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 - `content/attacks/slammer/`: 12 pasos (2:39), solo escenas existentes.
 - Rigor: CAIDA (informe técnico, leído) para tamaño, velocidad, recuento y efectos; MS02-039 (leído) para el parche; InfoWorld (2010, leído) para cajeros, vuelos y la persistencia. The Register no se pudo leer. El 11,82 % de Corea del Sur es proporción de víctimas observadas, no balance de daños. No hay fuente leída sobre autoría: no se afirma. No mostrar el contenido del paquete.
+
+## Contenido de Estonia 2007
+
+- `content/attacks/estonia/`: 11 pasos (2:27), solo escenas existentes.
+- Rigor: CCDCOE (Cyber Law Toolkit) y dos artículos de Computerworld (cable de EE. UU. de 4-VI-2007 y juicio de enero de 2008) leídos; ERR para la duración de 22 días. No se pudo leer el informe de StratCom ni el CSMonitor. Las cifras de pérdidas de Hansabank son dispares (1 M$ frente a ≥10 M€) y se marcan así; el casi un millón de ordenadores es una afirmación del ministro de Defensa. Atribución discutida: Rusia lo niega y la investigación no halló vínculo con el Kremlin. Sin condenas conocidas por los ataques. No se muestran herramientas ni direcciones.
 
 ## Formato extendido (piloto: Stuxnet)
 

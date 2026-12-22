@@ -116,6 +116,7 @@ const entries = [
     year: 2007,
     category: 'botnet',
     location: [24.75, 59.44],
+    load: () => import('./estonia'),
   },
   {
     id: 'aurora',

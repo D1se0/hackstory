@@ -8,7 +8,6 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 
 | Id               | Año  | Categoría      | Por qué es interesante                                                              | Qué verificar / fuentes a buscar                                                        |
 | ---------------- | ---- | -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `estonia`        | 2007 | Botnet         | Primer gran ataque de denegación de servicio a un país.                             | Informes de la OTAN CCDCOE y de CERT-EE; atribución discutida.                          |
 | `aurora`         | 2010 | Espionaje      | Google y otras empresas, objetivo de intrusiones dirigidas.                         | Comunicado de Google (enero de 2010), informe de McAfee.                                |
 | `shamoon`        | 2012 | Sabotaje       | Borró los datos de decenas de miles de ordenadores de Aramco.                       | Declaración de Aramco; análisis posteriores (Shamoon 2).                                |
 | `target`         | 2013 | Filtración     | Entraron por las credenciales de un proveedor de climatización.                     | Informe del Senado de EE. UU. (2014); acuerdos con fiscales.                            |

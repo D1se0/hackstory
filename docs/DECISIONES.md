@@ -292,3 +292,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de slammer
 
 - 17 pasos (8:18). Sin fuentes nuevas; La comparación con Code Red (37 min) viene del resumen del artículo de IEEE, no leído; la anécdota de Siebel es de InfoWorld. Pendiente: QA visual paso a paso en móvil.
+
+## Fase 16 — Estonia 2007
+
+- 11 pasos (2:27). CCDCOE (Cyber Law Toolkit) y dos artículos de Computerworld (cable de EE. UU. de 4-VI-2007 y juicio de enero de 2008) leídos; ERR para la duración de 22 días. No se pudo leer el informe de StratCom ni el CSMonitor. Las cifras de pérdidas de Hansabank son dispares (1 M$ frente a ≥10 M€) y se marcan así; el casi un millón de ordenadores es una afirmación del ministro de Defensa. Atribución discutida: Rusia lo niega y la investigación no halló vínculo con el Kremlin. Sin condenas conocidas por los ataques. No se muestran herramientas ni direcciones. Sin capturas de fase (pendiente).

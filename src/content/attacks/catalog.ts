@@ -220,6 +220,7 @@ const entries = [
     year: 2024,
     category: 'vulnerability',
     location: [-122.42, 37.77],
+    load: () => import('./xz'),
   },
 ] as const satisfies readonly Entry[];
 

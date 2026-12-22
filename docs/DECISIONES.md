@@ -398,3 +398,9 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 ## Versión extendida de kaseya
 
 - 12 pasos (4:36). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Cifras de afectados discrepantes; clave de un tercero sin saber si hubo pago; acusaciones sin juicio (solo vía TechCrunch). Pendiente: QA visual paso a paso en móvil.
+
+## Fase 29 — XZ Utils 2024
+
+- 10 pasos (2:37). CISA, Red Hat, el aviso original de Andres Freund (Openwall), CNCF TAG Security, Akamai, Qualys y Snyk leídos. Versiones 5.6.0 (24-II-2024) y 5.6.1 (9-III); descubierto el 29-III (CNCF dice el 28). El código estaba en los paquetes de publicación, no en el repositorio. Las fuentes leídas no dan el empleador de Freund (no se afirma) y se contradicen en detalles: Fedora 40 frente a 41, el estado de Debian en la tabla de Qualys, el consejo de Arch. Ninguna informa de explotación real. La identidad es desconocida: «especulación de un Estado» se marca como conjetura general (Akamai); la intención (mala fe o cuenta comprometida) no consta. El agotamiento del mantenedor original no aparece en las páginas leídas y no se cuenta. Ninguna página recomienda explícitamente construir desde el repositorio ni compilaciones reproducibles: no se atribuyen. No se muestra técnica. Sin capturas de fase (pendiente).
+
+- Con XZ Utils ya no queda ningún caso «Próximamente». `hub.test.tsx` simula el estado bloqueado (quita `load` a XZ en esas pruebas); las e2e dejan de depender de un caso bloqueado.

@@ -92,6 +92,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - [x] Fase 26 — Capital One 2019
 - [x] Fase 27 — Spectre y Meltdown 2018
 - [x] Fase 28 — Kaseya 2021
+- [x] Fase 29 — XZ Utils 2024
 
 ## Publicación
 
@@ -224,6 +225,11 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 - `content/attacks/kaseya/`: 10 pasos (2:29), solo escenas existentes.
 - Rigor: CISA (alerta y guía), Rapid7, CyberScoop, ITPro y TechCrunch leídos; BleepingComputer, Dark Reading, FBI y el comunicado del Departamento de Justicia no se pudieron leer, así que lo de los cargos (8-XI-2021) se cita solo a través de TechCrunch. Cifras: Kaseya dice <60 clientes directos y <1.500 empresas en cadena; otras fuentes (CyberScoop, Bloomberg, Huntress, TechCrunch) hablan de más: se marcan como discrepantes. 70 M$ por una clave para todas las víctimas. La clave de 22-23-VII vino de un «tercero de confianza» y Kaseya no dijo si pagó (no se afirma que lo negara). REvil «se esfumó» unos diez días después (ITPro, sin fecha exacta); la Casa Blanca no atribuyó formalmente el ataque. Los dos acusados no se nombran: son acusaciones, sin juicio. Se corrigió el resumen del catálogo: era una vulnerabilidad, no una actualización. No se explica la técnica.
 
+## Contenido de XZ Utils 2024
+
+- `content/attacks/xz/`: 10 pasos (2:37), solo escenas existentes.
+- Rigor: CISA, Red Hat, el aviso original de Andres Freund (Openwall), CNCF TAG Security, Akamai, Qualys y Snyk leídos. Versiones 5.6.0 (24-II-2024) y 5.6.1 (9-III); descubierto el 29-III (CNCF dice el 28). El código estaba en los paquetes de publicación, no en el repositorio. Las fuentes leídas no dan el empleador de Freund (no se afirma) y se contradicen en detalles: Fedora 40 frente a 41, el estado de Debian en la tabla de Qualys, el consejo de Arch. Ninguna informa de explotación real. La identidad es desconocida: «especulación de un Estado» se marca como conjetura general (Akamai); la intención (mala fe o cuenta comprometida) no consta. El agotamiento del mantenedor original no aparece en las páginas leídas y no se cuenta. Ninguna página recomienda explícitamente construir desde el repositorio ni compilaciones reproducibles: no se atribuyen. No se muestra técnica.
+
 ## Formato extendido (piloto: Stuxnet)
 
 - `content/attacks/stuxnet/extended/` (id `stuxnet-extended`, 32 pasos, 16:48, voz ES/EN). Se enlaza desde la ficha («Versión extendida») y desde la portada del reproductor; `content/extended.ts` resuelve `-extended`.
@@ -257,10 +263,10 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 ## Siguientes fases (una por ataque)
 
-- Candidatos: ver `docs/PROXIMAS.md` (15 casos ya presentes como «Próximamente»).
+- Candidatos: ver `docs/PROXIMAS.md` (ya no queda ningún caso «Próximamente»: están publicados los 15; la lista de «Otras ideas» sigue ahí).
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.
 - Las categorías son `worm`, `ransomware`, `sabotage`, `botnet`, `espionage`, `vulnerability`, `breach` y `fraud`.
-- Las pruebas usan XZ Utils como caso "Próximamente"; cambiarlo cuando se publique.
+- Sin casos «Próximamente»: `tests/unit/hub.test.tsx` simula el estado bloqueado quitándole `load` a XZ Utils solo durante esas pruebas. Al añadir un caso nuevo sin `load`, puede usarse directamente.
 - Licencia del repositorio: MIT (`LICENSE`, titular D1se0).

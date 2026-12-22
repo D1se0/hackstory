@@ -1,14 +1,10 @@
 # Próximas historias
 
-Casos ya presentes en el atlas como «Próximamente» (sin `load` en `src/content/attacks/catalog.ts`).
-Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/README.md`.
+Ya no queda ningún caso «Próximamente»: los 15 se han publicado (versión corta y extendida).
+Para añadir uno nuevo, créalo sin `load` en `src/content/attacks/catalog.ts` (aparece como «Próximamente») y conviértelo en una fase siguiendo `src/content/attacks/_template/README.md`.
 
 > Los resúmenes del catálogo son de **conocimiento general**: hay que verificar cada dato con fuentes
 > antes de publicar la cinemática (y anotar en `docs/DECISIONES.md` lo que no se pueda leer).
-
-| Id   | Año  | Categoría      | Por qué es interesante                                                         | Qué verificar / fuentes a buscar                                        |
-| ---- | ---- | -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `xz` | 2024 | Vulnerabilidad | Puerta trasera escondida en una librería de Linux, descubierta por casualidad. | Aviso de Red Hat/CISA, hilo de Andres Freund, análisis de la comunidad. |
 
 ## Otras ideas
 

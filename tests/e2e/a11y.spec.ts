@@ -49,7 +49,8 @@ test('mapa, ficha, lista y aviso', async ({ page }) => {
   await page.getByRole('complementary').locator('dd').first().waitFor();
   await audit(page, 'ficha');
   await page.goto('./#/ataque/xz');
-  await audit(page, 'ficha bloqueada');
+  await page.getByRole('complementary').locator('dd').first().waitFor();
+  await audit(page, 'ficha de XZ Utils');
   await page.goto('./');
   await button(page, 'Lista de ataques').click();
   await audit(page, 'lista');

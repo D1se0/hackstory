@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../src/app/App';
 import { ATTACKS } from '../../src/content/attacks/catalog';
 import i18n from '../../src/i18n';
@@ -19,8 +19,19 @@ const renderAt = (path = '/') =>
 const marker = (id: string) => document.querySelector<HTMLElement>(`[data-marker="${id}"]`);
 const panel = () => screen.getByRole('complementary');
 
+// Todos los casos están publicados: para probar el estado «Próximamente» se le quita
+// `load` a uno solo mientras dura cada prueba del bloque.
+const simulated = ATTACKS.find((attack) => attack.id === 'xz') as { load?: unknown };
+const realLoad = simulated.load;
+
 describe('mapa', () => {
-  beforeEach(() => useHubStore.getState().closeIntro());
+  beforeEach(() => {
+    delete simulated.load;
+    useHubStore.getState().closeIntro();
+  });
+  afterEach(() => {
+    simulated.load = realLoad;
+  });
 
   it('pinta un marcador accesible por caso y distingue los bloqueados', () => {
     renderAt();

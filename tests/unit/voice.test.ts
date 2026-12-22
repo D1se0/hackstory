@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as colonial from '../../src/content/attacks/colonial';
 import * as iloveyou from '../../src/content/attacks/iloveyou';
+import * as xz from '../../src/content/attacks/xz';
 import * as kaseya from '../../src/content/attacks/kaseya';
 import * as spectre from '../../src/content/attacks/spectre';
 import * as capitalone from '../../src/content/attacks/capitalone';
@@ -90,6 +91,7 @@ describe('velocidad del audio', () => {
 
 const modules = [
   ['iloveyou', iloveyou],
+  ['xz', xz],
   ['kaseya', kaseya],
   ['spectre', spectre],
   ['capitalone', capitalone],

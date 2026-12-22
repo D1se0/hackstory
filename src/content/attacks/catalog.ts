@@ -148,6 +148,7 @@ const entries = [
     year: 2014,
     category: 'sabotage',
     location: [-118.4, 34.02],
+    load: () => import('./sony'),
   },
   {
     id: 'mtgox',

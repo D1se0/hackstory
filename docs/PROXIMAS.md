@@ -8,7 +8,6 @@ Cada uno se convertirá en una fase siguiendo `src/content/attacks/_template/REA
 
 | Id               | Año  | Categoría      | Por qué es interesante                                                              | Qué verificar / fuentes a buscar                                                        |
 | ---------------- | ---- | -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `sony`           | 2014 | Sabotaje       | Ataque destructivo y filtraciones; EE. UU. lo atribuyó a Corea del Norte.           | Comunicado del FBI; denuncia del Departamento de Justicia (2018).                       |
 | `mtgox`          | 2014 | Fraude         | La mayor casa de cambio de bitcoin quiebra tras perder cientos de miles de bitcoin. | Documentos del proceso concursal; análisis de Chainalysis.                              |
 | `ukrainegrid`    | 2015 | Sabotaje       | Uno de los primeros apagones causados por un ciberataque.                           | Informe del E-ISAC/SANS (2016); CISA.                                                   |
 | `bangladeshbank` | 2016 | Fraude         | Transferencias fraudulentas por SWIFT; ~81 M$ robados de 951 M$ intentados.         | Informes del banco central de Bangladés, Reuters, SWIFT.                                |

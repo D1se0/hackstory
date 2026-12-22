@@ -114,8 +114,11 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
 
   await page.getByRole('button', { name: /^Mirai 2016/ }).click();
   await expect(page.getByRole('complementary')).toContainText('Manchester (Nuevo Hampshire)');
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('complementary')).toBeHidden();
+  // WebKit a veces descarta la primera pulsación mientras el globo vuela: se repite hasta que cierre.
+  await expect(async () => {
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('complementary')).toBeHidden({ timeout: 1500 });
+  }).toPass({ timeout: 20_000 });
   await expect(page.getByRole('button', { name: 'Lista de ataques' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Lista de ataques' }).click();

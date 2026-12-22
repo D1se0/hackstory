@@ -222,6 +222,48 @@ const entries = [
     location: [-122.42, 37.77],
     load: () => import('./xz'),
   },
+  {
+    id: 'ashleymadison',
+    accent: '#ff7a9c',
+    year: 2015,
+    category: 'breach',
+    location: [-79.38, 43.65],
+  },
+  {
+    id: 'ronin',
+    accent: '#5ec2b7',
+    year: 2022,
+    category: 'fraud',
+    location: [106.7, 10.78],
+  },
+  {
+    id: 'optus',
+    accent: '#ffb84d',
+    year: 2022,
+    category: 'breach',
+    location: [151.21, -33.87],
+  },
+  {
+    id: 'conticostarica',
+    accent: '#e86f6f',
+    year: 2022,
+    category: 'ransomware',
+    location: [-84.08, 9.93],
+  },
+  {
+    id: 'changehealthcare',
+    accent: '#7fd0ff',
+    year: 2024,
+    category: 'ransomware',
+    location: [-86.78, 36.16],
+  },
+  {
+    id: 'bybit',
+    accent: '#f2c14e',
+    year: 2025,
+    category: 'fraud',
+    location: [55.27, 25.2],
+  },
 ] as const satisfies readonly Entry[];
 
 export type AttackId = (typeof entries)[number]['id'];

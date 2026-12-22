@@ -81,6 +81,7 @@ const placeholders = (text: unknown) =>
 
 /** Claves cuyo texto es legítimamente idéntico en ambos idiomas. */
 const SAME_IN_BOTH = new Set([
+  'attacks.conticostarica.place',
   'common.brand',
   'nav.map',
   'design.states.vulnerable',

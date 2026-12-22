@@ -109,7 +109,7 @@ test('filtros, línea de tiempo, lista y zoom', async ({ page }) => {
   await page.getByRole('button', { name: 'Todos' }).click();
 
   await page.getByRole('slider', { name: 'Año inicial' }).fill('2019');
-  await expect(page.locator('[data-marker]')).toHaveCount(7);
+  await expect(page.locator('[data-marker]')).toHaveCount(12);
   await page.getByRole('slider', { name: 'Año inicial' }).fill('1988');
 
   await page.getByRole('button', { name: /^Mirai 2016/ }).click();

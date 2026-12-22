@@ -1,6 +1,6 @@
 # Próximas historias
 
-Ya no queda ningún caso «Próximamente»: los 15 se han publicado (versión corta y extendida).
+Casos «Próximamente» actuales (sin cinemática todavía): Ashley Madison (2015), Ronin Network (2022), Optus (2022), Conti y Costa Rica (2022), Change Healthcare (2024) y Bybit (2025). Sus resúmenes son de conocimiento general y hay que verificarlos con fuentes antes de hacer cada fase.
 Para añadir uno nuevo, créalo sin `load` en `src/content/attacks/catalog.ts` (aparece como «Próximamente») y conviértelo en una fase siguiendo `src/content/attacks/_template/README.md`.
 
 > Los resúmenes del catálogo son de **conocimiento general**: hay que verificar cada dato con fuentes

@@ -312,6 +312,42 @@ export const es = {
       summary:
         'Una puerta trasera escondida en una librería de compresión de Linux se descubrió por casualidad a tiempo.',
     },
+    ashleymadison: {
+      name: 'Ashley Madison',
+      place: 'Toronto, Canadá',
+      summary:
+        'La filtración pública de los datos de un sitio de citas para personas casadas expuso a millones de usuarios.',
+    },
+    ronin: {
+      name: 'Ronin Network',
+      place: 'Ciudad Ho Chi Minh, Vietnam',
+      summary:
+        'El robo de unos 600 millones de dólares en criptomonedas a la red de un videojuego.',
+    },
+    optus: {
+      name: 'Optus',
+      place: 'Sídney, Australia',
+      summary:
+        'Una operadora australiana sufrió una filtración que expuso datos personales de millones de clientes.',
+    },
+    conticostarica: {
+      name: 'Conti y Costa Rica',
+      place: 'San José, Costa Rica',
+      summary:
+        'Un ataque de ransomware paralizó organismos del Estado y llevó a declarar la emergencia nacional.',
+    },
+    changehealthcare: {
+      name: 'Change Healthcare',
+      place: 'Nashville, EE. UU.',
+      summary:
+        'Un ataque de ransomware a una gran procesadora de pagos sanitarios alteró farmacias y consultas en todo el país.',
+    },
+    bybit: {
+      name: 'Bybit',
+      place: 'Dubái, Emiratos Árabes Unidos',
+      summary:
+        'El mayor robo de criptomonedas conocido: una casa de cambio perdió unos 1.500 millones de dólares en ether.',
+    },
   },
   notice: {
     title: 'Aviso educativo',

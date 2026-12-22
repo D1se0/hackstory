@@ -264,7 +264,7 @@ Sin GSAP ni Howler (ver `docs/DECISIONES.md`). `@axe-core/playwright` para acces
 
 ## Siguientes fases (una por ataque)
 
-- Candidatos: ver `docs/PROXIMAS.md` (ya no queda ningún caso «Próximamente»: están publicados los 15; la lista de «Otras ideas» sigue ahí).
+- Candidatos: ver `docs/PROXIMAS.md` («Próximamente»: Ashley Madison, Ronin, Optus, Conti y Costa Rica, Change Healthcare y Bybit; la lista de «Otras ideas» sigue ahí).
 - Seguir `_template/README.md`; verificar cada dato con fuentes (los resúmenes "Próximamente" son de conocimiento general).
 - Ajustar `FASE` (y `ATTACK` en la de cinemática) en `tests/e2e/capturas*.spec.ts` antes de `npm run capturas`.
 - Las clases CSS `cine-control*` son de los botones del reproductor: no usarlas en escenas.

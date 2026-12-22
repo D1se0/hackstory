@@ -310,6 +310,39 @@ export const en: Translation = {
       summary:
         'A backdoor hidden in a Linux compression library was discovered by chance just in time.',
     },
+    ashleymadison: {
+      name: 'Ashley Madison',
+      place: 'Toronto, Canada',
+      summary: 'The public leak of a dating site for married people exposed millions of users.',
+    },
+    ronin: {
+      name: 'Ronin Network',
+      place: 'Ho Chi Minh City, Vietnam',
+      summary: 'The theft of about $600 million in cryptocurrency from a video game’s network.',
+    },
+    optus: {
+      name: 'Optus',
+      place: 'Sydney, Australia',
+      summary:
+        'An Australian telecom suffered a breach that exposed personal data of millions of customers.',
+    },
+    conticostarica: {
+      name: 'Conti y Costa Rica',
+      place: 'San José, Costa Rica',
+      summary:
+        'A ransomware attack crippled government bodies and led to a national emergency declaration.',
+    },
+    changehealthcare: {
+      name: 'Change Healthcare',
+      place: 'Nashville, USA',
+      summary:
+        'A ransomware attack on a major health-payments processor disrupted pharmacies and clinics across the country.',
+    },
+    bybit: {
+      name: 'Bybit',
+      place: 'Dubai, United Arab Emirates',
+      summary: 'The largest known crypto theft: an exchange lost about $1.5 billion in ether.',
+    },
   },
   notice: {
     title: 'Educational notice',

@@ -53,6 +53,7 @@ export const CINEMATICS: Partial<Record<string, () => Promise<CinematicModule>>>
   'triton-extended': () => import('./attacks/triton/extended'),
   'capitalone-extended': () => import('./attacks/capitalone/extended'),
   'spectre-extended': () => import('./attacks/spectre/extended'),
+  'kaseya-extended': () => import('./attacks/kaseya/extended'),
   wannacry: () => import('./attacks/wannacry'),
   demo: () => import('./attacks/demo'),
 };

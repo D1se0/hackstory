@@ -394,3 +394,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 - 10 pasos (2:29). CISA (alerta y guía), Rapid7, CyberScoop, ITPro y TechCrunch leídos; BleepingComputer, Dark Reading, FBI y el comunicado del Departamento de Justicia no se pudieron leer, así que lo de los cargos (8-XI-2021) se cita solo a través de TechCrunch. Cifras: Kaseya dice <60 clientes directos y <1.500 empresas en cadena; otras fuentes (CyberScoop, Bloomberg, Huntress, TechCrunch) hablan de más: se marcan como discrepantes. 70 M$ por una clave para todas las víctimas. La clave de 22-23-VII vino de un «tercero de confianza» y Kaseya no dijo si pagó (no se afirma que lo negara). REvil «se esfumó» unos diez días después (ITPro, sin fecha exacta); la Casa Blanca no atribuyó formalmente el ataque. Los dos acusados no se nombran: son acusaciones, sin juicio. Se corrigió el resumen del catálogo: era una vulnerabilidad, no una actualización. No se explica la técnica. Sin capturas de fase (pendiente).
 
 - Kaseya se publica: las pruebas (hub.test, a11y, hub y capturas e2e) pasan a usar XZ Utils como caso «Próximamente». Cuando también se publique XZ, hará falta un marcador de prueba.
+
+## Versión extendida de kaseya
+
+- 12 pasos (4:36). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Cifras de afectados discrepantes; clave de un tercero sin saber si hubo pago; acusaciones sin juicio (solo vía TechCrunch). Pendiente: QA visual paso a paso en móvil.

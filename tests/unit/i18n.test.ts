@@ -50,6 +50,7 @@ import * as pegasusExtended from '../../src/content/attacks/pegasus/extended';
 import * as tritonExtended from '../../src/content/attacks/triton/extended';
 import * as capitaloneExtended from '../../src/content/attacks/capitalone/extended';
 import * as spectreExtended from '../../src/content/attacks/spectre/extended';
+import * as kaseyaExtended from '../../src/content/attacks/kaseya/extended';
 import * as demo from '../../src/content/attacks/demo';
 import * as wannacry from '../../src/content/attacks/wannacry';
 import type { Cinematic } from '../../src/engine/types';
@@ -304,6 +305,7 @@ const extendedModules = [
   ['triton-extended', tritonExtended],
   ['capitalone-extended', capitaloneExtended],
   ['spectre-extended', spectreExtended],
+  ['kaseya-extended', kaseyaExtended],
 ] as const;
 
 describe.each(extendedModules)('contenido de %s', (_name, module) => {

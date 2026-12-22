@@ -20,6 +20,12 @@ export const steps: Cinematic['steps'] = [
     actions: [],
   },
   {
+    id: 'whatsql',
+    duration: 41,
+    scene: { type: 'card', id: 'whatsql', style: 'quote' },
+    actions: [],
+  },
+  {
     id: 'patch',
     duration: 30,
     scene: { type: 'terminal', skin: 'notice' },
@@ -182,12 +188,34 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true, defense: true },
   },
   {
+    id: 'bulletin',
+    duration: 42,
+    scene: { type: 'terminal', skin: 'log' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_bulletin_1', tone: 'ok' },
+      { type: 'line', at: 9.9, key: 'x_bulletin_2', tone: 'danger' },
+      { type: 'line', at: 18.6, key: 'x_bulletin_3', tone: 'ok' },
+      { type: 'line', at: 27.2, key: 'x_bulletin_4', tone: 'ok' },
+    ],
+  },
+  {
     id: 'korea',
     duration: 26,
     scene: { type: 'card', id: 'korea', style: 'number' },
     actions: [],
     note: true,
     info: { technical: true, defense: true },
+  },
+  {
+    id: 'noauthor',
+    duration: 40,
+    scene: { type: 'terminal', skin: 'notice' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_noauthor_1', tone: 'warn' },
+      { type: 'line', at: 9.5, key: 'x_noauthor_2', tone: 'warn' },
+      { type: 'line', at: 17.7, key: 'x_noauthor_3', tone: 'ok' },
+      { type: 'line', at: 26.0, key: 'x_noauthor_4', tone: 'ok' },
+    ],
   },
   {
     id: 'ghost',
@@ -200,6 +228,17 @@ export const steps: Cinematic['steps'] = [
     ],
     note: true,
     info: { technical: true, defense: true },
+  },
+  {
+    id: 'unreadsl',
+    duration: 40,
+    scene: { type: 'terminal', skin: 'memo' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_unreadsl_1', tone: 'warn' },
+      { type: 'line', at: 9.5, key: 'x_unreadsl_2', tone: 'warn' },
+      { type: 'line', at: 17.7, key: 'x_unreadsl_3', tone: 'warn' },
+      { type: 'line', at: 26.0, key: 'x_unreadsl_4', tone: 'ok' },
+    ],
   },
   {
     id: 'timeline',

@@ -79,7 +79,7 @@ export const steps: Cinematic['steps'] = [
       type: 'map',
       places: [
         { id: 'abudhabi', location: [54.4, 24.45], side: 'right' },
-        { id: 'toronto', location: [-79.4, 43.7], side: 'left' },
+        { id: 'toronto', location: [-79.4, 43.7], side: 'right' },
         { id: 'cupertino', location: [-122, 37.3], side: 'left' },
       ],
     },

@@ -291,7 +291,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de slammer
 
-- 17 pasos (8:18). Sin fuentes nuevas; La comparación con Code Red (37 min) viene del resumen del artículo de IEEE, no leído; la anécdota de Siebel es de InfoWorld. Pendiente: QA visual paso a paso en móvil.
+- 21 pasos (11:01). Sin fuentes nuevas; La comparación con Code Red (37 min) viene del resumen del artículo de IEEE, no leído; la anécdota de Siebel es de InfoWorld.
 
 ## Fase 16 — Estonia 2007
 
@@ -299,7 +299,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de estonia
 
-- 15 pasos (5:47). Sin fuentes nuevas; Atribución discutida y sin condenas conocidas por los ataques; cifras de pérdidas de Hansabank dispares y el millón de ordenadores es del ministro; no se pudo leer StratCom ni CSMonitor. Pendiente: QA visual paso a paso en móvil.
+- 24 pasos (12:33). Sin fuentes nuevas; Atribución discutida y sin condenas conocidas por los ataques; cifras de pérdidas de Hansabank dispares y el millón de ordenadores es del ministro; no se pudo leer StratCom ni CSMonitor.
 
 ## Fase 17 — Operación Aurora
 
@@ -307,7 +307,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de aurora
 
-- 14 pasos (5:33). Sin fuentes nuevas; Google y la comparación con otras campañas vienen de prensa y Citizen Lab; el texto original de Google no se pudo leer; atribución sin confirmar. Pendiente: QA visual paso a paso en móvil.
+- 23 pasos (12:17). Sin fuentes nuevas; Google y la comparación con otras campañas vienen de prensa y Citizen Lab; el texto original de Google no se pudo leer; atribución sin confirmar.
 
 ## Fase 18 — Shamoon
 
@@ -315,7 +315,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de shamoon
 
-- 15 pasos (5:45). Sin fuentes nuevas; Lo del infiltrado es solo del CCDCOE; la atribución a Irán carece de pruebas públicas; RasGas solo consta en CFR. Pendiente: QA visual paso a paso en móvil.
+- 23 pasos (12:09). Sin fuentes nuevas; Lo del infiltrado es solo del CCDCOE; la atribución a Irán carece de pruebas públicas; RasGas solo consta en CFR.
 
 ## Fase 19 — Target 2013
 
@@ -323,7 +323,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de target
 
-- 15 pasos (5:45). Sin fuentes nuevas; El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma. Pendiente: QA visual paso a paso en móvil.
+- 24 pasos (12:50). Sin fuentes nuevas; El informe del Senado se cita a través de CBS y NBC; el anuncio público exacto no se afirma.
 
 ## Fase 20 — Sony Pictures 2014
 
@@ -331,7 +331,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de sony
 
-- 13 pasos (5:02). Sin fuentes nuevas; Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes. Pendiente: QA visual paso a paso en móvil.
+- 22 pasos (12:03). Sin fuentes nuevas; Atribución oficial con negación y críticos; acusación de 2018 sin juicio; sin cifra de costes.
 
 ## Fase 21 — Mt. Gox
 
@@ -339,7 +339,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de mtgox
 
-- 13 pasos (5:02). Sin fuentes nuevas; El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis. Pendiente: QA visual paso a paso en móvil.
+- 21 pasos (11:23). Sin fuentes nuevas; El reparto entre bitcoin de clientes y propios no consta; quién robó sigue sin condena; el fraude interno es solo hipótesis.
 
 ## Fase 22 — Red eléctrica de Ucrania 2015
 
@@ -347,7 +347,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de ukrainegrid
 
-- 14 pasos (5:15). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial sin juicio; la cifra de clientes difiere entre fuentes; las eléctricas adicionales son solo de ESET. Pendiente: QA visual paso a paso en móvil.
+- 23 pasos (12:19). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Atribución oficial sin juicio; la cifra de clientes difiere entre fuentes; las eléctricas adicionales son solo de ESET.
 
 ## Fase 23 — Banco de Bangladés 2016
 
@@ -355,7 +355,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de bangladeshbank
 
-- 13 pasos (5:02). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La atribución a hackers norcoreanos es solo una alegación de la demanda de 2019; condena única de la exdirectora de la sucursal; cifras recuperadas discrepantes. Pendiente: QA visual paso a paso en móvil.
+- 23 pasos (12:44). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La atribución a hackers norcoreanos es solo una alegación de la demanda de 2019; condena única de la exdirectora de la sucursal; cifras recuperadas discrepantes.
 
 ## Fase 24 — Pegasus
 
@@ -363,7 +363,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de pegasus
 
-- 12 pasos (4:52). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Cifra del veredicto solo según Amnistía; sin datos leídos sobre la demanda de Apple de 2021; atribución a los Emiratos probable, no afirmada. Pendiente: QA visual paso a paso en móvil.
+- 20 pasos (11:02). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Cifra del veredicto solo según Amnistía; sin datos leídos sobre la demanda de Apple de 2021; atribución a los Emiratos probable, no afirmada.
 
 ## Fase 25 — Triton 2017
 
@@ -371,7 +371,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de triton
 
-- 12 pasos (4:52). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Víctima sin nombre; atribución de FireEye sin pruebas concluyentes y acusación de 2022 sin juicio; el objetivo de daño físico es una valoración. Pendiente: QA visual paso a paso en móvil.
+- 21 pasos (11:24). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Víctima sin nombre; atribución de FireEye sin pruebas concluyentes y acusación de 2022 sin juicio; el objetivo de daño físico es una valoración.
 
 ## Fase 26 — Capital One 2019
 
@@ -379,7 +379,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de capitalone
 
-- 12 pasos (5:02). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La pena de la acusada no se leyó; la motivación (minería frente a sin beneficio) difiere entre fuentes; el fallo técnico se describe solo a alto nivel. Pendiente: QA visual paso a paso en móvil.
+- 21 pasos (11:57). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. La pena de la acusada no se leyó; la motivación (minería frente a sin beneficio) difiere entre fuentes; el fallo técnico se describe solo a alto nivel.
 
 ## Fase 27 — Spectre y Meltdown 2018
 
@@ -387,7 +387,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de spectre
 
-- 13 pasos (4:59). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. No se sabe si se abusó de los fallos; la cifra de rendimiento es de una sola empresa; el texto de Project Zero se leyó truncado. Pendiente: QA visual paso a paso en móvil.
+- 23 pasos (12:20). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. No se sabe si se abusó de los fallos; la cifra de rendimiento es de una sola empresa; el texto de Project Zero se leyó truncado.
 
 ## Fase 28 — Kaseya 2021
 
@@ -397,7 +397,7 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de kaseya
 
-- 12 pasos (4:36). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Cifras de afectados discrepantes; clave de un tercero sin saber si hubo pago; acusaciones sin juicio (solo vía TechCrunch). Pendiente: QA visual paso a paso en móvil.
+- 21 pasos (11:29). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Cifras de afectados discrepantes; clave de un tercero sin saber si hubo pago; acusaciones sin juicio (solo vía TechCrunch).
 
 ## Fase 29 — XZ Utils 2024
 
@@ -407,4 +407,10 @@ móviles lo mejoraría a cambio de animación; queda a elección del autor.
 
 ## Versión extendida de xz
 
-- 12 pasos (4:43). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Identidad desconocida; la especulación de un Estado es una conjetura general; sin explotación real confirmada; el empleador de Freund no consta. Pendiente: QA visual paso a paso en móvil.
+- 22 pasos (12:27). Sin fuentes nuevas; Sin fuentes nuevas: reutiliza las de la versión corta. Identidad desconocida; la especulación de un Estado es una conjetura general; sin explotación real confirmada; el empleador de Freund no consta.
+
+## Ampliación de las extendidas a ≥ 10 minutos (15 historias recientes)
+
+- Las 15 versiones extendidas de Slammer, Estonia, Aurora, Shamoon, Target, Sony, Mt. Gox, Ucrania, Bangladés, Pegasus, Triton, Capital One, Spectre, Kaseya y XZ duraban 4–8 minutos; ahora todas superan los 11 (11:01–12:50, 20–24 pasos).
+- Los pasos añadidos (8–9 por historia) son documentales: contexto general, cifras con sus discrepancias, qué dijo cada fuente, atribución y lo no leído. Se redactaron solo con hechos ya verificados en las fuentes leídas; no se añadió ningún dato nuevo. Se retira «Pendiente: QA visual» de las 15 historias recientes (versiones corta y extendida): se pasó un detector de solapes sobre cada paso en escritorio y móvil.
+- Se reajustó el CSS de las escenas `card`, `terminal` (aspectos memo/aviso/consola), `layers`, `defense` y `timeline` (libro de fechas) para que el texto largo no se salga del escenario, y se acortaron etiquetas de mapa para que no se corten en móvil.

@@ -20,6 +20,12 @@ export const steps: Cinematic['steps'] = [
     actions: [],
   },
   {
+    id: 'keys',
+    duration: 44,
+    scene: { type: 'card', id: 'keys', style: 'quote' },
+    actions: [],
+  },
+  {
     id: 'collapse',
     duration: 27,
     scene: { type: 'card', id: 'collapse', style: 'number' },
@@ -28,8 +34,15 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true },
   },
   {
+    id: 'worth',
+    duration: 46,
+    scene: { type: 'card', id: 'worth', style: 'number' },
+    actions: [],
+    note: true,
+  },
+  {
     id: 'custody',
-    duration: 25,
+    duration: 32,
     scene: { type: 'flow', stages: ['deposit', 'hotwallet', 'gone'] },
     actions: [
       { type: 'state', at: 1.7, target: 'deposit', state: 'healthy' },
@@ -44,7 +57,7 @@ export const steps: Cinematic['steps'] = [
   },
   {
     id: 'late',
-    duration: 23,
+    duration: 31,
     scene: {
       type: 'dossier',
       pages: [
@@ -53,8 +66,8 @@ export const steps: Cinematic['steps'] = [
       ],
     },
     actions: [
-      { type: 'state', at: 1.6, target: 'mid2013', state: 'scanned' },
-      { type: 'state', at: 9.9, target: 'told', state: 'vulnerable' },
+      { type: 'state', at: 1.7, target: 'mid2013', state: 'scanned' },
+      { type: 'state', at: 10.2, target: 'told', state: 'vulnerable' },
     ],
     note: true,
     info: { technical: true, defense: true },
@@ -68,26 +81,48 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true },
   },
   {
+    id: 'finder',
+    duration: 40,
+    scene: { type: 'terminal', skin: 'log' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_finder_1', tone: 'ok' },
+      { type: 'line', at: 9.5, key: 'x_finder_2', tone: 'warn' },
+      { type: 'line', at: 17.7, key: 'x_finder_3', tone: 'warn' },
+      { type: 'line', at: 26.0, key: 'x_finder_4', tone: 'danger' },
+    ],
+  },
+  {
     id: 'thieves',
-    duration: 21,
+    duration: 29,
     scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.8, key: 'who1', tone: 'warn' },
-      { type: 'line', at: 4.5, key: 'vinnik', tone: 'warn' },
-      { type: 'line', at: 8.7, key: 'denied', tone: 'ok' },
-      { type: 'line', at: 12.6, key: 'unknown', tone: 'ok' },
+      { type: 'line', at: 5.1, key: 'vinnik', tone: 'warn' },
+      { type: 'line', at: 9.9, key: 'denied', tone: 'ok' },
+      { type: 'line', at: 14.3, key: 'unknown', tone: 'ok' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
+    id: 'vinnik',
+    duration: 39,
+    scene: { type: 'terminal', skin: 'memo' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_vinnik_1', tone: 'ok' },
+      { type: 'line', at: 9.3, key: 'x_vinnik_2', tone: 'warn' },
+      { type: 'line', at: 17.3, key: 'x_vinnik_3', tone: 'warn' },
+      { type: 'line', at: 25.4, key: 'x_vinnik_4', tone: 'ok' },
+    ],
+  },
+  {
     id: 'willy',
-    duration: 21,
+    duration: 26,
     scene: { type: 'terminal', skin: 'log' },
     actions: [
       { type: 'line', at: 0.8, key: 'bot1', tone: 'warn' },
-      { type: 'line', at: 4.5, key: 'bot2', tone: 'warn' },
-      { type: 'line', at: 8.7, key: 'bot3', tone: 'ok' },
+      { type: 'line', at: 5.1, key: 'bot2', tone: 'warn' },
+      { type: 'line', at: 9.9, key: 'bot3', tone: 'ok' },
     ],
     note: true,
     info: { technical: true, defense: true },
@@ -110,20 +145,31 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true },
   },
   {
-    id: 'arrest',
-    duration: 22,
+    id: 'trustee',
+    duration: 42,
     scene: { type: 'terminal', skin: 'notice' },
     actions: [
-      { type: 'line', at: 0.7, key: 'arrest1', tone: 'warn' },
-      { type: 'line', at: 4.4, key: 'arrest2', tone: 'warn' },
-      { type: 'line', at: 8.5, key: 'victim', tone: 'ok' },
+      { type: 'line', at: 1.2, key: 'x_trustee_1', tone: 'ok' },
+      { type: 'line', at: 9.9, key: 'x_trustee_2', tone: 'ok' },
+      { type: 'line', at: 18.6, key: 'x_trustee_3', tone: 'ok' },
+      { type: 'line', at: 27.2, key: 'x_trustee_4', tone: 'warn' },
+    ],
+  },
+  {
+    id: 'arrest',
+    duration: 29,
+    scene: { type: 'terminal', skin: 'notice' },
+    actions: [
+      { type: 'line', at: 0.8, key: 'arrest1', tone: 'warn' },
+      { type: 'line', at: 5.1, key: 'arrest2', tone: 'warn' },
+      { type: 'line', at: 9.9, key: 'victim', tone: 'ok' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
     id: 'verdict',
-    duration: 26,
+    duration: 33,
     scene: {
       type: 'dossier',
       pages: [
@@ -132,15 +178,26 @@ export const steps: Cinematic['steps'] = [
       ],
     },
     actions: [
-      { type: 'state', at: 1.6, target: 'guilty', state: 'vulnerable' },
-      { type: 'state', at: 9.8, target: 'acquitted', state: 'protected' },
+      { type: 'state', at: 1.7, target: 'guilty', state: 'vulnerable' },
+      { type: 'state', at: 10.2, target: 'acquitted', state: 'protected' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
+    id: 'court',
+    duration: 40,
+    scene: { type: 'terminal', skin: 'console' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_court_1', tone: 'warn' },
+      { type: 'line', at: 9.5, key: 'x_court_2', tone: 'danger' },
+      { type: 'line', at: 17.7, key: 'x_court_3', tone: 'ok' },
+      { type: 'line', at: 26.0, key: 'x_court_4', tone: 'ok' },
+    ],
+  },
+  {
     id: 'timeline',
-    duration: 18,
+    duration: 25,
     scene: {
       type: 'timeline',
       milestones: [
@@ -150,29 +207,51 @@ export const steps: Cinematic['steps'] = [
       ],
     },
     actions: [
-      { type: 'state', at: 1.2, target: 'found', state: 'scanned' },
-      { type: 'state', at: 6.0, target: 'rehab', state: 'protected' },
-      { type: 'state', at: 10.8, target: 'verdict', state: 'scanned' },
+      { type: 'state', at: 1.4, target: 'found', state: 'scanned' },
+      { type: 'state', at: 6.8, target: 'rehab', state: 'protected' },
+      { type: 'state', at: 12.2, target: 'verdict', state: 'scanned' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
+    id: 'unknowns',
+    duration: 36,
+    scene: { type: 'terminal', skin: 'memo' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_unknowns_1', tone: 'warn' },
+      { type: 'line', at: 8.6, key: 'x_unknowns_2', tone: 'warn' },
+      { type: 'line', at: 16.1, key: 'x_unknowns_3', tone: 'ok' },
+      { type: 'line', at: 23.5, key: 'x_unknowns_4', tone: 'ok' },
+    ],
+  },
+  {
     id: 'defense',
-    duration: 19,
+    duration: 26,
     scene: {
       type: 'defense',
       measures: ['keys', 'reserves', 'segregate', 'audit', 'limit', 'regulation'],
     },
     actions: [
-      { type: 'state', at: 1.4, target: 'keys', state: 'protected' },
-      { type: 'state', at: 4.3, target: 'reserves', state: 'protected' },
-      { type: 'state', at: 7.3, target: 'segregate', state: 'protected' },
-      { type: 'state', at: 10.3, target: 'audit', state: 'protected' },
-      { type: 'state', at: 13.3, target: 'limit', state: 'protected' },
-      { type: 'state', at: 16.3, target: 'regulation', state: 'protected' },
+      { type: 'state', at: 1.7, target: 'keys', state: 'protected' },
+      { type: 'state', at: 5.4, target: 'reserves', state: 'protected' },
+      { type: 'state', at: 9.2, target: 'segregate', state: 'protected' },
+      { type: 'state', at: 12.9, target: 'audit', state: 'protected' },
+      { type: 'state', at: 16.7, target: 'limit', state: 'protected' },
+      { type: 'state', at: 20.4, target: 'regulation', state: 'protected' },
     ],
     info: { technical: true, defense: true },
+  },
+  {
+    id: 'whatnow',
+    duration: 38,
+    scene: { type: 'terminal', skin: 'console' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_whatnow_1', tone: 'ok' },
+      { type: 'line', at: 9.1, key: 'x_whatnow_2', tone: 'ok' },
+      { type: 'line', at: 16.9, key: 'x_whatnow_3', tone: 'ok' },
+      { type: 'line', at: 24.8, key: 'x_whatnow_4', tone: 'warn' },
+    ],
   },
   {
     id: 'lessons',

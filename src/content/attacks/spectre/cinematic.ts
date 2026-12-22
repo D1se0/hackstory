@@ -40,8 +40,8 @@ export const steps: Cinematic['steps'] = [
     scene: {
       type: 'map',
       places: [
-        { id: 'graz', location: [15.44, 47.07], side: 'right' },
-        { id: 'california', location: [-122, 37.4], side: 'left' },
+        { id: 'graz', location: [15.44, 47.07], side: 'top' },
+        { id: 'california', location: [-122, 37.4], side: 'top' },
       ],
     },
     actions: [

@@ -20,6 +20,12 @@ export const steps: Cinematic['steps'] = [
     actions: [],
   },
   {
+    id: 'wiperwhat',
+    duration: 40,
+    scene: { type: 'card', id: 'wiperwhat', style: 'quote' },
+    actions: [],
+  },
+  {
     id: 'aug15',
     duration: 24,
     scene: { type: 'card', id: 'aug15', style: 'date' },
@@ -29,28 +35,39 @@ export const steps: Cinematic['steps'] = [
   },
   {
     id: 'announce',
-    duration: 23,
+    duration: 30,
     scene: { type: 'terminal', skin: 'notice' },
     actions: [
       { type: 'line', at: 0.8, key: 'claim', tone: 'warn' },
-      { type: 'line', at: 4.9, key: 'pastebin', tone: 'warn' },
-      { type: 'line', at: 9.5, key: 'motive', tone: 'danger' },
+      { type: 'line', at: 5.1, key: 'pastebin', tone: 'warn' },
+      { type: 'line', at: 9.9, key: 'motive', tone: 'danger' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
     id: 'wipe',
-    duration: 20,
+    duration: 28,
     scene: { type: 'disk', files: 8 },
     actions: [
       { type: 'state', at: 0.0, target: 'boot', state: 'healthy' },
-      { type: 'state', at: 4.3, target: 'boot', state: 'compromised' },
-      { type: 'state', at: 7.1, target: 'files', state: 'compromised' },
-      { type: 'impact', at: 7.1 },
+      { type: 'state', at: 5.1, target: 'boot', state: 'compromised' },
+      { type: 'state', at: 8.5, target: 'files', state: 'compromised' },
+      { type: 'impact', at: 8.5 },
     ],
     note: true,
     info: { technical: true, defense: true },
+  },
+  {
+    id: 'flag',
+    duration: 38,
+    scene: { type: 'terminal', skin: 'memo' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_flag_1', tone: 'warn' },
+      { type: 'line', at: 9.1, key: 'x_flag_2', tone: 'danger' },
+      { type: 'line', at: 16.9, key: 'x_flag_3', tone: 'warn' },
+      { type: 'line', at: 24.8, key: 'x_flag_4', tone: 'ok' },
+    ],
   },
   {
     id: 'scale',
@@ -61,8 +78,14 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true },
   },
   {
+    id: 'threecounts',
+    duration: 37,
+    scene: { type: 'card', id: 'threecounts', style: 'number' },
+    actions: [],
+  },
+  {
     id: 'offline',
-    duration: 20,
+    duration: 26,
     scene: {
       type: 'network',
       nodes: [
@@ -79,19 +102,30 @@ export const steps: Cinematic['steps'] = [
       ],
     },
     actions: [
-      { type: 'state', at: 0.7, target: 'office1', state: 'compromised' },
-      { type: 'state', at: 1.4, target: 'office2', state: 'compromised' },
-      { type: 'state', at: 2.1, target: 'office3', state: 'compromised' },
-      { type: 'state', at: 5.0, target: 'corp', state: 'compromised' },
-      { type: 'state', at: 7.1, target: 'plant', state: 'protected' },
-      { type: 'impact', at: 5.0 },
+      { type: 'state', at: 0.8, target: 'office1', state: 'compromised' },
+      { type: 'state', at: 1.7, target: 'office2', state: 'compromised' },
+      { type: 'state', at: 2.5, target: 'office3', state: 'compromised' },
+      { type: 'state', at: 6.0, target: 'corp', state: 'compromised' },
+      { type: 'state', at: 8.5, target: 'plant', state: 'protected' },
+      { type: 'impact', at: 6.0 },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
+    id: 'silence',
+    duration: 38,
+    scene: { type: 'terminal', skin: 'notice' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_silence_1', tone: 'ok' },
+      { type: 'line', at: 9.1, key: 'x_silence_2', tone: 'warn' },
+      { type: 'line', at: 16.9, key: 'x_silence_3', tone: 'warn' },
+      { type: 'line', at: 24.8, key: 'x_silence_4', tone: 'ok' },
+    ],
+  },
+  {
     id: 'restore',
-    duration: 24,
+    duration: 31,
     scene: { type: 'terminal', skin: 'log' },
     actions: [
       { type: 'line', at: 0.8, key: 'clean', tone: 'ok' },
@@ -102,19 +136,30 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true, defense: true },
   },
   {
+    id: 'twelvedays',
+    duration: 37,
+    scene: { type: 'terminal', skin: 'log' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_twelvedays_1', tone: 'danger' },
+      { type: 'line', at: 8.8, key: 'x_twelvedays_2', tone: 'warn' },
+      { type: 'line', at: 16.5, key: 'x_twelvedays_3', tone: 'ok' },
+      { type: 'line', at: 24.1, key: 'x_twelvedays_4', tone: 'warn' },
+    ],
+  },
+  {
     id: 'rasgas',
-    duration: 20,
+    duration: 28,
     scene: { type: 'terminal', skin: 'memo' },
     actions: [
       { type: 'line', at: 0.8, key: 'ras1', tone: 'warn' },
-      { type: 'line', at: 5.0, key: 'ras2', tone: 'warn' },
+      { type: 'line', at: 5.1, key: 'ras2', tone: 'warn' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
     id: 'insider',
-    duration: 22,
+    duration: 30,
     scene: {
       type: 'dossier',
       pages: [
@@ -131,20 +176,31 @@ export const steps: Cinematic['steps'] = [
   },
   {
     id: 'attrib',
-    duration: 20,
+    duration: 25,
     scene: { type: 'terminal', skin: 'memo' },
     actions: [
-      { type: 'line', at: 0.7, key: 'intel', tone: 'warn' },
-      { type: 'line', at: 4.3, key: 'noevid', tone: 'warn' },
-      { type: 'line', at: 8.3, key: 'wiper', tone: 'ok' },
-      { type: 'line', at: 12.0, key: 'names', tone: 'ok' },
+      { type: 'line', at: 0.8, key: 'intel', tone: 'warn' },
+      { type: 'line', at: 5.1, key: 'noevid', tone: 'warn' },
+      { type: 'line', at: 9.9, key: 'wiper', tone: 'ok' },
+      { type: 'line', at: 14.3, key: 'names', tone: 'ok' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
+    id: 'usintel',
+    duration: 38,
+    scene: { type: 'terminal', skin: 'memo' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_usintel_1', tone: 'warn' },
+      { type: 'line', at: 9.1, key: 'x_usintel_2', tone: 'warn' },
+      { type: 'line', at: 16.9, key: 'x_usintel_3', tone: 'warn' },
+      { type: 'line', at: 24.8, key: 'x_usintel_4', tone: 'ok' },
+    ],
+  },
+  {
     id: 'shamoon2',
-    duration: 23,
+    duration: 29,
     scene: {
       type: 'dossier',
       pages: [
@@ -153,15 +209,26 @@ export const steps: Cinematic['steps'] = [
       ],
     },
     actions: [
-      { type: 'state', at: 1.4, target: 'nov', state: 'scanned' },
-      { type: 'state', at: 8.6, target: 'creds', state: 'vulnerable' },
+      { type: 'state', at: 1.7, target: 'nov', state: 'scanned' },
+      { type: 'state', at: 10.2, target: 'creds', state: 'vulnerable' },
     ],
     note: true,
     info: { technical: true, defense: true },
   },
   {
+    id: 'second',
+    duration: 44,
+    scene: { type: 'terminal', skin: 'log' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_second_1', tone: 'danger' },
+      { type: 'line', at: 10.3, key: 'x_second_2', tone: 'danger' },
+      { type: 'line', at: 19.4, key: 'x_second_3', tone: 'warn' },
+      { type: 'line', at: 28.5, key: 'x_second_4', tone: 'warn' },
+    ],
+  },
+  {
     id: 'timeline',
-    duration: 24,
+    duration: 32,
     scene: {
       type: 'timeline',
       milestones: [
@@ -183,8 +250,19 @@ export const steps: Cinematic['steps'] = [
     info: { technical: true, defense: true },
   },
   {
+    id: 'unreadsh',
+    duration: 41,
+    scene: { type: 'terminal', skin: 'notice' },
+    actions: [
+      { type: 'line', at: 1.2, key: 'x_unreadsh_1', tone: 'warn' },
+      { type: 'line', at: 9.7, key: 'x_unreadsh_2', tone: 'warn' },
+      { type: 'line', at: 18.1, key: 'x_unreadsh_3', tone: 'warn' },
+      { type: 'line', at: 26.6, key: 'x_unreadsh_4', tone: 'warn' },
+    ],
+  },
+  {
     id: 'defense',
-    duration: 24,
+    duration: 32,
     scene: {
       type: 'defense',
       measures: ['backup', 'segment', 'privileges', 'monitor', 'restore', 'plan'],

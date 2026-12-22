@@ -12,6 +12,13 @@ export const filmEn = {
       heading: 'Ten minutes',
       body: 'The fastest worm of its time left hardly any margin to react.',
     },
+    whatsql: {
+      title: 'What SQL Server is',
+      narration:
+        'SQL Server is a Microsoft database program: it stores and organises information for other applications, from online shops to companies’ internal systems. It normally sits behind other services, and is rarely visible to the user. That is why, when thousands of these servers were saturated at once, many things stopped working without anyone understanding why. A service that is not seen is also a service that is hard to remember to patch.',
+      heading: 'A component almost nobody sees',
+      body: 'A general explanation of the affected program.',
+    },
     patch: {
       title: 'A six-month-old patch',
       narration:
@@ -129,6 +136,13 @@ export const filmEn = {
         'InfoWorld states that Siebel Systems kept the worm out for three days before it got in the following Monday.',
       defense: 'Watch what connects to the network: an infected laptop jumps any perimeter.',
     },
+    bulletin: {
+      title: 'An updated bulletin',
+      narration:
+        'CAIDA and Microsoft report that Microsoft updated its bulletin on the thirty-first of January two thousand and three, a week after the outbreak, and noted that the patch published on the twenty-fourth of July two thousand and two also protects against this worm. That is, the solution had existed for months, but had not been applied on thousands of servers. The key phrase is not “new flaw” but “unapplied patch”, and that is the most cited lesson of the case.',
+      heading: 'The solution already existed',
+      body: 'The patch of 24 Jul 2002 also protected against Slammer.',
+    },
     korea: {
       title: 'An uneven distribution',
       narration:
@@ -140,6 +154,13 @@ export const filmEn = {
         'CAIDA: South Korea accounted for 11.82% of observed victims. The report does not assess the impact on its infrastructure.',
       defense: 'An exposed unpatched server is a target, wherever it is.',
     },
+    noauthor: {
+      title: 'Who did it: not recorded',
+      narration:
+        'CAIDA measures the spread in detail, but this case presents a gap worth stating. There is no source read on the worm’s authorship, so none is asserted here. Nor is any motive attributed. And South Korea’s percentage, eleven point eight two percent, is the share of observed victims, not a damage balance. Distinguishing the measured from the assumed is part of telling a story well.',
+      heading: 'The measured and the assumed',
+      body: 'There is no source read on authorship.',
+    },
     ghost: {
       title: 'The ghost of Slammer',
       narration:
@@ -150,6 +171,13 @@ export const filmEn = {
       technical:
         'InfoWorld (21 Oct 2010): the SANS Internet Storm Center detected about 200 infected hosts daily and the worm’s traffic usually ranked in the top ten of its daily list.',
       defense: 'Forgotten servers are the ones that stay infected: inventory them and retire them.',
+    },
+    unreadsl: {
+      title: 'What could not be read',
+      narration:
+        'There is one more limit. The Register could not be read, and what depended on that source is not asserted. The anecdote of the company that managed to keep the worm out for three days comes from InfoWorld, from two thousand and ten. And the comparison with an earlier worm, Code Red, which took thirty-seven minutes to reach its peak, comes from the summary of an IEEE article, not read. Marking these limits keeps the story honest.',
+      heading: 'Each fact, with its source',
+      body: 'Code Red (37 min) comes from an unread IEEE summary.',
     },
     timeline: {
       title: 'Six months and ten minutes',
@@ -199,6 +227,18 @@ export const filmEn = {
     sans: 'SANS: ~200 infected hosts a day (2010)',
     seven: 'Seven years on, the trace remains',
     top10: 'Among the top ten of daily traffic',
+    x_bulletin_1: '24 Jul 2002: Microsoft publishes the patch (MS02-039)',
+    x_bulletin_2: '25 Jan 2003: the outbreak',
+    x_bulletin_3: '31 Jan 2003: Microsoft updates its bulletin',
+    x_bulletin_4: 'The patch also protected against Slammer',
+    x_noauthor_1: 'Authorship: no source read, not asserted',
+    x_noauthor_2: 'Motive: not attributed',
+    x_noauthor_3: 'South Korea: 11.82% of observed victims',
+    x_noauthor_4: 'It is not a damage balance',
+    x_unreadsl_1: 'The Register: could not be read',
+    x_unreadsl_2: 'Anecdote of the company that held it off three days: InfoWorld (2010)',
+    x_unreadsl_3: 'Code Red (37 min): IEEE summary, not read',
+    x_unreadsl_4: 'Each fact, with its source',
   },
   nodes: {
     s1: 'Infected server',
@@ -250,6 +290,11 @@ export const filmEn = {
       kicker: 'Observed victims in South Korea',
       main: '11.82%',
       caption: 'Share of the victims CAIDA could observe, not a damage assessment.',
+    },
+    whatsql: {
+      kicker: 'A key idea',
+      main: 'A service that is not seen is also a service that gets forgotten',
+      caption: 'A general explanation; the patch had been available for six months.',
     },
   },
   docs: {

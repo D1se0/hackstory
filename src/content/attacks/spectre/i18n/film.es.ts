@@ -172,8 +172,8 @@ export const filmEs = {
     },
   },
   places: {
-    graz: 'Graz (Austria)',
-    california: 'California (EE. UU.)',
+    graz: 'Graz',
+    california: 'California',
   },
   cards: {
     names: {

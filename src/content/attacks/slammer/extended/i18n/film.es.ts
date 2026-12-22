@@ -12,6 +12,13 @@ export const filmEs = {
       heading: 'Diez minutos',
       body: 'El gusano más rápido de su época apenas dejó margen para reaccionar.',
     },
+    whatsql: {
+      title: 'Qué es SQL Server',
+      narration:
+        'SQL Server es un programa de bases de datos de Microsoft: guarda y organiza información para otras aplicaciones, desde tiendas en línea hasta sistemas internos de empresas. Normalmente está detrás de otros servicios, y rara vez es visible para el usuario. Por eso, cuando miles de estos servidores se saturaron a la vez, muchas cosas dejaron de funcionar sin que nadie entendiera por qué. Un servicio que no se ve también es un servicio que cuesta recordar parchear.',
+      heading: 'Un componente que casi nadie ve',
+      body: 'Explicación general del programa afectado.',
+    },
     patch: {
       title: 'Un parche de seis meses',
       narration:
@@ -130,6 +137,13 @@ export const filmEs = {
       defense:
         'Vigila lo que se conecta a la red: un portátil infectado salta cualquier perímetro.',
     },
+    bulletin: {
+      title: 'Un boletín actualizado',
+      narration:
+        'CAIDA y Microsoft cuentan que Microsoft actualizó su boletín el treinta y uno de enero de dos mil tres, una semana después del brote, y señaló que el parche publicado el veinticuatro de julio de dos mil dos protege también frente a este gusano. Es decir, la solución existía desde hacía meses, pero no se había aplicado en miles de servidores. La palabra clave no es «fallo nuevo», sino «parche no aplicado», y esa es la lección más citada del caso.',
+      heading: 'La solución ya existía',
+      body: 'El parche del 24-VII-2002 protegía también contra Slammer.',
+    },
     korea: {
       title: 'Una distribución desigual',
       narration:
@@ -140,6 +154,13 @@ export const filmEs = {
       technical:
         'CAIDA: Corea del Sur concentraba el 11,82 % de las víctimas observadas. El informe no valora el impacto sobre su infraestructura.',
       defense: 'Un servidor sin parche expuesto es un objetivo, esté donde esté.',
+    },
+    noauthor: {
+      title: 'Quién lo hizo: no consta',
+      narration:
+        'CAIDA mide la propagación con detalle, pero este caso presenta un vacío que conviene decir. No hay una fuente leída sobre la autoría del gusano, y por eso aquí no se afirma ninguna. Tampoco se atribuye ningún móvil. Y el porcentaje de Corea del Sur, el once coma ochenta y dos por ciento, es la proporción de víctimas observadas, no un balance de daños. Distinguir lo medido de lo supuesto es parte de contar bien una historia.',
+      heading: 'Lo medido y lo supuesto',
+      body: 'No hay fuente leída sobre la autoría.',
     },
     ghost: {
       title: 'El fantasma de Slammer',
@@ -152,6 +173,13 @@ export const filmEs = {
         'InfoWorld (21-X-2010): el SANS Internet Storm Center detectaba unos 200 equipos infectados al día y el tráfico del gusano solía figurar entre los diez primeros de su lista diaria.',
       defense:
         'Los servidores olvidados son los que permanecen infectados: inventáriales y retíralos.',
+    },
+    unreadsl: {
+      title: 'Lo que no se pudo leer',
+      narration:
+        'Hay un límite más. The Register no se pudo leer, y lo que dependía de esa fuente no se afirma. La anécdota de la empresa que logró mantener el gusano fuera durante tres días viene de InfoWorld, de dos mil diez. Y la comparación con otro gusano anterior, Code Red, que tardó treinta y siete minutos en alcanzar su pico, viene del resumen de un artículo del IEEE, no leído. Marcar estos límites mantiene honesta la historia.',
+      heading: 'Cada dato, con su fuente',
+      body: 'Code Red (37 min) viene de un resumen de IEEE, no leído.',
     },
     timeline: {
       title: 'Seis meses y diez minutos',
@@ -201,6 +229,18 @@ export const filmEs = {
     sans: 'SANS: ~200 equipos infectados al día (2010)',
     seven: 'Siete años después, el rastro sigue',
     top10: 'Entre los diez primeros del tráfico diario',
+    x_bulletin_1: '24-VII-2002: Microsoft publica el parche (MS02-039)',
+    x_bulletin_2: '25-I-2003: el brote',
+    x_bulletin_3: '31-I-2003: Microsoft actualiza su boletín',
+    x_bulletin_4: 'El parche también protegía contra Slammer',
+    x_noauthor_1: 'Autoría: ninguna fuente leída, no se afirma',
+    x_noauthor_2: 'Móvil: no se atribuye',
+    x_noauthor_3: 'Corea del Sur: 11,82 % de las víctimas observadas',
+    x_noauthor_4: 'No es un balance de daños',
+    x_unreadsl_1: 'The Register: no se pudo leer',
+    x_unreadsl_2: 'Anécdota de la empresa que lo frenó tres días: InfoWorld (2010)',
+    x_unreadsl_3: 'Code Red (37 min): resumen de IEEE, no leído',
+    x_unreadsl_4: 'Cada dato, con su fuente',
   },
   nodes: {
     s1: 'Servidor infectado',
@@ -252,6 +292,11 @@ export const filmEs = {
       kicker: 'Víctimas observadas en Corea del Sur',
       main: '11,82 %',
       caption: 'Proporción de las víctimas que CAIDA pudo observar, no un balance de daños.',
+    },
+    whatsql: {
+      kicker: 'Una idea clave',
+      main: 'Un servicio que no se ve también es un servicio que se olvida',
+      caption: 'Explicación general; el parche llevaba seis meses disponible.',
     },
   },
   docs: {

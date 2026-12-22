@@ -151,8 +151,8 @@ export const filmEn = {
   },
   places: {
     abudhabi: 'United Arab Emirates',
-    toronto: 'Toronto (Citizen Lab)',
-    cupertino: 'California (Apple)',
+    toronto: 'Toronto',
+    cupertino: 'California',
   },
   docs: {
     nso: {

@@ -151,7 +151,7 @@ export const filmEn = {
   cards: {
     detect: {
       kicker: 'Google detects the intrusion',
-      main: 'Mid-December 2009',
+      main: 'December 2009',
       caption: 'The detection is Google’s, quoted by MIT Technology Review.',
     },
   },
